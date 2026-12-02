@@ -21,7 +21,7 @@
   "validation": "See docs/VALIDATION.json and docs/ACCEPTANCE.md",
   "files": {
     ".gitignore": "681698901fca7114433f7178716a7a430b7dcb23a53b3c76c2e3a4680f692f76",
-    "README.md": "9c793e0ba81e8d475459515734207f64b3ab50640cbe1eaf79c3e8071770618b",
+    "README.md": "aadc5178920ad636d284b76226db04107f318b9582dbd4dd1f03f4034797a5a0",
     "benchmarks/audit_package_cpu.py": "8b8ecc188cbaf4161c38424baf50d710df77bf8d7281f6542d69f86802af6471",
     "benchmarks/build_native.py": "8d847321e58b57f197feac13147f72c4b0e4b67a9ffd15d799612bc893362784",
     "benchmarks/check_delivery.py": "8544db51f11655a98e6d5ab3182d1373b9b02403d808917562b1a43e4e7fbeb3",
@@ -5378,7 +5378,7 @@
     "docs/results/TP8_PD_20261201.json": "054797e2a7fc153924892fcd5eb526fe26242bc1a0f232dba2dfe406eb7c0b7c",
     "docs/STORE_TP8.md": "df247a994d91df70b8af4926311ba08e83b37eaf809de6aab58cd3358af66c5f",
     "docs/results/TP8_STORE_20261201.json": "f2eb79cd3e6be02c5e2bc06e7fcb7433d3d1e15f06cc4ce4c1a6b94e3178b12c",
-    "OPTIMIZATION_GUIDE.md": "caf50d8be2cacf66b63a323cae346f767bc7e2cacbe18db9015e50d05041f670",
+    "OPTIMIZATION_GUIDE.md": "651740a9c335468ff9a0225f4e04c46818c1b32ed40093274399c2f4cd1cb524",
     "GLM_5_3_FLASH_PORTING.md": "5ed701457241b4e95b90b1ddb73169b6f1afd483559908f5573e3bfa28eab1c4"
   },
   "pd_prefix_extension": {
