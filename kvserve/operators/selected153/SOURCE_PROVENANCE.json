@@ -1,0 +1,18 @@
+[
+  {
+    "source": "compact140.hip",
+    "source_sha256": "4fe24ee204a5342dd4daf8ce2d18a540f1f35bc309ed990b3156efb8a577b954",
+    "retained_library": "libmain140-compact3.so",
+    "retained_library_sha256": "513ddea46e21e60524c2d396f6b424b45d268d5a4fa0771797992c9237f3b56e",
+    "origin": "deliverables\\KVServe_V布局与恢复端优化_20261128\\source\\compact.hip",
+    "rebuild_gpu_validation": "NOT_RUN"
+  },
+  {
+    "source": "qpack133.hip",
+    "source_sha256": "d4db71df3a772cddc7916cfc7fed73468a00330caf14849a5ff85f9b97a25e00",
+    "retained_library": "libtransfer133-qpack.so",
+    "retained_library_sha256": "e60f76d462f360f836a953346979e90dbe22472de446acc8fd04b355452f73be",
+    "origin": "deliverables\\KVServe_GDN方法迁移_QSA优化_20261128\\qpack.hip",
+    "rebuild_gpu_validation": "NOT_RUN"
+  }
+]

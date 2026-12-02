@@ -1,0 +1,36 @@
+{
+  "source_snapshot": "pdlc25_20261129/reuse_release",
+  "storage_raw": "storage_cleanraw_20261129/raw_compat; measured st29-raw-*",
+  "pd_raw": "pdlc25_20261129/clean_raw; vendor_compat_noopt",
+  "storage_lc": [
+    "st29k-lc-ssd_l3-c8",
+    "st29k-lc-ssd_l3-c16",
+    "st29k-lc-hbm_cpu_offload-c8",
+    "st29m-lc-hbm_cpu_offload-c16"
+  ],
+  "pd_lc": "pdlc25 retained reuse_release; bulk256 + validated prefix-frame reuse",
+  "private_source_directory": true,
+  "original_shared_directory_modified": false,
+  "raw_performance_optimizations_added": false,
+  "pd_raw_launcher_sha256": "c4e80b6f16c65713afc29f2e5e09d5ec138f5fd4180a316db5e0b9815a364775",
+  "storage_raw_launcher_original_sha256": "87dabdb68e63e25f40fa0aa54a104ef9902047f4e297005c2e7981dfbc4e0c65",
+  "storage_raw_launcher_packaged_sha256": "271cbf19ad32695f1d620be90b4c4a867dd4fec19a74fc89aa58be7d8910c414",
+  "storage_raw_launcher_only_change": "Container and volume scnet.job labels follow current SLURM_JOB_ID; model command and bridge unchanged.",
+  "public_name_update_20261130": {
+    "test_groups": [
+      "raw",
+      "kvserve"
+    ],
+    "operator_and_raw_performance_changes": false,
+    "measured_results_preserved": "docs/results/measured_RESULTS.json",
+    "original_release_modified": false,
+    "historical_runtime_mapping": {
+      "kvserve": "lc",
+      "raw": "raw"
+    }
+  },
+  "canonical_benchmark_arms": [
+    "raw",
+    "kvserve"
+  ]
+}

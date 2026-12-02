@@ -1,0 +1,673 @@
+{
+  "scope": "release_smoke_and_cpu_build",
+  "full_performance_matrix_remeasured": false,
+  "models_and_weights_match": true,
+  "static_plans": 15,
+  "runs": {
+    "pd_lc": {
+      "run": "kdcrel-pd-q4",
+      "scene": "pd",
+      "model": "/public/share/rogon_admin/models/Qwen3.8-Flash-Next-w4a8-slimquant-ngram-int8-mtp",
+      "length": 32768,
+      "output": 4,
+      "concurrency": 20,
+      "graph_requested": {
+        "prefill": false,
+        "decode": true
+      },
+      "nodes": [
+        "f14r2n19",
+        "f14r2n18"
+      ],
+      "cards": [
+        "6,7",
+        "6,7"
+      ],
+      "checks": {
+        "request_count": {
+          "passed": true,
+          "detail": 20
+        },
+        "unique_rooms": {
+          "passed": true,
+          "detail": null
+        },
+        "token_counts": {
+          "passed": true,
+          "detail": null
+        },
+        "non_speculative": {
+          "passed": true,
+          "detail": null
+        },
+        "prefill_history_hit": {
+          "passed": true,
+          "detail": [
+            32640,
+            32640,
+            32640,
+            32640,
+            32640,
+            32640,
+            32640,
+            32640,
+            32640,
+            32640,
+            32640,
+            32640,
+            32640,
+            32640,
+            32640,
+            32640,
+            32640,
+            32640,
+            32640,
+            32640
+          ]
+        },
+        "one_prefill_forward_per_wave_each_rank": {
+          "passed": true,
+          "detail": [
+            {
+              "0": 1,
+              "1": 1
+            }
+          ]
+        },
+        "rdma_each_request": {
+          "passed": true,
+          "detail": null
+        },
+        "rdma_both_ranks": {
+          "passed": true,
+          "detail": null
+        },
+        "rdma_status": {
+          "passed": true,
+          "detail": null
+        },
+        "lc_and_state_wire": {
+          "passed": true,
+          "detail": {
+            "kvserve_frame": 1640142040,
+            "gdn_int4": 345058560,
+            "qwen_aux_bundle": 7868800,
+            "other": 64000
+          }
+        },
+        "lc_each_request_each_rank": {
+          "passed": true,
+          "detail": null
+        },
+        "d256_page_base_bound_both_ranks": {
+          "passed": true,
+          "detail": null
+        },
+        "matched_mixhq_mode4": {
+          "passed": true,
+          "detail": {
+            "4": 80
+          }
+        },
+        "prefill_graph_observed": {
+          "passed": true,
+          "detail": false
+        },
+        "decode_graph_observed": {
+          "passed": true,
+          "detail": true
+        },
+        "prefill_optimized_body": {
+          "passed": true,
+          "detail": null
+        }
+      },
+      "result": {
+        "requests": 20,
+        "prefill_graph_exercised": false,
+        "decode_graph_exercised": true,
+        "transmitted_payload_bytes": 1993133400,
+        "transmitted_bytes_by_component": {
+          "kvserve_frame": 1640142040,
+          "gdn_int4": 345058560,
+          "qwen_aux_bundle": 7868800,
+          "other": 64000
+        }
+      }
+    },
+    "pd_raw": {
+      "run": "kdcrel-pd-raw-q1",
+      "scene": "pd",
+      "model": "/public/share/rogon_admin/models/Qwen3.8-Flash-Next-w4a8-slimquant-ngram-int8-mtp",
+      "length": 32768,
+      "output": 1,
+      "concurrency": 20,
+      "graph_requested": {
+        "prefill": false,
+        "decode": true
+      },
+      "nodes": [
+        "f14r2n19",
+        "f14r2n18"
+      ],
+      "cards": [
+        "4,5",
+        "4,5"
+      ],
+      "checks": {
+        "request_count": {
+          "passed": true,
+          "detail": 20
+        },
+        "unique_rooms": {
+          "passed": true,
+          "detail": null
+        },
+        "token_counts": {
+          "passed": true,
+          "detail": null
+        },
+        "non_speculative": {
+          "passed": true,
+          "detail": null
+        },
+        "prefill_history_hit": {
+          "passed": true,
+          "detail": [
+            32640,
+            32640,
+            32640,
+            32640,
+            32640,
+            32640,
+            32640,
+            32640,
+            32640,
+            32640,
+            32640,
+            32640,
+            32640,
+            32640,
+            32640,
+            32640,
+            32640,
+            32640,
+            32640,
+            32640
+          ]
+        },
+        "one_prefill_forward_per_wave_each_rank": {
+          "passed": true,
+          "detail": [
+            {
+              "0": 1,
+              "1": 1
+            }
+          ]
+        },
+        "rdma_each_request": {
+          "passed": true,
+          "detail": null
+        },
+        "rdma_both_ranks": {
+          "passed": true,
+          "detail": null
+        },
+        "rdma_status": {
+          "passed": true,
+          "detail": null
+        },
+        "native_fp8_wire": {
+          "passed": true,
+          "detail": {
+            "full_attention": 8053063680,
+            "other": 2309224960,
+            "qwen_ple": 7373440,
+            "qwen_qsa_ring": 495360,
+            "qwen_qsa_pages": 1006632960
+          }
+        },
+        "native_attention_each_request_each_rank": {
+          "passed": true,
+          "detail": null
+        },
+        "prefill_graph_observed": {
+          "passed": true,
+          "detail": false
+        },
+        "decode_graph_observed": {
+          "passed": false,
+          "detail": "One output token may complete in Prefill; use --output 4 to exercise Decode Graph.",
+          "required": false
+        },
+        "prefill_optimized_body": {
+          "passed": true,
+          "detail": null
+        }
+      },
+      "result": {
+        "requests": 20,
+        "prefill_graph_exercised": false,
+        "decode_graph_exercised": false,
+        "transmitted_payload_bytes": 11376790400,
+        "transmitted_bytes_by_component": {
+          "full_attention": 8053063680,
+          "other": 2309224960,
+          "qwen_ple": 7373440,
+          "qwen_qsa_ring": 495360,
+          "qwen_qsa_pages": 1006632960
+        }
+      }
+    },
+    "ssd_l3": {
+      "run": "kdcrel-ssd-q1",
+      "scene": "ssd_l3",
+      "model": "/public/share/rogon_admin/models/Qwen3.8-Flash-Next-w4a8-slimquant-ngram-int8-mtp",
+      "length": 32768,
+      "output": 16,
+      "concurrency": 2,
+      "graph_requested": {
+        "prefill": false,
+        "decode": true
+      },
+      "nodes": [
+        "f14r2n18"
+      ],
+      "cards": [
+        "0,1,2,3"
+      ],
+      "checks": {
+        "prefill_graph_rank0": {
+          "passed": true,
+          "detail": {
+            "calls": 1,
+            "used": 0
+          }
+        },
+        "decode_graph_rank0": {
+          "passed": true,
+          "detail": {
+            "calls": 16,
+            "used": 16
+          }
+        },
+        "ssd_sealed_rank0": {
+          "passed": true,
+          "detail": null
+        },
+        "prefill_graph_rank1": {
+          "passed": true,
+          "detail": {
+            "calls": 1,
+            "used": 0
+          }
+        },
+        "decode_graph_rank1": {
+          "passed": true,
+          "detail": {
+            "calls": 16,
+            "used": 16
+          }
+        },
+        "ssd_sealed_rank1": {
+          "passed": true,
+          "detail": null
+        },
+        "prefill_graph_rank2": {
+          "passed": true,
+          "detail": {
+            "calls": 1,
+            "used": 0
+          }
+        },
+        "decode_graph_rank2": {
+          "passed": true,
+          "detail": {
+            "calls": 16,
+            "used": 16
+          }
+        },
+        "ssd_sealed_rank2": {
+          "passed": true,
+          "detail": null
+        },
+        "prefill_graph_rank3": {
+          "passed": true,
+          "detail": {
+            "calls": 1,
+            "used": 0
+          }
+        },
+        "decode_graph_rank3": {
+          "passed": true,
+          "detail": {
+            "calls": 16,
+            "used": 16
+          }
+        },
+        "ssd_sealed_rank3": {
+          "passed": true,
+          "detail": null
+        },
+        "lc67_bound_all_ranks": {
+          "passed": true,
+          "detail": [
+            "LC67_candidate_parallel_side_LC1663_coherent_opt70_interleaved",
+            "LC67_candidate_parallel_side_LC1663_coherent_opt70_interleaved",
+            "LC67_candidate_parallel_side_LC1663_coherent_opt70_interleaved",
+            "LC67_candidate_parallel_side_LC1663_coherent_opt70_interleaved"
+          ]
+        },
+        "optimized_receive": {
+          "passed": true,
+          "detail": null
+        },
+        "actual_restoration_all_ranks": {
+          "passed": true,
+          "detail": [
+            33,
+            33,
+            33,
+            33
+          ]
+        },
+        "restoration_observed": {
+          "passed": true,
+          "detail": [
+            33,
+            33,
+            33,
+            33
+          ],
+          "required": true
+        },
+        "prefill_graph_observed": {
+          "passed": true,
+          "detail": {
+            "calls": 1,
+            "used": 0
+          }
+        },
+        "decode_graph_observed": {
+          "passed": true,
+          "detail": {
+            "calls": 16,
+            "used": 16
+          }
+        },
+        "historical_token_accounting": {
+          "passed": true,
+          "detail": null
+        },
+        "physical_storage_reads_observed": {
+          "passed": true,
+          "detail": [
+            886898688
+          ]
+        }
+      },
+      "result": {
+        "requests": 2,
+        "actual_graph_by_rank": {
+          "0": {
+            "prefill": {
+              "calls": 1,
+              "used": 0
+            },
+            "decode": {
+              "calls": 16,
+              "used": 16
+            }
+          },
+          "1": {
+            "prefill": {
+              "calls": 1,
+              "used": 0
+            },
+            "decode": {
+              "calls": 16,
+              "used": 16
+            }
+          },
+          "2": {
+            "prefill": {
+              "calls": 1,
+              "used": 0
+            },
+            "decode": {
+              "calls": 16,
+              "used": 16
+            }
+          },
+          "3": {
+            "prefill": {
+              "calls": 1,
+              "used": 0
+            },
+            "decode": {
+              "calls": 16,
+              "used": 16
+            }
+          }
+        },
+        "restoration_calls_by_rank": [
+          33,
+          33,
+          33,
+          33
+        ],
+        "read_payload_bytes": 882230740
+      }
+    },
+    "hbm_cpu_offload": {
+      "run": "kdcrel-cpu-q1",
+      "scene": "hbm_cpu_offload",
+      "model": "/public/share/rogon_admin/models/Qwen3.8-Flash-Next-w4a8-slimquant-ngram-int8-mtp",
+      "length": 32768,
+      "output": 16,
+      "concurrency": 2,
+      "graph_requested": {
+        "prefill": false,
+        "decode": true
+      },
+      "nodes": [
+        "f14r2n19"
+      ],
+      "cards": [
+        "0,1,2,3"
+      ],
+      "checks": {
+        "prefill_graph_rank0": {
+          "passed": true,
+          "detail": {
+            "calls": 2,
+            "used": 0
+          }
+        },
+        "decode_graph_rank0": {
+          "passed": true,
+          "detail": {
+            "calls": 16,
+            "used": 16
+          }
+        },
+        "cpu_only_rank0": {
+          "passed": true,
+          "detail": null
+        },
+        "prefill_graph_rank1": {
+          "passed": true,
+          "detail": {
+            "calls": 2,
+            "used": 0
+          }
+        },
+        "decode_graph_rank1": {
+          "passed": true,
+          "detail": {
+            "calls": 16,
+            "used": 16
+          }
+        },
+        "cpu_only_rank1": {
+          "passed": true,
+          "detail": null
+        },
+        "prefill_graph_rank2": {
+          "passed": true,
+          "detail": {
+            "calls": 2,
+            "used": 0
+          }
+        },
+        "decode_graph_rank2": {
+          "passed": true,
+          "detail": {
+            "calls": 16,
+            "used": 16
+          }
+        },
+        "cpu_only_rank2": {
+          "passed": true,
+          "detail": null
+        },
+        "prefill_graph_rank3": {
+          "passed": true,
+          "detail": {
+            "calls": 2,
+            "used": 0
+          }
+        },
+        "decode_graph_rank3": {
+          "passed": true,
+          "detail": {
+            "calls": 16,
+            "used": 16
+          }
+        },
+        "cpu_only_rank3": {
+          "passed": true,
+          "detail": null
+        },
+        "lc67_bound_all_ranks": {
+          "passed": true,
+          "detail": [
+            "LC67_candidate_parallel_side_LC1663_coherent_opt70_interleaved",
+            "LC67_candidate_parallel_side_LC1663_coherent_opt70_interleaved",
+            "LC67_candidate_parallel_side_LC1663_coherent_opt70_interleaved",
+            "LC67_candidate_parallel_side_LC1663_coherent_opt70_interleaved"
+          ]
+        },
+        "optimized_receive": {
+          "passed": true,
+          "detail": null
+        },
+        "actual_restoration_all_ranks": {
+          "passed": true,
+          "detail": [
+            34,
+            34,
+            34,
+            34
+          ]
+        },
+        "restoration_observed": {
+          "passed": true,
+          "detail": [
+            34,
+            34,
+            34,
+            34
+          ],
+          "required": true
+        },
+        "prefill_graph_observed": {
+          "passed": true,
+          "detail": {
+            "calls": 2,
+            "used": 0
+          }
+        },
+        "decode_graph_observed": {
+          "passed": true,
+          "detail": {
+            "calls": 16,
+            "used": 16
+          }
+        },
+        "historical_token_accounting": {
+          "passed": true,
+          "detail": null
+        }
+      },
+      "result": {
+        "requests": 2,
+        "actual_graph_by_rank": {
+          "0": {
+            "prefill": {
+              "calls": 2,
+              "used": 0
+            },
+            "decode": {
+              "calls": 16,
+              "used": 16
+            }
+          },
+          "1": {
+            "prefill": {
+              "calls": 2,
+              "used": 0
+            },
+            "decode": {
+              "calls": 16,
+              "used": 16
+            }
+          },
+          "2": {
+            "prefill": {
+              "calls": 2,
+              "used": 0
+            },
+            "decode": {
+              "calls": 16,
+              "used": 16
+            }
+          },
+          "3": {
+            "prefill": {
+              "calls": 2,
+              "used": 0
+            },
+            "decode": {
+              "calls": 16,
+              "used": 16
+            }
+          }
+        },
+        "restoration_calls_by_rank": [
+          34,
+          34,
+          34,
+          34
+        ],
+        "read_payload_bytes": 882239482
+      }
+    }
+  },
+  "paired_prompt_hashes": 20,
+  "matching_first_tokens": 20,
+  "pd_raw_to_lc_payload_ratio": 5.7079924504802335,
+  "build": {
+    "prebuilt_sha256": {
+      "libqwen-fused-page-base.so": "062b734339c7a477cdbb9413c05a2dee40092dc620d03f1222c11c9d50a26975",
+      "libqwen-pair.so": "189c6fc81b306ae3339c53f56c6d5a845f53c959ce610669a3845786007fd534",
+      "libqwen-restore.so": "69cded3edd22b978c5105583c2673aec185d031765a8373437bbeac30d091dda"
+    },
+    "recompiled_sha256": {
+      "libqwen-fused-page-base.so": "062b734339c7a477cdbb9413c05a2dee40092dc620d03f1222c11c9d50a26975",
+      "libqwen-pair.so": "ce7af21d74806552d257bdbad5786cae82983d8a2c511ab3a515750a023024c0",
+      "libqwen-restore.so": "655bb46e00bd1a6e1bb5139ecea13832b986e0ef2022aeb2c4f64818646f8b00"
+    },
+    "dynamic_export_sets_match": true
+  }
+}

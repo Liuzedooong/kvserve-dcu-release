@@ -1,0 +1,12 @@
+{
+  "model": "Qwen3-8B",
+  "backend": "SCNet vLLM 0.28.1 HCU gfx936",
+  "route": "two-node Mooncake TCP P/D",
+  "profile": "dcu-int4-g128-v1-c705673cccbf7b314adb3af8",
+  "requests": 3,
+  "expected_answer": 3,
+  "exact_output": 2,
+  "transferred_pages": 39,
+  "transferred_bytes": 97763328,
+  "raw_bytes": 368050176
+}

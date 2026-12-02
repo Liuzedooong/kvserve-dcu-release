@@ -1,0 +1,123 @@
+{
+  "dataset": "Archived 20 HotpotQA prompt texts retokenized with deployed Qwen tokenizer; deterministic contiguous windows through concatenated corpus",
+  "source_samples": 20,
+  "corpus_tokens": 281284,
+  "documents": [
+    {
+      "id": 0,
+      "tokens": 11866,
+      "sha256": "851fcbc1709995c1bbfc33f60b390b31de281eb00e4fa9e13e4d7234634db996"
+    },
+    {
+      "id": 1,
+      "tokens": 17383,
+      "sha256": "3c89b111829b0b589afd0d859bda01c17c1492ef2237937c5ac718cc28647b43"
+    },
+    {
+      "id": 2,
+      "tokens": 17513,
+      "sha256": "45b980144a51aa7a0192ec29f8463d4e8e205ae3bcf69dd80bffb38bb9ef93a8"
+    },
+    {
+      "id": 3,
+      "tokens": 16985,
+      "sha256": "d2adebd0e8dd2f809b2d69b8b8682d8b8739e9067ac95b50d34a4b905f99ee24"
+    },
+    {
+      "id": 4,
+      "tokens": 15190,
+      "sha256": "9f54fba387da7919ad87742a85f4ae4f40867681753c341e70fae7eb0ad0b65d"
+    },
+    {
+      "id": 5,
+      "tokens": 15861,
+      "sha256": "d128e86a448f83c8ac635dd09d6055e6cb19ec423bb9b8d7035bffc1c9ecff03"
+    },
+    {
+      "id": 6,
+      "tokens": 15961,
+      "sha256": "ab89a6e7ff1d84bde30303c04a39ee575af3f4077034ffdba0c8f94779f91d85"
+    },
+    {
+      "id": 7,
+      "tokens": 2368,
+      "sha256": "befc8e7f61b09d3b3e8e04ca3cefcb140a452dc2af0198fe381310cf4585bb95"
+    },
+    {
+      "id": 8,
+      "tokens": 13493,
+      "sha256": "3583263dcaf192447c580a7c3c3a0c250648dee4e2f7fb60f89ccee76326972a"
+    },
+    {
+      "id": 9,
+      "tokens": 9390,
+      "sha256": "f0466738e9f6af5b8025719a2ec83da8c837f49634e27a657abb2e595d038480"
+    },
+    {
+      "id": 10,
+      "tokens": 17002,
+      "sha256": "e1ade0ab097b0209c417b361c489abd79f7296b745cf2560ba694bd3f583b5f1"
+    },
+    {
+      "id": 11,
+      "tokens": 16785,
+      "sha256": "1d974292aabce398511a7ba7c7f03833b273b97937e4001f933cfdb0c71aeffc"
+    },
+    {
+      "id": 12,
+      "tokens": 16077,
+      "sha256": "1fb432b0d933b5ef11e78c1406d105a9f0c7d1b35e1d544b803aa6c30fa575c9"
+    },
+    {
+      "id": 13,
+      "tokens": 11000,
+      "sha256": "ed52ac1fdae2ba816aaa8ffe3c0f3c837461cc3918933c8ed705266b19e93d02"
+    },
+    {
+      "id": 14,
+      "tokens": 16788,
+      "sha256": "2cb41539100c178c02f42cf7665a38257e43e8a64848cc097cad6a795382a44b"
+    },
+    {
+      "id": 15,
+      "tokens": 13100,
+      "sha256": "1c157a70369e82a879bf73dfda3eec07498c72e1c3b650239ae2fc97041e5a09"
+    },
+    {
+      "id": 16,
+      "tokens": 6649,
+      "sha256": "74fcf392795dfde2d67f9086d45d6145132621d79b2f801faa9141c54b47bc2a"
+    },
+    {
+      "id": 17,
+      "tokens": 17042,
+      "sha256": "119e65d3d88e58a881de5226257ca20783a9cb10d1ba3ce8a4378318b234daed"
+    },
+    {
+      "id": 18,
+      "tokens": 14651,
+      "sha256": "fc9a9ea7673ae8a56779f52e238e69eb82fb37b1e937d5c464a621f55bc220a9"
+    },
+    {
+      "id": 19,
+      "tokens": 16180,
+      "sha256": "038ad85314e889b0d5e5bab71eb1ed4f7a969ae77850eed300adb6d80979f2da"
+    }
+  ],
+  "sessions": 16,
+  "max_prefix": 131072,
+  "lengths": [
+    32768,
+    65536,
+    98304,
+    131072
+  ],
+  "new_tokens": 500,
+  "payload_sha256": "0aab73a13b514e54a892d984cf35603fc662707d14cc608fd7c034e4707be316",
+  "compressed_sha256": "5cfb678a5a393ff64e242fcff3c6eb56a9731b91170b7b98c48129d0ae5c067a",
+  "tokenizer_class": "Qwen2Tokenizer",
+  "vocab_size": 248077,
+  "suffix_policy": "Four distinct ordinary first tokens prevent previous 500-token branches becoming hits; exact same IDs for every scene/profile.",
+  "prefix_window_policy": "Each 128K window visits at most one traversal of the concatenated corpus; shorter prefixes are nested slices. Session salts isolate storage identities.",
+  "long_context_extension": "Repeat each archived 128K token stream once to construct 256K; reused 500-token suffix sets; synthetic HotpotQA-derived context, not an accuracy benchmark"
+}

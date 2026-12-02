@@ -1,0 +1,14 @@
+{
+  "image": "sha256:461f8146292d3ca327f0b44350cbe2f29650783d2fa4b1d9179b21fc8a190ec5",
+  "files": {
+    "srt/disaggregation/base/conn.py": "fbf6ecb0f2d6d3043c650df38f503d30eaa00cfe1da7b9816429b0b9fa4bb38e",
+    "qwen_raw_state_compat.py": "7906d09eb348591a3c6d9afe5f0d303c0e1f5b370a137c7b70a7e84a17146937",
+    "srt/disaggregation/utils.py": "247ad93138b7dd7bc9ae72282cf2161c38958f4824f9ccae8ae28e8a30b73d03",
+    "srt/disaggregation/decode.py": "4ef8409d3e4d4265d4cf780d67f26d70df36e4608f971818106111c113508296",
+    "srt/disaggregation/prefill.py": "99e8ec25936e799345f50e10375db7a5a272925598bd23d61ddcb500d996873f",
+    "srt/mem_cache/kv_cache_configurator.py": "905c9d4d7ac1d293ce626c6a2d4b6b4e76777e1cbe2c18ed9c6acdbd9fd013ed",
+    "srt/disaggregation/mooncake/conn.py": "4e360d0feba67df8494a1fb9fb7bc73eb4f51ecd07988af28f1abce11cc99b93"
+  },
+  "classification": "state registration/allocation/transport correctness only; no performance optimizations",
+  "vendor_source_archive_sha256": "f85d94af1f4f6fe2912cca688ef51d07ba56238fffa0d4ba8236f8a23bf944bd"
+}

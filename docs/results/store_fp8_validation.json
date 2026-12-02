@@ -1,0 +1,494 @@
+{
+  "cache_dtype": "fp8_e5m2",
+  "scope": "GPU component correctness and real TP4 inference smoke checks",
+  "operator_check": {
+    "candidate": true,
+    "success": true,
+    "cases": [
+      {
+        "iteration": 0,
+        "count": 1,
+        "raw_bytes": 442368,
+        "stored_bytes": 209379,
+        "reference_bits_equal": true,
+        "lc_frame_equal": true,
+        "qsa_exact": true
+      },
+      {
+        "iteration": 1,
+        "count": 3,
+        "raw_bytes": 1327104,
+        "stored_bytes": 626551,
+        "reference_bits_equal": true,
+        "lc_frame_equal": true,
+        "qsa_exact": true
+      },
+      {
+        "iteration": 2,
+        "count": 4,
+        "raw_bytes": 1769472,
+        "stored_bytes": 834532,
+        "reference_bits_equal": true,
+        "lc_frame_equal": true,
+        "qsa_exact": true
+      },
+      {
+        "iteration": 3,
+        "count": 5,
+        "raw_bytes": 2211840,
+        "stored_bytes": 1044018,
+        "reference_bits_equal": true,
+        "lc_frame_equal": true,
+        "qsa_exact": true
+      },
+      {
+        "iteration": 4,
+        "count": 8,
+        "raw_bytes": 3538944,
+        "stored_bytes": 1669105,
+        "reference_bits_equal": true,
+        "lc_frame_equal": true,
+        "qsa_exact": true
+      },
+      {
+        "iteration": 5,
+        "count": 16,
+        "raw_bytes": 7077888,
+        "stored_bytes": 3338531,
+        "reference_bits_equal": true,
+        "lc_frame_equal": true,
+        "qsa_exact": true
+      },
+      {
+        "iteration": 6,
+        "count": 31,
+        "raw_bytes": 13713408,
+        "stored_bytes": 6468636,
+        "reference_bits_equal": true,
+        "lc_frame_equal": true,
+        "qsa_exact": true
+      },
+      {
+        "iteration": 7,
+        "count": 32,
+        "raw_bytes": 14155776,
+        "stored_bytes": 6676037,
+        "reference_bits_equal": true,
+        "lc_frame_equal": true,
+        "qsa_exact": true
+      },
+      {
+        "iteration": 8,
+        "count": 1,
+        "raw_bytes": 442368,
+        "stored_bytes": 209338,
+        "reference_bits_equal": true,
+        "lc_frame_equal": true,
+        "qsa_exact": true
+      },
+      {
+        "iteration": 9,
+        "count": 32,
+        "raw_bytes": 14155776,
+        "stored_bytes": 6676418,
+        "reference_bits_equal": true,
+        "lc_frame_equal": true,
+        "qsa_exact": true
+      },
+      {
+        "iteration": 10,
+        "count": 3,
+        "raw_bytes": 1327104,
+        "stored_bytes": 626564,
+        "reference_bits_equal": true,
+        "lc_frame_equal": true,
+        "qsa_exact": true
+      },
+      {
+        "iteration": 11,
+        "count": 32,
+        "raw_bytes": 14155776,
+        "stored_bytes": 6676753,
+        "reference_bits_equal": true,
+        "lc_frame_equal": true,
+        "qsa_exact": true
+      }
+    ],
+    "backend": "LC67_FP8_E5M2_parallel_LC1663_fused_writeback",
+    "corruption_rejected": true,
+    "time": 1795699729.6331549
+  },
+  "runs": {
+    "ssd_l3": {
+      "case": {
+        "length": 32768,
+        "new_input": 500,
+        "concurrency": 2,
+        "output": 16,
+        "rounds": 1,
+        "nodes": [
+          "f14r2n18"
+        ],
+        "physical_cards": [
+          "0,1,2,3"
+        ],
+        "graph_requested": {
+          "prefill": false,
+          "decode": true
+        },
+        "force_cpu_restore": false
+      },
+      "qualification": {
+        "passed": true,
+        "checks": {
+          "prefill_graph_rank0": {
+            "passed": true,
+            "detail": {
+              "calls": 1,
+              "used": 0
+            }
+          },
+          "decode_graph_rank0": {
+            "passed": true,
+            "detail": {
+              "calls": 16,
+              "used": 16
+            }
+          },
+          "ssd_sealed_rank0": {
+            "passed": true,
+            "detail": null
+          },
+          "prefill_graph_rank1": {
+            "passed": true,
+            "detail": {
+              "calls": 1,
+              "used": 0
+            }
+          },
+          "decode_graph_rank1": {
+            "passed": true,
+            "detail": {
+              "calls": 16,
+              "used": 16
+            }
+          },
+          "ssd_sealed_rank1": {
+            "passed": true,
+            "detail": null
+          },
+          "prefill_graph_rank2": {
+            "passed": true,
+            "detail": {
+              "calls": 1,
+              "used": 0
+            }
+          },
+          "decode_graph_rank2": {
+            "passed": true,
+            "detail": {
+              "calls": 16,
+              "used": 16
+            }
+          },
+          "ssd_sealed_rank2": {
+            "passed": true,
+            "detail": null
+          },
+          "prefill_graph_rank3": {
+            "passed": true,
+            "detail": {
+              "calls": 1,
+              "used": 0
+            }
+          },
+          "decode_graph_rank3": {
+            "passed": true,
+            "detail": {
+              "calls": 16,
+              "used": 16
+            }
+          },
+          "ssd_sealed_rank3": {
+            "passed": true,
+            "detail": null
+          },
+          "lc67_bound_all_ranks": {
+            "passed": true,
+            "detail": [
+              "LC67_FP8_E5M2_parallel_LC1663_fused_writeback",
+              "LC67_FP8_E5M2_parallel_LC1663_fused_writeback",
+              "LC67_FP8_E5M2_parallel_LC1663_fused_writeback",
+              "LC67_FP8_E5M2_parallel_LC1663_fused_writeback"
+            ]
+          },
+          "fp8_main_kv_all_ranks": {
+            "passed": true,
+            "detail": [
+              "fp8_e5m2",
+              "fp8_e5m2",
+              "fp8_e5m2",
+              "fp8_e5m2"
+            ]
+          },
+          "optimized_receive": {
+            "passed": true,
+            "detail": null
+          },
+          "actual_restoration_all_ranks": {
+            "passed": true,
+            "detail": [
+              33,
+              33,
+              33,
+              33
+            ]
+          },
+          "restoration_observed": {
+            "passed": true,
+            "detail": [
+              33,
+              33,
+              33,
+              33
+            ],
+            "required": true
+          },
+          "prefill_graph_observed": {
+            "passed": true,
+            "detail": {
+              "calls": 1,
+              "used": 0
+            }
+          },
+          "decode_graph_observed": {
+            "passed": true,
+            "detail": {
+              "calls": 16,
+              "used": 16
+            }
+          },
+          "historical_token_accounting": {
+            "passed": true,
+            "detail": null
+          },
+          "physical_storage_reads_observed": {
+            "passed": true,
+            "detail": [
+              891002880
+            ]
+          }
+        },
+        "errors": [],
+        "accuracy_verified": false,
+        "smoke": true,
+        "notes": "Performance and execution-path checks only; numerical/semantic equivalence unresolved. Small shared-node runs are not benchmark records."
+      },
+      "run_exit": {
+        "success": true,
+        "accuracy_verified": false
+      },
+      "native_sha256": {
+        "native/libqwen-fused-page-base.so": "062b734339c7a477cdbb9413c05a2dee40092dc620d03f1222c11c9d50a26975",
+        "native/liblc67-encode.so": "720d4bdec70e5bfa80281cf1712a1dd50195de2ad5d618de1fec6639ea6976e8",
+        "native/liblc67-restore.so": "5c8b6304429a47d4ae577a007dd4a7a7e518a280a38cf902f52f26c8bcdc9bbb",
+        "native/liblc67-control.so": "1b17f502882fd44d27835c9663e13f421644466ab1406e9c145af559186c5e9f"
+      }
+    },
+    "hbm_cpu_offload": {
+      "case": {
+        "length": 32768,
+        "new_input": 500,
+        "concurrency": 2,
+        "output": 16,
+        "rounds": 1,
+        "nodes": [
+          "f14r2n19"
+        ],
+        "physical_cards": [
+          "4,5,6,7"
+        ],
+        "graph_requested": {
+          "prefill": false,
+          "decode": true
+        },
+        "force_cpu_restore": true,
+        "cpu_cache_gib_per_rank": 8
+      },
+      "qualification": {
+        "passed": true,
+        "checks": {
+          "prefill_graph_rank0": {
+            "passed": true,
+            "detail": {
+              "calls": 2,
+              "used": 0
+            }
+          },
+          "decode_graph_rank0": {
+            "passed": true,
+            "detail": {
+              "calls": 16,
+              "used": 16
+            }
+          },
+          "cpu_only_rank0": {
+            "passed": true,
+            "detail": null
+          },
+          "cpu_pool_rank0": {
+            "passed": true,
+            "detail": [
+              8589934592
+            ]
+          },
+          "prefill_graph_rank1": {
+            "passed": true,
+            "detail": {
+              "calls": 2,
+              "used": 0
+            }
+          },
+          "decode_graph_rank1": {
+            "passed": true,
+            "detail": {
+              "calls": 16,
+              "used": 16
+            }
+          },
+          "cpu_only_rank1": {
+            "passed": true,
+            "detail": null
+          },
+          "cpu_pool_rank1": {
+            "passed": true,
+            "detail": [
+              8589934592
+            ]
+          },
+          "prefill_graph_rank2": {
+            "passed": true,
+            "detail": {
+              "calls": 2,
+              "used": 0
+            }
+          },
+          "decode_graph_rank2": {
+            "passed": true,
+            "detail": {
+              "calls": 16,
+              "used": 16
+            }
+          },
+          "cpu_only_rank2": {
+            "passed": true,
+            "detail": null
+          },
+          "cpu_pool_rank2": {
+            "passed": true,
+            "detail": [
+              8589934592
+            ]
+          },
+          "prefill_graph_rank3": {
+            "passed": true,
+            "detail": {
+              "calls": 2,
+              "used": 0
+            }
+          },
+          "decode_graph_rank3": {
+            "passed": true,
+            "detail": {
+              "calls": 16,
+              "used": 16
+            }
+          },
+          "cpu_only_rank3": {
+            "passed": true,
+            "detail": null
+          },
+          "cpu_pool_rank3": {
+            "passed": true,
+            "detail": [
+              8589934592
+            ]
+          },
+          "lc67_bound_all_ranks": {
+            "passed": true,
+            "detail": [
+              "LC67_FP8_E5M2_parallel_LC1663_fused_writeback",
+              "LC67_FP8_E5M2_parallel_LC1663_fused_writeback",
+              "LC67_FP8_E5M2_parallel_LC1663_fused_writeback",
+              "LC67_FP8_E5M2_parallel_LC1663_fused_writeback"
+            ]
+          },
+          "fp8_main_kv_all_ranks": {
+            "passed": true,
+            "detail": [
+              "fp8_e5m2",
+              "fp8_e5m2",
+              "fp8_e5m2",
+              "fp8_e5m2"
+            ]
+          },
+          "optimized_receive": {
+            "passed": true,
+            "detail": null
+          },
+          "actual_restoration_all_ranks": {
+            "passed": true,
+            "detail": [
+              34,
+              34,
+              34,
+              34
+            ]
+          },
+          "restoration_observed": {
+            "passed": true,
+            "detail": [
+              34,
+              34,
+              34,
+              34
+            ],
+            "required": true
+          },
+          "prefill_graph_observed": {
+            "passed": true,
+            "detail": {
+              "calls": 2,
+              "used": 0
+            }
+          },
+          "decode_graph_observed": {
+            "passed": true,
+            "detail": {
+              "calls": 16,
+              "used": 16
+            }
+          },
+          "historical_token_accounting": {
+            "passed": true,
+            "detail": null
+          }
+        },
+        "errors": [],
+        "accuracy_verified": false,
+        "smoke": true,
+        "notes": "Performance and execution-path checks only; numerical/semantic equivalence unresolved. Small shared-node runs are not benchmark records."
+      },
+      "run_exit": {
+        "success": true,
+        "accuracy_verified": false
+      },
+      "native_sha256": {
+        "native/libqwen-fused-page-base.so": "062b734339c7a477cdbb9413c05a2dee40092dc620d03f1222c11c9d50a26975",
+        "native/liblc67-encode.so": "720d4bdec70e5bfa80281cf1712a1dd50195de2ad5d618de1fec6639ea6976e8",
+        "native/liblc67-restore.so": "5c8b6304429a47d4ae577a007dd4a7a7e518a280a38cf902f52f26c8bcdc9bbb",
+        "native/liblc67-control.so": "1b17f502882fd44d27835c9663e13f421644466ab1406e9c145af559186c5e9f"
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "checks": {
+    "complete_request_count": true,
+    "pure_input_no_prefix_hit": true,
+    "all_expected_outputs": true
+  },
+  "generated_answer_accuracy_tested": false
+}

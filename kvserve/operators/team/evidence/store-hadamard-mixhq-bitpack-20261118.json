@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-18",
+  "model": "Qwen3-8B",
+  "engine": "vLLM 0.28.1 HCU gfx936",
+  "path": "real Mooncake Store, independent host owner",
+  "operator_pipeline": [
+    "hadamard",
+    "mixhq",
+    "bitpack4"
+  ],
+  "quantizer_config": {
+    "axis": "token",
+    "num_levels": 15
+  },
+  "concurrency": 8,
+  "warmup": 8,
+  "measured": 32,
+  "throughput_requests_per_s": 0.7865026125933552,
+  "p50_ttft_seconds": 5.1944660890000005,
+  "raw_put_bytes": 30453792768,
+  "compressed_put_bytes": 7672979888,
+  "compression_ratio": 3.9689655404450606,
+  "put_objects": 3227,
+  "put_success": 3227,
+  "get_hits": 7369,
+  "get_misses": 0,
+  "restored_tokens": 471616,
+  "fatal_errors": 0,
+  "exit_code": 0,
+  "notes": "Single-profile validation, not a matched latency baseline or a task-quality benchmark."
+}

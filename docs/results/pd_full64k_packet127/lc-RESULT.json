@@ -1,0 +1,49 @@
+{
+  "scene": "pd",
+  "requests": 24,
+  "outputs": 192,
+  "complete_measured_window_s": 141.933387414,
+  "full_window_output_token_s": 1.352747253470127,
+  "request_wave_wall_s": 141.93428411521018,
+  "client_ttft_mean_s": 26.53887944358333,
+  "client_ttft_p50_s": 26.5307349575,
+  "client_ttft_p95_s": 47.077928428999996,
+  "client_tpot_mean_s": 0.032343004660714283,
+  "graph_network_evidence": {
+    "evidence-kvserve-unified-pd127-64k-lc-c8-prefill": {
+      "prefill_capture_count": 0,
+      "decode_capture_count": 8,
+      "prefill_actual_graph_seen": false,
+      "decode_actual_graph_seen": false,
+      "ib_requested": true,
+      "ib_log_mentions": 1489,
+      "network_backend_proven_by_counters": false
+    },
+    "evidence-kvserve-unified-pd127-64k-lc-c8-decode": {
+      "prefill_capture_count": 0,
+      "decode_capture_count": 8,
+      "prefill_actual_graph_seen": false,
+      "decode_actual_graph_seen": true,
+      "ib_requested": true,
+      "ib_log_mentions": 19,
+      "network_backend_proven_by_counters": false
+    }
+  },
+  "accuracy_verified": false,
+  "notes": "Full window includes inter-wave control gaps after warmups; IB log mentions alone do not prove physical link bandwidth. P/D transmit windows require matching sender traces, not invented disk GET metrics.",
+  "prefill_graph_exercised": false,
+  "decode_graph_exercised": true,
+  "full_window_input_token_s": 11081.70550042728,
+  "transmitted_payload_bytes": 4763725119,
+  "transmitted_bytes_by_component": {
+    "kvserve_frame": 4340135487,
+    "gdn_int4": 414070272,
+    "qwen_ple": 8848128,
+    "qwen_qsa_ring": 594432,
+    "other": 76800
+  },
+  "rdma_api_activity_union_s": 0.223143158,
+  "smoke": false,
+  "formal_performance_qualified": null,
+  "qualification_errors": []
+}

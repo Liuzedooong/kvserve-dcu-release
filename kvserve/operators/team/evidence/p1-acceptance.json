@@ -1,0 +1,322 @@
+{
+  "node": "f14r2n18",
+  "image": "kvserve-dcu:sglang-0.5.18-sf_b075-original-mixhq-lc",
+  "image_id": "sha256:c2e2c9991ee317532e7639a1385e77ed8d3b267c13e14492a80b3e8a26265e05",
+  "scope": "Accepted operator benchmarks under the requirement document. See each result for setup.",
+  "accepted_directions": [
+    {
+      "direction": "4-bit BitPack",
+      "candidate": "u8x16-t256",
+      "method": "B",
+      "target_GBps": 150,
+      "GBps": 240.51266367799712,
+      "rounds_GBps": [
+        238.83618670655557,
+        240.51266367799712,
+        240.87606816000087
+      ],
+      "evidence": "bitpack/measurements/md-acceptance-bitpack.json"
+    },
+    {
+      "direction": "4-bit BitUnpack",
+      "candidate": "u32x4-t128",
+      "method": "B",
+      "target_GBps": 150,
+      "GBps": 222.96496380621247,
+      "rounds_GBps": [
+        222.96496380621247,
+        222.77264447912228,
+        223.55917733286157
+      ],
+      "evidence": "bitunpack/measurements/md-acceptance-decode.json"
+    },
+    {
+      "direction": "Cascaded encode",
+      "candidate": "native_wave_encode",
+      "method": "B",
+      "target_GBps": 150,
+      "GBps": 174.1623782150248,
+      "rounds_GBps": [
+        174.1535387458108,
+        174.1623782150248,
+        174.8147572209395
+      ],
+      "evidence": "cascaded/cascade-wave.json"
+    },
+    {
+      "direction": "Cascaded decode",
+      "candidate": "native_wave_decode",
+      "method": "B",
+      "target_GBps": 150,
+      "GBps": 211.2314449227069,
+      "rounds_GBps": [
+        209.32006192643615,
+        211.2314449227069,
+        212.17935448305818
+      ],
+      "evidence": "cascaded/cascade-wave.json"
+    },
+    {
+      "direction": "DCT-II inverse",
+      "candidate": "fp16-64x128x64x4-transpose_weights=True-waves_per_eu=4",
+      "method": "C",
+      "target_GBps": 100,
+      "minimum_GBps": 100.8475536555001,
+      "processes": [
+        {
+          "sample_file": "presigned-transpose-1.json",
+          "process_GBps": 100.87240046522115,
+          "rounds_GBps": [
+            101.82688856313864,
+            100.87240046522115,
+            100.8475536555001
+          ],
+          "quality": {
+            "layer0": {
+              "bit_exact": false,
+              "max_abs_vs_reference": 0.015625,
+              "relative_rms_vs_reference": 0.0005647204374145127,
+              "error_vs_fp32_ratio": 1.0092715027885353
+            },
+            "layer17": {
+              "bit_exact": false,
+              "max_abs_vs_reference": 0.015625,
+              "relative_rms_vs_reference": 0.0005167018033515582,
+              "error_vs_fp32_ratio": 1.0126712299399407
+            },
+            "roundtrip0": 0.015625,
+            "roundtrip17": 0.03125
+          }
+        },
+        {
+          "sample_file": "presigned-transpose-2.json",
+          "process_GBps": 102.48847078273872,
+          "rounds_GBps": [
+            102.48847078273872,
+            102.83951880734135,
+            101.80041879701389
+          ],
+          "quality": {
+            "layer0": {
+              "bit_exact": false,
+              "max_abs_vs_reference": 0.015625,
+              "relative_rms_vs_reference": 0.0005647204374145127,
+              "error_vs_fp32_ratio": 1.0092715027885353
+            },
+            "layer17": {
+              "bit_exact": false,
+              "max_abs_vs_reference": 0.015625,
+              "relative_rms_vs_reference": 0.0005167018033515582,
+              "error_vs_fp32_ratio": 1.0126712299399407
+            },
+            "roundtrip0": 0.015625,
+            "roundtrip17": 0.03125
+          }
+        },
+        {
+          "sample_file": "presigned-transpose-3.json",
+          "process_GBps": 100.9571975917527,
+          "rounds_GBps": [
+            100.9571975917527,
+            100.88482846196312,
+            101.62927353365744
+          ],
+          "quality": {
+            "layer0": {
+              "bit_exact": false,
+              "max_abs_vs_reference": 0.015625,
+              "relative_rms_vs_reference": 0.0005647204374145127,
+              "error_vs_fp32_ratio": 1.0092715027885353
+            },
+            "layer17": {
+              "bit_exact": false,
+              "max_abs_vs_reference": 0.015625,
+              "relative_rms_vs_reference": 0.0005167018033515582,
+              "error_vs_fp32_ratio": 1.0126712299399407
+            },
+            "roundtrip0": 0.015625,
+            "roundtrip17": 0.03125
+          }
+        }
+      ],
+      "evidence": "dct-inverse/results/presigned-accepted-inverse.json"
+    },
+    {
+      "direction": "Haar forward",
+      "candidate": "transpose-mfma16",
+      "method": "C",
+      "target_GBps": 100,
+      "minimum_GBps": 100.81143468433179,
+      "maximum_GBps": 101.82688856313864,
+      "processes": [
+        {
+          "sample_file": "folded-rotation-1.json",
+          "process_GBps": 101.579989565258,
+          "rounds_GBps": [
+            101.74062480646319,
+            101.579989565258,
+            100.98096634125578
+          ],
+          "quality": {
+            "layer0": {
+              "bit_exact": false,
+              "max_abs_vs_reference": 0.03125,
+              "relative_rms_vs_reference": 0.0008601164017047451,
+              "error_vs_fp32_ratio": 1.0074210763815654
+            },
+            "roundtrip0": 0.015625,
+            "layer17": {
+              "bit_exact": false,
+              "max_abs_vs_reference": 0.0625,
+              "relative_rms_vs_reference": 0.0008656685100787921,
+              "error_vs_fp32_ratio": 1.007611450038404
+            },
+            "roundtrip17": 0.01953125
+          }
+        },
+        {
+          "sample_file": "folded-rotation-2.json",
+          "process_GBps": 101.77741279269813,
+          "rounds_GBps": [
+            101.77741279269813,
+            101.82688856313864,
+            101.23633564201089
+          ],
+          "quality": {
+            "layer0": {
+              "bit_exact": false,
+              "max_abs_vs_reference": 0.03125,
+              "relative_rms_vs_reference": 0.0008601164017047451,
+              "error_vs_fp32_ratio": 1.0074210763815654
+            },
+            "roundtrip0": 0.015625,
+            "layer17": {
+              "bit_exact": false,
+              "max_abs_vs_reference": 0.0625,
+              "relative_rms_vs_reference": 0.0008656685100787921,
+              "error_vs_fp32_ratio": 1.007611450038404
+            },
+            "roundtrip17": 0.01953125
+          }
+        },
+        {
+          "sample_file": "folded-rotation-3.json",
+          "process_GBps": 101.24999162253813,
+          "rounds_GBps": [
+            100.81143468433179,
+            101.24999162253813,
+            101.48270826469188
+          ],
+          "quality": {
+            "layer0": {
+              "bit_exact": false,
+              "max_abs_vs_reference": 0.03125,
+              "relative_rms_vs_reference": 0.0008601164017047451,
+              "error_vs_fp32_ratio": 1.0074210763815654
+            },
+            "roundtrip0": 0.015625,
+            "layer17": {
+              "bit_exact": false,
+              "max_abs_vs_reference": 0.0625,
+              "relative_rms_vs_reference": 0.0008656685100787921,
+              "error_vs_fp32_ratio": 1.007611450038404
+            },
+            "roundtrip17": 0.01953125
+          }
+        }
+      ],
+      "evidence": "haar/results/folded-accepted-haar.json"
+    },
+    {
+      "direction": "Haar inverse",
+      "candidate": "transpose-mfma16",
+      "method": "C",
+      "target_GBps": 100,
+      "minimum_GBps": 101.29781658090592,
+      "maximum_GBps": 102.53630589159182,
+      "processes": [
+        {
+          "sample_file": "folded-rotation-1.json",
+          "process_GBps": 101.78891449492018,
+          "rounds_GBps": [
+            101.29781658090592,
+            101.78891449492018,
+            101.91560500504636
+          ],
+          "quality": {
+            "layer0": {
+              "bit_exact": false,
+              "max_abs_vs_reference": 0.015625,
+              "relative_rms_vs_reference": 0.0006080982785372319,
+              "error_vs_fp32_ratio": 1.0124801170946571
+            },
+            "roundtrip0": 0.015625,
+            "layer17": {
+              "bit_exact": false,
+              "max_abs_vs_reference": 0.015625,
+              "relative_rms_vs_reference": 0.0005664532787159821,
+              "error_vs_fp32_ratio": 1.017713840091461
+            },
+            "roundtrip17": 0.01953125
+          }
+        },
+        {
+          "sample_file": "folded-rotation-2.json",
+          "process_GBps": 101.91329872643432,
+          "rounds_GBps": [
+            102.4616559896823,
+            101.88908910138902,
+            101.91329872643432
+          ],
+          "quality": {
+            "layer0": {
+              "bit_exact": false,
+              "max_abs_vs_reference": 0.015625,
+              "relative_rms_vs_reference": 0.0006080982785372319,
+              "error_vs_fp32_ratio": 1.0124801170946571
+            },
+            "roundtrip0": 0.015625,
+            "layer17": {
+              "bit_exact": false,
+              "max_abs_vs_reference": 0.015625,
+              "relative_rms_vs_reference": 0.0005664532787159821,
+              "error_vs_fp32_ratio": 1.017713840091461
+            },
+            "roundtrip17": 0.01953125
+          }
+        },
+        {
+          "sample_file": "folded-rotation-3.json",
+          "process_GBps": 102.45932493164591,
+          "rounds_GBps": [
+            101.59259254163086,
+            102.45932493164591,
+            102.53630589159182
+          ],
+          "quality": {
+            "layer0": {
+              "bit_exact": false,
+              "max_abs_vs_reference": 0.015625,
+              "relative_rms_vs_reference": 0.0006080982785372319,
+              "error_vs_fp32_ratio": 1.0124801170946571
+            },
+            "roundtrip0": 0.015625,
+            "layer17": {
+              "bit_exact": false,
+              "max_abs_vs_reference": 0.015625,
+              "relative_rms_vs_reference": 0.0005664532787159821,
+              "error_vs_fp32_ratio": 1.017713840091461
+            },
+            "roundtrip17": 0.01953125
+          }
+        }
+      ],
+      "evidence": "haar/results/folded-accepted-haar.json"
+    }
+  ],
+  "constraints": {
+    "Cascaded": "full 16 KiB chunks up to 16 MiB",
+    "DCT-II inverse": "BF16 tensor input/output, FP16 matrix operands and FP32 accumulation. Numeric rounding differs from the BF16 reference. Operator benchmark on real captured KV.",
+    "Haar": "BF16 tensor I/O, FP16 matrix operands with FP32 accumulation. Rounding differs from the BF16 implementation."
+  }
+}

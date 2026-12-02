@@ -1,0 +1,8 @@
+{
+  "qwen-d256-packed.h": "f42cdb2d790b5655969346d6e2d70fb662361862cbc09b663482064ccdc70060",
+  "qwen-opt66-native.hip": "ae3372674c27dd6f73b74735ecb12eac59dd83a96fb3ae2e893a36a5d1ed8d98",
+  "qwen-opt67-tuned.hip": "f7abe41b1fb26d00db7307d6bd7ce518c619558541d933c13ee2b4a4682b97d6",
+  "qwen-opt70-restore.hip": "6022dc4351af495d9a8415ecdc8b9cd9eb8af948a81b4acc8031908de760a0db",
+  "qwen-opt75-page-spec.hip": "da8aeb2be543cde89223da7046daa7a9ddde51f1ac36e7cd7af6c7ff4cd723b3",
+  "qwen-final-front.hip": "7c5b7ad9deea260c766344eaf0012c532e6c458f99c3eecb897a20e7609829b1"
+}

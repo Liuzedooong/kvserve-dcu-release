@@ -1,0 +1,90 @@
+{
+  "profile": "dcu-int8-g128-v1-3b15a03c20f78e6b1343b9d8",
+  "mode": "int8",
+  "model": "Qwen3-8B",
+  "backend": "SCNet vLLM 0.28.1 HCU gfx936",
+  "route": "two-node Mooncake TCP P/D",
+  "requests": 3,
+  "expected_answer": 3,
+  "exact_output": 2,
+  "transferred_bytes": 189775872,
+  "raw_bytes": 368050176,
+  "transferred_pages": 39,
+  "per_request": [
+    {
+      "request_id": "kvserve-int4-779bcbc451",
+      "prompt_tokens": 330,
+      "pd_s": 0.5415585497394204,
+      "pd_text": " France. The question",
+      "raw_text": " France. The question",
+      "pd_token_ids": [
+        9625,
+        13,
+        576,
+        3405
+      ],
+      "raw_token_ids": [
+        9625,
+        13,
+        576,
+        3405
+      ],
+      "expected_answer_present": true,
+      "same_output": true,
+      "pages": 6,
+      "bytes": 29196288,
+      "raw_bytes": 56623104,
+      "compression_ratio": 1.9393939393939394
+    },
+    {
+      "request_id": "kvserve-int4-b0c3ef4989",
+      "prompt_tokens": 731,
+      "pd_s": 0.6081636883318424,
+      "pd_text": " Oslo is in Norway",
+      "raw_text": " Oslo is in Norway",
+      "pd_token_ids": [
+        57858,
+        374,
+        304,
+        31503
+      ],
+      "raw_token_ids": [
+        57858,
+        374,
+        304,
+        31503
+      ],
+      "expected_answer_present": true,
+      "same_output": true,
+      "pages": 12,
+      "bytes": 58392576,
+      "raw_bytes": 113246208,
+      "compression_ratio": 1.9393939393939394
+    },
+    {
+      "request_id": "kvserve-int4-6d617bebf2",
+      "prompt_tokens": 1291,
+      "pd_s": 0.906306266784668,
+      "pd_text": " Italy. Question:",
+      "raw_text": " Italy. Rome is",
+      "pd_token_ids": [
+        15344,
+        13,
+        15846,
+        25
+      ],
+      "raw_token_ids": [
+        15344,
+        13,
+        21718,
+        374
+      ],
+      "expected_answer_present": true,
+      "same_output": false,
+      "pages": 21,
+      "bytes": 102187008,
+      "raw_bytes": 198180864,
+      "compression_ratio": 1.9393939393939394
+    }
+  ]
+}

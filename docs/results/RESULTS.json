@@ -1,0 +1,1117 @@
+{
+  "source": "C:\\Users\\Administrator\\Documents\\ChatGPT\\DCU优化\\deliverables\\KVServe_DCU_Compare_20261129",
+  "remote_code_directory": "/public/share/rogon_admin/KVServe_DCU_Compare_20261129",
+  "image": "sha256:461f8146292d3ca327f0b44350cbe2f29650783d2fa4b1d9179b21fc8a190ec5",
+  "scenarios_completed": 3,
+  "cases": 10,
+  "formal_requests": 544,
+  "results": [
+    {
+      "scene": "pd",
+      "arm": "raw",
+      "concurrency": 20,
+      "requests": 80,
+      "input_token_s": 237269.9305332274,
+      "fresh_input_token_s": 463.41783307270975,
+      "output_token_s": 14.48180728352218,
+      "ttft_mean_s": 4.19149609515,
+      "ttft_p50_s": 4.198777637999999,
+      "tpot_mean_ms": 329.7046524708333,
+      "full_wall_s": 22.096689573,
+      "read_or_send_api_s": 2.072484581,
+      "read_or_send_scope": "Sender native transfer API activity union over both TP ranks and all formal waves; not pure IB hardware time",
+      "cached_historical_tokens": 5232640,
+      "recomputed_historical_tokens": 0,
+      "graph_requested": {
+        "decode": true,
+        "prefill": false
+      },
+      "actual_graph": {
+        "prefill": {
+          "flags": {
+            "False": 30
+          },
+          "observed_true": false
+        },
+        "decode": {
+          "flags": {
+            "True": 35
+          },
+          "observed_true": true
+        }
+      },
+      "qualification_passed": true,
+      "input_recipe_sha256": "aa52ba316a21319548b909082f3d2fed05d5c11534e7f2e0b8e1e3a73cd1047c",
+      "transmitted_payload_bytes": 81745948160,
+      "evidence": "/dev/shm/kvserve-three-formal-20261129a/pd/c29a-pd-c20-raw",
+      "accuracy_verified": false,
+      "test_group": "raw",
+      "measured_group_name": "raw"
+    },
+    {
+      "scene": "pd",
+      "arm": "kvserve",
+      "concurrency": 20,
+      "requests": 80,
+      "input_token_s": 613778.5763319853,
+      "fresh_input_token_s": 1198.7862818984088,
+      "output_token_s": 37.462071309325275,
+      "ttft_mean_s": 1.6755777706625,
+      "ttft_p50_s": 1.6762815985000001,
+      "tpot_mean_ms": 51.40104072083333,
+      "full_wall_s": 8.541972956,
+      "read_or_send_api_s": 0.586195655,
+      "read_or_send_scope": "Sender native transfer API activity union over both TP ranks and all formal waves; not pure IB hardware time",
+      "cached_historical_tokens": 5232640,
+      "recomputed_historical_tokens": 0,
+      "graph_requested": {
+        "decode": true,
+        "prefill": false
+      },
+      "actual_graph": {
+        "evidence-kvserve-unified-c29a-pd-c20-lc-decode": {
+          "prefill_capture_count": 0,
+          "decode_capture_count": 14,
+          "prefill_actual_graph_seen": false,
+          "decode_actual_graph_seen": true,
+          "ib_requested": true,
+          "ib_log_mentions": 19,
+          "network_backend_proven_by_counters": false
+        },
+        "evidence-kvserve-unified-c29a-pd-c20-lc-prefill": {
+          "prefill_capture_count": 0,
+          "decode_capture_count": 14,
+          "prefill_actual_graph_seen": false,
+          "decode_actual_graph_seen": false,
+          "ib_requested": true,
+          "ib_log_mentions": 2777,
+          "network_backend_proven_by_counters": false
+        }
+      },
+      "qualification_passed": true,
+      "input_recipe_sha256": "aa52ba316a21319548b909082f3d2fed05d5c11534e7f2e0b8e1e3a73cd1047c",
+      "transmitted_payload_bytes": 15897896999,
+      "evidence": "/dev/shm/kvserve-three-formal-20261129a/pd/c29a-pd-c20-lc",
+      "accuracy_verified": false,
+      "test_group": "kvserve",
+      "measured_group_name": "lc"
+    },
+    {
+      "scene": "ssd_l3",
+      "arm": "raw",
+      "concurrency": 8,
+      "requests": 32,
+      "input_token_s": 25692.61041286112,
+      "fresh_input_token_s": 194.53487804274275,
+      "output_token_s": 6.225116097367767,
+      "ttft_mean_s": 16.1309320913125,
+      "ttft_p50_s": 12.2894621455,
+      "tpot_mean_ms": 258.353181875,
+      "full_wall_s": 82.247462054,
+      "read_or_send_api_s": 25.026980121,
+      "read_or_send_scope": "Union across four ranks and all formal waves; native GET/H2D API activity, not pure SSD hardware time",
+      "cached_historical_tokens": 2097152,
+      "historical_recomputation_source": "client cache counts; LC also verifies actual model-forward traces",
+      "graph_requested": {
+        "decode": true,
+        "prefill": false
+      },
+      "actual_graph": {
+        "decode": [
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True"
+        ],
+        "prefill": [
+          "False",
+          "False",
+          "False",
+          "False",
+          "False"
+        ]
+      },
+      "qualification_passed": true,
+      "input_recipe_sha256": "dd60ebc632b3725064551a97f6f52c5d5b729cee4af0aeb49fce4e619968d24d",
+      "read_payload_bytes": 65418563584,
+      "evidence": "/dev/shm/kvserve-three-formal-20261129a/ssd_l3/c29a-ssd_l3-c8-raw",
+      "accuracy_verified": false,
+      "recomputed_historical_tokens": 0,
+      "test_group": "raw",
+      "measured_group_name": "raw"
+    },
+    {
+      "scene": "ssd_l3",
+      "arm": "kvserve",
+      "concurrency": 8,
+      "requests": 32,
+      "input_token_s": 139540.81980905586,
+      "fresh_input_token_s": 1056.5511221837774,
+      "output_token_s": 33.809635909880875,
+      "ttft_mean_s": 2.62953164325,
+      "ttft_p50_s": 1.7681769109999999,
+      "tpot_mean_ms": 37.74871767083334,
+      "full_wall_s": 15.143611761,
+      "read_or_send_api_s": 3.152729753,
+      "read_or_send_scope": "Union across four ranks and all formal waves; native GET/H2D API activity, not pure SSD hardware time",
+      "cached_historical_tokens": 2097152,
+      "historical_recomputation_source": "client cache counts; LC also verifies actual model-forward traces",
+      "graph_requested": {
+        "decode": true,
+        "prefill": false
+      },
+      "actual_graph": {
+        "0": {
+          "prefill": {
+            "calls": 4,
+            "used": 0
+          },
+          "decode": {
+            "calls": 64,
+            "used": 64
+          }
+        },
+        "1": {
+          "prefill": {
+            "calls": 4,
+            "used": 0
+          },
+          "decode": {
+            "calls": 64,
+            "used": 64
+          }
+        },
+        "2": {
+          "prefill": {
+            "calls": 4,
+            "used": 0
+          },
+          "decode": {
+            "calls": 64,
+            "used": 64
+          }
+        },
+        "3": {
+          "prefill": {
+            "calls": 4,
+            "used": 0
+          },
+          "decode": {
+            "calls": 64,
+            "used": 64
+          }
+        }
+      },
+      "qualification_passed": true,
+      "input_recipe_sha256": "dd60ebc632b3725064551a97f6f52c5d5b729cee4af0aeb49fce4e619968d24d",
+      "read_payload_bytes": 12073943384,
+      "evidence": "/dev/shm/kvserve-three-formal-20261129a/ssd_l3/c29a-ssd_l3-c8-lc",
+      "accuracy_verified": false,
+      "recomputed_historical_tokens": 0,
+      "actual_new_forward_tokens": 16000,
+      "test_group": "kvserve",
+      "measured_group_name": "lc"
+    },
+    {
+      "scene": "ssd_l3",
+      "arm": "raw",
+      "concurrency": 16,
+      "requests": 64,
+      "input_token_s": 28880.440713364264,
+      "fresh_input_token_s": 218.67194192080277,
+      "output_token_s": 6.997502141465689,
+      "ttft_mean_s": 24.0846997774375,
+      "ttft_p50_s": 18.316045432,
+      "tpot_mean_ms": 256.66601313229165,
+      "full_wall_s": 146.337933065,
+      "read_or_send_api_s": 51.627163067,
+      "read_or_send_scope": "Union across four ranks and all formal waves; native GET/H2D API activity, not pure SSD hardware time",
+      "cached_historical_tokens": 4194304,
+      "historical_recomputation_source": "client cache counts; LC also verifies actual model-forward traces",
+      "graph_requested": {
+        "decode": true,
+        "prefill": false
+      },
+      "actual_graph": {
+        "decode": [
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True"
+        ],
+        "prefill": [
+          "False",
+          "False",
+          "False",
+          "False",
+          "False",
+          "False",
+          "False",
+          "False"
+        ]
+      },
+      "qualification_passed": true,
+      "input_recipe_sha256": "648d1ea80d26adb4f88b097ed0952e4174d81cefad03bb0c772135c078976301",
+      "read_payload_bytes": 130837127168,
+      "evidence": "/dev/shm/kvserve-three-formal-20261129a/ssd_l3/c29a-ssd_l3-c16-raw",
+      "accuracy_verified": false,
+      "recomputed_historical_tokens": 0,
+      "test_group": "raw",
+      "measured_group_name": "raw"
+    },
+    {
+      "scene": "ssd_l3",
+      "arm": "kvserve",
+      "concurrency": 16,
+      "requests": 64,
+      "input_token_s": 153420.8514057765,
+      "fresh_input_token_s": 1161.6455524696871,
+      "output_token_s": 37.17265767902998,
+      "ttft_mean_s": 3.87970305109375,
+      "ttft_p50_s": 2.933244104,
+      "tpot_mean_ms": 40.017802708333335,
+      "full_wall_s": 27.547129098,
+      "read_or_send_api_s": 5.458885992,
+      "read_or_send_scope": "Union across four ranks and all formal waves; native GET/H2D API activity, not pure SSD hardware time",
+      "cached_historical_tokens": 4194304,
+      "historical_recomputation_source": "client cache counts; LC also verifies actual model-forward traces",
+      "graph_requested": {
+        "decode": true,
+        "prefill": false
+      },
+      "actual_graph": {
+        "0": {
+          "prefill": {
+            "calls": 8,
+            "used": 0
+          },
+          "decode": {
+            "calls": 128,
+            "used": 128
+          }
+        },
+        "1": {
+          "prefill": {
+            "calls": 8,
+            "used": 0
+          },
+          "decode": {
+            "calls": 128,
+            "used": 128
+          }
+        },
+        "2": {
+          "prefill": {
+            "calls": 8,
+            "used": 0
+          },
+          "decode": {
+            "calls": 128,
+            "used": 128
+          }
+        },
+        "3": {
+          "prefill": {
+            "calls": 8,
+            "used": 0
+          },
+          "decode": {
+            "calls": 128,
+            "used": 128
+          }
+        }
+      },
+      "qualification_passed": true,
+      "input_recipe_sha256": "648d1ea80d26adb4f88b097ed0952e4174d81cefad03bb0c772135c078976301",
+      "read_payload_bytes": 24151141704,
+      "evidence": "/dev/shm/kvserve-three-formal-20261129a/ssd_l3/c29a-ssd_l3-c16-lc",
+      "accuracy_verified": false,
+      "recomputed_historical_tokens": 0,
+      "actual_new_forward_tokens": 32000,
+      "test_group": "kvserve",
+      "measured_group_name": "lc"
+    },
+    {
+      "scene": "hbm_cpu_offload",
+      "arm": "raw",
+      "concurrency": 8,
+      "requests": 32,
+      "input_token_s": 38133.97584679888,
+      "fresh_input_token_s": 288.7362639075571,
+      "output_token_s": 9.239560445041828,
+      "ttft_mean_s": 9.88496991809375,
+      "ttft_p50_s": 5.672500312,
+      "tpot_mean_ms": 260.20330923958335,
+      "full_wall_s": 55.413891499,
+      "read_or_send_api_s": 0.0,
+      "read_or_send_scope": "Union across four ranks and all formal waves; native GET/H2D API activity, not pure SSD hardware time",
+      "cached_historical_tokens": 2097152,
+      "historical_recomputation_source": "client cache counts; LC also verifies actual model-forward traces",
+      "graph_requested": {
+        "decode": true,
+        "prefill": false
+      },
+      "actual_graph": {
+        "decode": [
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True"
+        ],
+        "prefill": [
+          "False",
+          "False",
+          "False",
+          "False",
+          "False",
+          "False",
+          "False",
+          "False"
+        ]
+      },
+      "qualification_passed": true,
+      "input_recipe_sha256": "dd60ebc632b3725064551a97f6f52c5d5b729cee4af0aeb49fce4e619968d24d",
+      "read_payload_bytes": 0,
+      "evidence": "/dev/shm/kvserve-three-formal-20261129a/hbm_cpu_offload/c29a-hbm_cpu_offload-c8-raw",
+      "accuracy_verified": false,
+      "recomputed_historical_tokens": 0,
+      "test_group": "raw",
+      "measured_group_name": "raw"
+    },
+    {
+      "scene": "hbm_cpu_offload",
+      "arm": "kvserve",
+      "concurrency": 8,
+      "requests": 32,
+      "input_token_s": 225738.97950390266,
+      "fresh_input_token_s": 1709.211486945777,
+      "output_token_s": 54.694767582264866,
+      "ttft_mean_s": 1.6906591348125,
+      "ttft_p50_s": 1.1447854849999999,
+      "tpot_mean_ms": 38.9599094875,
+      "full_wall_s": 9.361041698,
+      "read_or_send_api_s": 0.0,
+      "read_or_send_scope": "Union across four ranks and all formal waves; native GET/H2D API activity, not pure SSD hardware time",
+      "cached_historical_tokens": 2097152,
+      "historical_recomputation_source": "client cache counts; LC also verifies actual model-forward traces",
+      "graph_requested": {
+        "decode": true,
+        "prefill": false
+      },
+      "actual_graph": {
+        "0": {
+          "prefill": {
+            "calls": 4,
+            "used": 0
+          },
+          "decode": {
+            "calls": 64,
+            "used": 64
+          }
+        },
+        "1": {
+          "prefill": {
+            "calls": 4,
+            "used": 0
+          },
+          "decode": {
+            "calls": 64,
+            "used": 64
+          }
+        },
+        "2": {
+          "prefill": {
+            "calls": 4,
+            "used": 0
+          },
+          "decode": {
+            "calls": 64,
+            "used": 64
+          }
+        },
+        "3": {
+          "prefill": {
+            "calls": 4,
+            "used": 0
+          },
+          "decode": {
+            "calls": 64,
+            "used": 64
+          }
+        }
+      },
+      "qualification_passed": true,
+      "input_recipe_sha256": "dd60ebc632b3725064551a97f6f52c5d5b729cee4af0aeb49fce4e619968d24d",
+      "read_payload_bytes": 0,
+      "evidence": "/dev/shm/kvserve-three-formal-20261129a/hbm_cpu_offload/c29a-hbm_cpu_offload-c8-lc",
+      "accuracy_verified": false,
+      "recomputed_historical_tokens": 0,
+      "actual_new_forward_tokens": 16000,
+      "test_group": "kvserve",
+      "measured_group_name": "lc"
+    },
+    {
+      "scene": "hbm_cpu_offload",
+      "arm": "raw",
+      "concurrency": 16,
+      "requests": 64,
+      "input_token_s": 44220.79411366564,
+      "fresh_input_token_s": 334.82338507530466,
+      "output_token_s": 10.71434832240975,
+      "ttft_mean_s": 14.586999825421875,
+      "ttft_p50_s": 8.721826805,
+      "tpot_mean_ms": 261.99737297708333,
+      "full_wall_s": 95.572774861,
+      "read_or_send_api_s": 0.889032844,
+      "read_or_send_scope": "Union across four ranks and all formal waves; native GET/H2D API activity, not pure SSD hardware time",
+      "cached_historical_tokens": 4194304,
+      "historical_recomputation_source": "client cache counts; LC also verifies actual model-forward traces",
+      "graph_requested": {
+        "decode": true,
+        "prefill": false
+      },
+      "actual_graph": {
+        "decode": [
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True",
+          "True"
+        ],
+        "prefill": [
+          "False",
+          "False",
+          "False",
+          "False",
+          "False",
+          "False",
+          "False",
+          "False",
+          "False",
+          "False",
+          "False",
+          "False"
+        ]
+      },
+      "qualification_passed": true,
+      "input_recipe_sha256": "648d1ea80d26adb4f88b097ed0952e4174d81cefad03bb0c772135c078976301",
+      "read_payload_bytes": 1835532800,
+      "evidence": "/dev/shm/kvserve-three-formal-20261129a/hbm_cpu_offload/c29a-hbm_cpu_offload-c16-raw",
+      "accuracy_verified": false,
+      "recomputed_historical_tokens": 0,
+      "test_group": "raw",
+      "measured_group_name": "raw"
+    },
+    {
+      "scene": "hbm_cpu_offload",
+      "arm": "kvserve",
+      "concurrency": 16,
+      "requests": 64,
+      "input_token_s": 200717.35661864816,
+      "fresh_input_token_s": 1519.757076584349,
+      "output_token_s": 48.63222645069917,
+      "ttft_mean_s": 3.487635771921875,
+      "ttft_p50_s": 2.096457767,
+      "tpot_mean_ms": 43.29875871458333,
+      "full_wall_s": 21.055996707,
+      "read_or_send_api_s": 0.037866015,
+      "read_or_send_scope": "Union across four ranks and all formal waves; native GET/H2D API activity, not pure SSD hardware time",
+      "cached_historical_tokens": 4194304,
+      "historical_recomputation_source": "client cache counts; LC also verifies actual model-forward traces",
+      "graph_requested": {
+        "decode": true,
+        "prefill": false
+      },
+      "actual_graph": {
+        "0": {
+          "prefill": {
+            "calls": 12,
+            "used": 0
+          },
+          "decode": {
+            "calls": 128,
+            "used": 128
+          }
+        },
+        "1": {
+          "prefill": {
+            "calls": 12,
+            "used": 0
+          },
+          "decode": {
+            "calls": 128,
+            "used": 128
+          }
+        },
+        "2": {
+          "prefill": {
+            "calls": 12,
+            "used": 0
+          },
+          "decode": {
+            "calls": 128,
+            "used": 128
+          }
+        },
+        "3": {
+          "prefill": {
+            "calls": 12,
+            "used": 0
+          },
+          "decode": {
+            "calls": 128,
+            "used": 128
+          }
+        }
+      },
+      "qualification_passed": true,
+      "input_recipe_sha256": "648d1ea80d26adb4f88b097ed0952e4174d81cefad03bb0c772135c078976301",
+      "read_payload_bytes": 245907156,
+      "evidence": "/dev/shm/kvserve-three-formal-20261129a/hbm_cpu_offload/c29a-hbm_cpu_offload-c16-lc",
+      "accuracy_verified": false,
+      "recomputed_historical_tokens": 0,
+      "actual_new_forward_tokens": 32000,
+      "test_group": "kvserve",
+      "measured_group_name": "lc"
+    }
+  ],
+  "comparisons": [
+    {
+      "scene": "pd",
+      "concurrency": 20,
+      "raw_input_token_s": 237269.9305332274,
+      "kvserve_input_token_s": 613778.5763319853,
+      "raw_output_token_s": 14.48180728352218,
+      "kvserve_output_token_s": 37.462071309325275,
+      "output_speedup": 2.5868367515117194,
+      "raw_ttft_mean_s": 4.19149609515,
+      "kvserve_ttft_mean_s": 1.6755777706625,
+      "raw_ttft_p50_s": 4.198777637999999,
+      "kvserve_ttft_p50_s": 1.6762815985000001,
+      "raw_tpot_mean_ms": 329.7046524708333,
+      "kvserve_tpot_mean_ms": 51.40104072083333,
+      "raw_api_s": 2.072484581,
+      "kvserve_api_s": 0.586195655,
+      "api_saved_s": 1.4862889259999998,
+      "api_speedup": 3.535482672589922,
+      "api_scope": "Sender native transfer API activity union over both TP ranks and all formal waves; not pure IB hardware time",
+      "reference": "matched native RAW from this run",
+      "compression_ratio": 5.1419346952079215,
+      "compression_ratio_scope": "total actual P/D payload",
+      "codec_only_causality": false,
+      "accuracy_verified": false
+    },
+    {
+      "scene": "ssd_l3",
+      "concurrency": 8,
+      "raw_input_token_s": 25692.61041286112,
+      "kvserve_input_token_s": 139540.81980905586,
+      "raw_output_token_s": 6.225116097367767,
+      "kvserve_output_token_s": 33.809635909880875,
+      "output_speedup": 5.431165520620084,
+      "raw_ttft_mean_s": 16.1309320913125,
+      "kvserve_ttft_mean_s": 2.62953164325,
+      "raw_ttft_p50_s": 12.2894621455,
+      "kvserve_ttft_p50_s": 1.7681769109999999,
+      "raw_tpot_mean_ms": 258.353181875,
+      "kvserve_tpot_mean_ms": 37.74871767083334,
+      "raw_api_s": 25.026980121,
+      "kvserve_api_s": 3.152729753,
+      "api_saved_s": 21.874250368000002,
+      "api_speedup": 7.938193908686724,
+      "api_scope": "Union across four ranks and all formal waves; native GET/H2D API activity, not pure SSD hardware time",
+      "reference": "matched native RAW from this run",
+      "compression_ratio": null,
+      "compression_ratio_scope": "Not inferred from GET traffic: residency/read counts can differ",
+      "codec_only_causality": false,
+      "accuracy_verified": false
+    },
+    {
+      "scene": "ssd_l3",
+      "concurrency": 16,
+      "raw_input_token_s": 28880.440713364264,
+      "kvserve_input_token_s": 153420.8514057765,
+      "raw_output_token_s": 6.997502141465689,
+      "kvserve_output_token_s": 37.17265767902998,
+      "output_speedup": 5.312275284455124,
+      "raw_ttft_mean_s": 24.0846997774375,
+      "kvserve_ttft_mean_s": 3.87970305109375,
+      "raw_ttft_p50_s": 18.316045432,
+      "kvserve_ttft_p50_s": 2.933244104,
+      "raw_tpot_mean_ms": 256.66601313229165,
+      "kvserve_tpot_mean_ms": 40.017802708333335,
+      "raw_api_s": 51.627163067,
+      "kvserve_api_s": 5.458885992,
+      "api_saved_s": 46.168277075,
+      "api_speedup": 9.457453982856508,
+      "api_scope": "Union across four ranks and all formal waves; native GET/H2D API activity, not pure SSD hardware time",
+      "reference": "matched native RAW from this run",
+      "compression_ratio": null,
+      "compression_ratio_scope": "Not inferred from GET traffic: residency/read counts can differ",
+      "codec_only_causality": false,
+      "accuracy_verified": false
+    },
+    {
+      "scene": "hbm_cpu_offload",
+      "concurrency": 8,
+      "raw_input_token_s": 38133.97584679888,
+      "kvserve_input_token_s": 225738.97950390266,
+      "raw_output_token_s": 9.239560445041828,
+      "kvserve_output_token_s": 54.694767582264866,
+      "output_speedup": 5.919628742903609,
+      "raw_ttft_mean_s": 9.88496991809375,
+      "kvserve_ttft_mean_s": 1.6906591348125,
+      "raw_ttft_p50_s": 5.672500312,
+      "kvserve_ttft_p50_s": 1.1447854849999999,
+      "raw_tpot_mean_ms": 260.20330923958335,
+      "kvserve_tpot_mean_ms": 38.9599094875,
+      "raw_api_s": 0.0,
+      "kvserve_api_s": 0.0,
+      "api_saved_s": 0.0,
+      "api_speedup": null,
+      "api_scope": "Union across four ranks and all formal waves; native GET/H2D API activity, not pure SSD hardware time",
+      "reference": "matched native RAW from this run",
+      "compression_ratio": null,
+      "compression_ratio_scope": "Not inferred from GET traffic: residency/read counts can differ",
+      "codec_only_causality": false,
+      "accuracy_verified": false
+    },
+    {
+      "scene": "hbm_cpu_offload",
+      "concurrency": 16,
+      "raw_input_token_s": 44220.79411366564,
+      "kvserve_input_token_s": 200717.35661864816,
+      "raw_output_token_s": 10.71434832240975,
+      "kvserve_output_token_s": 48.63222645069917,
+      "output_speedup": 4.538981278868985,
+      "raw_ttft_mean_s": 14.586999825421875,
+      "kvserve_ttft_mean_s": 3.487635771921875,
+      "raw_ttft_p50_s": 8.721826805,
+      "kvserve_ttft_p50_s": 2.096457767,
+      "raw_tpot_mean_ms": 261.99737297708333,
+      "kvserve_tpot_mean_ms": 43.29875871458333,
+      "raw_api_s": 0.889032844,
+      "kvserve_api_s": 0.037866015,
+      "api_saved_s": 0.8511668290000001,
+      "api_speedup": 23.478384086627546,
+      "api_scope": "Union across four ranks and all formal waves; native GET/H2D API activity, not pure SSD hardware time",
+      "reference": "matched native RAW from this run",
+      "compression_ratio": null,
+      "compression_ratio_scope": "Not inferred from GET traffic: residency/read counts can differ",
+      "codec_only_causality": false,
+      "accuracy_verified": false
+    }
+  ],
+  "checks": [
+    {
+      "case": "c29a-pd-c20-raw",
+      "passed": true,
+      "actual_graph_scope": "see qualification and model logs"
+    },
+    {
+      "case": "c29a-pd-c20-lc",
+      "passed": true,
+      "actual_graph_scope": "see qualification and model logs"
+    },
+    {
+      "case": "c29a-ssd_l3-c8-raw",
+      "passed": true,
+      "actual_graph_scope": "native batch logs; interior of formal wall window (edge seconds excluded)"
+    },
+    {
+      "case": "c29a-ssd_l3-c8-lc",
+      "passed": true,
+      "actual_graph_scope": "see qualification and model logs"
+    },
+    {
+      "case": "c29a-ssd_l3-c16-raw",
+      "passed": true,
+      "actual_graph_scope": "native batch logs; interior of formal wall window (edge seconds excluded)"
+    },
+    {
+      "case": "c29a-ssd_l3-c16-lc",
+      "passed": true,
+      "actual_graph_scope": "see qualification and model logs"
+    },
+    {
+      "case": "c29a-hbm_cpu_offload-c8-raw",
+      "passed": true,
+      "actual_graph_scope": "native batch logs; interior of formal wall window (edge seconds excluded)"
+    },
+    {
+      "case": "c29a-hbm_cpu_offload-c8-lc",
+      "passed": true,
+      "actual_graph_scope": "see qualification and model logs"
+    },
+    {
+      "case": "c29a-hbm_cpu_offload-c16-raw",
+      "passed": true,
+      "actual_graph_scope": "native batch logs; interior of formal wall window (edge seconds excluded)"
+    },
+    {
+      "case": "c29a-hbm_cpu_offload-c16-lc",
+      "passed": true,
+      "actual_graph_scope": "see qualification and model logs"
+    }
+  ],
+  "accuracy_verified": false,
+  "graph_output_equivalence_verified": false,
+  "presentation_only_rename": {
+    "lc": "kvserve",
+    "numeric_values_changed": false,
+    "original": "measured_RESULTS.json"
+  }
+}

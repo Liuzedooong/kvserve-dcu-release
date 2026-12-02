@@ -1,0 +1,22 @@
+{
+  "model": "Qwen3-8B",
+  "backend": "SCNet vLLM 0.28.1 HCU gfx936",
+  "route": "real Mooncake Store owner, host memory",
+  "profile": "int8-g128",
+  "warmup_requests": 8,
+  "measured_requests": 32,
+  "concurrency": 8,
+  "throughput_requests_per_s": 0.5349650660794613,
+  "ttft_p50_s": 5.495914518499999,
+  "store_put_objects": 3227,
+  "store_put_success": 3227,
+  "store_put_raw_bytes": 30453792768,
+  "store_put_payload_bytes": 15702736896,
+  "store_get_hits": 5293,
+  "store_get_misses": 0,
+  "store_get_payload_bytes": 25755992064,
+  "restored_tokens": 338752,
+  "fatal_error_count": 0,
+  "exit_code": 0,
+  "notes": "Only INT8 configuration; not paired to an identical BF16/INT4 run. Hardware and workloads vary by test."
+}

@@ -1,0 +1,451 @@
+{
+  "experiment_manifest_sha256": "f43acbac47dc075b26db59134a218252084c7dc89c259f7765339f5c3e3805e6",
+  "runs": [
+    {
+      "name": "p40a",
+      "evidence_directory": "/public/share/rogon_admin/.kvserve-tp8-pd-runs-20261201/p40a",
+      "plan": {
+        "scene": "pd",
+        "execute": true,
+        "cases": [
+          {
+            "scene": "pd",
+            "arm": "kvserve",
+            "test_group": "kvserve",
+            "length": 32768,
+            "concurrency": 40,
+            "rounds": 4,
+            "output": 4,
+            "graph": "none",
+            "port": 18941,
+            "job_id": "983290",
+            "node": "f14r2n18",
+            "decode_node": "f14r2n19",
+            "cards": "0,1,2,3,4,5,6,7",
+            "decode_cards": "0,1,2,3,4,5,6,7",
+            "prefill_numa": "0,3,2,1,4,7,6,5",
+            "pd_tp": 8,
+            "pd_ib": "{\"0\":\"shca_0\",\"1\":\"shca_0\",\"2\":\"shca_1\",\"3\":\"shca_1\",\"4\":\"shca_2\",\"5\":\"shca_2\",\"6\":\"shca_3\",\"7\":\"shca_3\"}",
+            "pd_frame_pages": 256,
+            "pd_warmups": 6,
+            "pd_reuse_audit": false,
+            "pd_split_at_prefix": false,
+            "decode_numa": "0,3,2,1,4,7,6,5",
+            "prefill_ip": "12.6.14.38",
+            "decode_ip": "12.6.14.39",
+            "tag": "tp8-p40a-pd-c40-kvserve",
+            "output_root": "/public/share/rogon_admin/.kvserve-tp8-pd-runs-20261201/p40a",
+            "workdir": "/public/share/rogon_admin/.kvserve-tp8-pd-runs-20261201/p40a/tp8-p40a-pd-c40-kvserve",
+            "image": "sha256:461f8146292d3ca327f0b44350cbe2f29650783d2fa4b1d9179b21fc8a190ec5",
+            "model": "/public/share/rogon_admin/models/Qwen3.8-Flash-Next-w4a8-slimquant-ngram-int8-mtp",
+            "new_input": 128,
+            "graph_requested": {
+              "decode": false,
+              "prefill": false
+            },
+            "rank_hbm_gib": null,
+            "rank_cpu_gib": null,
+            "raw_profile": "vendor_compat_noopt",
+            "lc_ingress_ms": null
+          },
+          {
+            "scene": "pd",
+            "arm": "raw",
+            "test_group": "raw",
+            "length": 32768,
+            "concurrency": 40,
+            "rounds": 4,
+            "output": 4,
+            "graph": "none",
+            "port": 18941,
+            "job_id": "983290",
+            "node": "f14r2n18",
+            "decode_node": "f14r2n19",
+            "cards": "0,1,2,3,4,5,6,7",
+            "decode_cards": "0,1,2,3,4,5,6,7",
+            "prefill_numa": "0,3,2,1,4,7,6,5",
+            "pd_tp": 8,
+            "pd_ib": "{\"0\":\"shca_0\",\"1\":\"shca_0\",\"2\":\"shca_1\",\"3\":\"shca_1\",\"4\":\"shca_2\",\"5\":\"shca_2\",\"6\":\"shca_3\",\"7\":\"shca_3\"}",
+            "pd_frame_pages": 256,
+            "pd_warmups": 6,
+            "pd_reuse_audit": false,
+            "pd_split_at_prefix": false,
+            "decode_numa": "0,3,2,1,4,7,6,5",
+            "prefill_ip": "12.6.14.38",
+            "decode_ip": "12.6.14.39",
+            "tag": "tp8-p40a-pd-c40-raw",
+            "output_root": "/public/share/rogon_admin/.kvserve-tp8-pd-runs-20261201/p40a",
+            "workdir": "/public/share/rogon_admin/.kvserve-tp8-pd-runs-20261201/p40a/tp8-p40a-pd-c40-raw",
+            "image": "sha256:461f8146292d3ca327f0b44350cbe2f29650783d2fa4b1d9179b21fc8a190ec5",
+            "model": "/public/share/rogon_admin/models/Qwen3.8-Flash-Next-w4a8-slimquant-ngram-int8-mtp",
+            "new_input": 128,
+            "graph_requested": {
+              "decode": false,
+              "prefill": false
+            },
+            "rank_hbm_gib": null,
+            "rank_cpu_gib": null,
+            "raw_profile": "vendor_compat_noopt",
+            "lc_ingress_ms": null
+          }
+        ],
+        "execution_order": [
+          "kvserve",
+          "raw"
+        ],
+        "source_manifest_sha256": "f43acbac47dc075b26db59134a218252084c7dc89c259f7765339f5c3e3805e6",
+        "accuracy_verified": false,
+        "actual_graph_verified": false
+      },
+      "results": {
+        "results": [
+          {
+            "scene": "pd",
+            "arm": "kvserve",
+            "test_group": "kvserve",
+            "concurrency": 40,
+            "requests": 160,
+            "input_token_s": 368235.02038631233,
+            "fresh_input_token_s": 1438.4180483840325,
+            "output_token_s": 44.95056401200102,
+            "ttft_mean_s": 2.1568166995062503,
+            "ttft_p50_s": 2.16132056,
+            "ttft_p95_s": 2.273564647,
+            "tpot_mean_ms": 336.79193738125,
+            "full_wall_s": 14.237863619,
+            "read_or_send_api_s": 1.049376464,
+            "read_or_send_scope": "Sender native transfer API activity union over all P/D ranks and all formal waves; not pure IB hardware time",
+            "cached_historical_tokens": 5222400,
+            "recomputed_historical_tokens": 0,
+            "graph_requested": {
+              "decode": false,
+              "prefill": false
+            },
+            "actual_graph": {
+              "evidence-kvserve-unified-tp8-p40a-pd-c40-kvserve-decode": {
+                "prefill_capture_count": 0,
+                "decode_capture_count": 0,
+                "prefill_actual_graph_seen": false,
+                "decode_actual_graph_seen": false,
+                "ib_requested": true,
+                "ib_log_mentions": 67,
+                "network_backend_proven_by_counters": false
+              },
+              "evidence-kvserve-unified-tp8-p40a-pd-c40-kvserve-prefill": {
+                "prefill_capture_count": 0,
+                "decode_capture_count": 0,
+                "prefill_actual_graph_seen": false,
+                "decode_actual_graph_seen": false,
+                "ib_requested": true,
+                "ib_log_mentions": 22875,
+                "network_backend_proven_by_counters": false
+              }
+            },
+            "qualification_passed": true,
+            "input_recipe_sha256": "1ffea935ec727e839a541cdbccd4057da0f80a17ae6070517882ddfd919d839f",
+            "transmitted_payload_bytes": 61091618644,
+            "evidence": "/public/share/rogon_admin/.kvserve-tp8-pd-runs-20261201/p40a/tp8-p40a-pd-c40-kvserve",
+            "accuracy_verified": false
+          },
+          {
+            "scene": "pd",
+            "arm": "raw",
+            "test_group": "raw",
+            "concurrency": 40,
+            "requests": 160,
+            "input_token_s": 149758.40946865562,
+            "fresh_input_token_s": 584.993786986936,
+            "output_token_s": 18.28105584334175,
+            "ttft_mean_s": 7.065695363,
+            "ttft_p50_s": 6.9977745015,
+            "ttft_p95_s": 7.486957155,
+            "tpot_mean_ms": 431.6702749208333,
+            "full_wall_s": 35.008918822,
+            "read_or_send_api_s": 2.350333633,
+            "read_or_send_scope": "Sender native transfer API activity union over all P/D ranks and all formal waves; not pure IB hardware time",
+            "cached_historical_tokens": 5222400,
+            "recomputed_historical_tokens": 0,
+            "graph_requested": {
+              "decode": false,
+              "prefill": false
+            },
+            "actual_graph": {
+              "prefill": {
+                "flags": {
+                  "False": 28
+                },
+                "observed_true": false
+              },
+              "decode": {
+                "flags": {
+                  "False": 50
+                },
+                "observed_true": false
+              }
+            },
+            "qualification_passed": true,
+            "input_recipe_sha256": "1ffea935ec727e839a541cdbccd4057da0f80a17ae6070517882ddfd919d839f",
+            "transmitted_payload_bytes": 308637429760,
+            "evidence": "/public/share/rogon_admin/.kvserve-tp8-pd-runs-20261201/p40a/tp8-p40a-pd-c40-raw",
+            "accuracy_verified": false
+          }
+        ],
+        "comparisons": [
+          {
+            "scene": "pd",
+            "concurrency": 40,
+            "raw_input_token_s": 149758.40946865562,
+            "kvserve_input_token_s": 368235.02038631233,
+            "raw_output_token_s": 18.28105584334175,
+            "kvserve_output_token_s": 44.95056401200102,
+            "output_speedup": 2.4588603851550905,
+            "raw_ttft_p95_s": 7.486957155,
+            "kvserve_ttft_p95_s": 2.273564647,
+            "first_token_agreement": 0.99375,
+            "full_output_agreement": 0.0375,
+            "raw_ttft_mean_s": 7.065695363,
+            "kvserve_ttft_mean_s": 2.1568166995062503,
+            "raw_ttft_p50_s": 6.9977745015,
+            "kvserve_ttft_p50_s": 2.16132056,
+            "raw_tpot_mean_ms": 431.6702749208333,
+            "kvserve_tpot_mean_ms": 336.79193738125,
+            "raw_api_s": 2.350333633,
+            "kvserve_api_s": 1.049376464,
+            "api_saved_s": 1.300957169,
+            "api_speedup": 2.239743041349553,
+            "api_scope": "Sender native transfer API activity union over all P/D ranks and all formal waves; not pure IB hardware time",
+            "reference": "matched native RAW from this run",
+            "compression_ratio": 5.052042106766347,
+            "compression_ratio_scope": "total actual P/D payload",
+            "codec_only_causality": false,
+            "accuracy_verified": false
+          }
+        ]
+      },
+      "comparison_csv_sha256": "bcfce923e3114489b2a8db16eb0bbf2ba73fabd319da33ac47ead1a531c859c4"
+    },
+    {
+      "name": "p40b",
+      "evidence_directory": "/public/share/rogon_admin/.kvserve-tp8-pd-runs-20261201/p40b",
+      "plan": {
+        "scene": "pd",
+        "execute": true,
+        "cases": [
+          {
+            "scene": "pd",
+            "arm": "raw",
+            "test_group": "raw",
+            "length": 32768,
+            "concurrency": 40,
+            "rounds": 4,
+            "output": 4,
+            "graph": "none",
+            "port": 18951,
+            "job_id": "983290",
+            "node": "f14r2n18",
+            "decode_node": "f14r2n19",
+            "cards": "0,1,2,3,4,5,6,7",
+            "decode_cards": "0,1,2,3,4,5,6,7",
+            "prefill_numa": "0,3,2,1,4,7,6,5",
+            "pd_tp": 8,
+            "pd_ib": "{\"0\":\"shca_0\",\"1\":\"shca_0\",\"2\":\"shca_1\",\"3\":\"shca_1\",\"4\":\"shca_2\",\"5\":\"shca_2\",\"6\":\"shca_3\",\"7\":\"shca_3\"}",
+            "pd_frame_pages": 256,
+            "pd_warmups": 6,
+            "pd_reuse_audit": false,
+            "pd_split_at_prefix": false,
+            "decode_numa": "0,3,2,1,4,7,6,5",
+            "prefill_ip": "12.6.14.38",
+            "decode_ip": "12.6.14.39",
+            "tag": "tp8-p40b-pd-c40-raw",
+            "output_root": "/public/share/rogon_admin/.kvserve-tp8-pd-runs-20261201/p40b",
+            "workdir": "/public/share/rogon_admin/.kvserve-tp8-pd-runs-20261201/p40b/tp8-p40b-pd-c40-raw",
+            "image": "sha256:461f8146292d3ca327f0b44350cbe2f29650783d2fa4b1d9179b21fc8a190ec5",
+            "model": "/public/share/rogon_admin/models/Qwen3.8-Flash-Next-w4a8-slimquant-ngram-int8-mtp",
+            "new_input": 128,
+            "graph_requested": {
+              "decode": false,
+              "prefill": false
+            },
+            "rank_hbm_gib": null,
+            "rank_cpu_gib": null,
+            "raw_profile": "vendor_compat_noopt",
+            "lc_ingress_ms": null
+          },
+          {
+            "scene": "pd",
+            "arm": "kvserve",
+            "test_group": "kvserve",
+            "length": 32768,
+            "concurrency": 40,
+            "rounds": 4,
+            "output": 4,
+            "graph": "none",
+            "port": 18951,
+            "job_id": "983290",
+            "node": "f14r2n18",
+            "decode_node": "f14r2n19",
+            "cards": "0,1,2,3,4,5,6,7",
+            "decode_cards": "0,1,2,3,4,5,6,7",
+            "prefill_numa": "0,3,2,1,4,7,6,5",
+            "pd_tp": 8,
+            "pd_ib": "{\"0\":\"shca_0\",\"1\":\"shca_0\",\"2\":\"shca_1\",\"3\":\"shca_1\",\"4\":\"shca_2\",\"5\":\"shca_2\",\"6\":\"shca_3\",\"7\":\"shca_3\"}",
+            "pd_frame_pages": 256,
+            "pd_warmups": 6,
+            "pd_reuse_audit": false,
+            "pd_split_at_prefix": false,
+            "decode_numa": "0,3,2,1,4,7,6,5",
+            "prefill_ip": "12.6.14.38",
+            "decode_ip": "12.6.14.39",
+            "tag": "tp8-p40b-pd-c40-kvserve",
+            "output_root": "/public/share/rogon_admin/.kvserve-tp8-pd-runs-20261201/p40b",
+            "workdir": "/public/share/rogon_admin/.kvserve-tp8-pd-runs-20261201/p40b/tp8-p40b-pd-c40-kvserve",
+            "image": "sha256:461f8146292d3ca327f0b44350cbe2f29650783d2fa4b1d9179b21fc8a190ec5",
+            "model": "/public/share/rogon_admin/models/Qwen3.8-Flash-Next-w4a8-slimquant-ngram-int8-mtp",
+            "new_input": 128,
+            "graph_requested": {
+              "decode": false,
+              "prefill": false
+            },
+            "rank_hbm_gib": null,
+            "rank_cpu_gib": null,
+            "raw_profile": "vendor_compat_noopt",
+            "lc_ingress_ms": null
+          }
+        ],
+        "execution_order": [
+          "raw",
+          "kvserve"
+        ],
+        "source_manifest_sha256": "f43acbac47dc075b26db59134a218252084c7dc89c259f7765339f5c3e3805e6",
+        "accuracy_verified": false,
+        "actual_graph_verified": false
+      },
+      "results": {
+        "results": [
+          {
+            "scene": "pd",
+            "arm": "raw",
+            "test_group": "raw",
+            "concurrency": 40,
+            "requests": 160,
+            "input_token_s": 92769.76393547491,
+            "fresh_input_token_s": 362.3818903729489,
+            "output_token_s": 11.324434074154652,
+            "ttft_mean_s": 8.693314284787501,
+            "ttft_p50_s": 6.9965345195,
+            "ttft_p95_s": 24.074982434000002,
+            "tpot_mean_ms": 1425.5667581604166,
+            "full_wall_s": 56.514965411,
+            "read_or_send_api_s": 2.340412851,
+            "read_or_send_scope": "Sender native transfer API activity union over all P/D ranks and all formal waves; not pure IB hardware time",
+            "cached_historical_tokens": 5222400,
+            "recomputed_historical_tokens": 0,
+            "graph_requested": {
+              "decode": false,
+              "prefill": false
+            },
+            "actual_graph": {
+              "prefill": {
+                "flags": {
+                  "False": 30
+                },
+                "observed_true": false
+              },
+              "decode": {
+                "flags": {
+                  "False": 57
+                },
+                "observed_true": false
+              }
+            },
+            "qualification_passed": true,
+            "input_recipe_sha256": "1ffea935ec727e839a541cdbccd4057da0f80a17ae6070517882ddfd919d839f",
+            "transmitted_payload_bytes": 308637429760,
+            "evidence": "/public/share/rogon_admin/.kvserve-tp8-pd-runs-20261201/p40b/tp8-p40b-pd-c40-raw",
+            "accuracy_verified": false
+          },
+          {
+            "scene": "pd",
+            "arm": "kvserve",
+            "test_group": "kvserve",
+            "concurrency": 40,
+            "requests": 160,
+            "input_token_s": 294211.329175206,
+            "fresh_input_token_s": 1149.2630045906485,
+            "output_token_s": 35.914468893457766,
+            "ttft_mean_s": 2.19967792518125,
+            "ttft_p50_s": 2.1853488134999997,
+            "ttft_p95_s": 2.288307187,
+            "tpot_mean_ms": 407.29893449166667,
+            "full_wall_s": 17.820115951,
+            "read_or_send_api_s": 1.062451455,
+            "read_or_send_scope": "Sender native transfer API activity union over all P/D ranks and all formal waves; not pure IB hardware time",
+            "cached_historical_tokens": 5222400,
+            "recomputed_historical_tokens": 0,
+            "graph_requested": {
+              "decode": false,
+              "prefill": false
+            },
+            "actual_graph": {
+              "evidence-kvserve-unified-tp8-p40b-pd-c40-kvserve-prefill": {
+                "prefill_capture_count": 0,
+                "decode_capture_count": 0,
+                "prefill_actual_graph_seen": false,
+                "decode_actual_graph_seen": false,
+                "ib_requested": true,
+                "ib_log_mentions": 22875,
+                "network_backend_proven_by_counters": false
+              },
+              "evidence-kvserve-unified-tp8-p40b-pd-c40-kvserve-decode": {
+                "prefill_capture_count": 0,
+                "decode_capture_count": 0,
+                "prefill_actual_graph_seen": false,
+                "decode_actual_graph_seen": false,
+                "ib_requested": true,
+                "ib_log_mentions": 67,
+                "network_backend_proven_by_counters": false
+              }
+            },
+            "qualification_passed": true,
+            "input_recipe_sha256": "1ffea935ec727e839a541cdbccd4057da0f80a17ae6070517882ddfd919d839f",
+            "transmitted_payload_bytes": 61096851732,
+            "evidence": "/public/share/rogon_admin/.kvserve-tp8-pd-runs-20261201/p40b/tp8-p40b-pd-c40-kvserve",
+            "accuracy_verified": false
+          }
+        ],
+        "comparisons": [
+          {
+            "scene": "pd",
+            "concurrency": 40,
+            "raw_input_token_s": 92769.76393547491,
+            "kvserve_input_token_s": 294211.329175206,
+            "raw_output_token_s": 11.324434074154652,
+            "kvserve_output_token_s": 35.914468893457766,
+            "output_speedup": 3.171414011356564,
+            "raw_ttft_p95_s": 24.074982434000002,
+            "kvserve_ttft_p95_s": 2.288307187,
+            "first_token_agreement": 1.0,
+            "full_output_agreement": 0.05,
+            "raw_ttft_mean_s": 8.693314284787501,
+            "kvserve_ttft_mean_s": 2.19967792518125,
+            "raw_ttft_p50_s": 6.9965345195,
+            "kvserve_ttft_p50_s": 2.1853488134999997,
+            "raw_tpot_mean_ms": 1425.5667581604166,
+            "kvserve_tpot_mean_ms": 407.29893449166667,
+            "raw_api_s": 2.340412851,
+            "kvserve_api_s": 1.062451455,
+            "api_saved_s": 1.277961396,
+            "api_speedup": 2.202842153385728,
+            "api_scope": "Sender native transfer API activity union over all P/D ranks and all formal waves; not pure IB hardware time",
+            "reference": "matched native RAW from this run",
+            "compression_ratio": 5.051609387564376,
+            "compression_ratio_scope": "total actual P/D payload",
+            "codec_only_causality": false,
+            "accuracy_verified": false
+          }
+        ]
+      },
+      "comparison_csv_sha256": "f76abfe7fe9f22eacfd5c97b6e034a88146ba48be1174bc786f7f5a33855d39a"
+    }
+  ]
+}

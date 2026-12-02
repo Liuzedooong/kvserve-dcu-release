@@ -1,0 +1,827 @@
+{
+  "ssd_l3": {
+    "source_manifest_sha256": "cef37a0d0cde61a1f8f8d8434d9ca5cb41deb9b3f5b6ac76cb822d676fc6e73b",
+    "cases": [
+      {
+        "arm": "raw",
+        "workdir": "/public/share/rogon_admin/.kvserve-tp8-store-8lvaQ9Cq/ssd-c8/store8-ssd-ssd_l3-c8-raw",
+        "node": "f14r2n18",
+        "tp": 8,
+        "concurrency": 8,
+        "history": 65536,
+        "summary": {
+          "reqs": 32,
+          "output_token_s": 5.406126907262258,
+          "ttft_p50_s": 14.779220252,
+          "ttft_p95_s": 33.72715578,
+          "wave_wall_s": [
+            37.580502769,
+            18.707401582,
+            18.253816647,
+            18.592269932
+          ],
+          "experiment_wall_s": 94.707358666,
+          "historical_cached_tokens": 2097152,
+          "recipe_sha256": "dd60ebc632b3725064551a97f6f52c5d5b729cee4af0aeb49fce4e619968d24d"
+        },
+        "qualification_sha256": "f15c836fd99e20fd15d0d71df9bd5b126eac09f447f293ce999c381f04efa435"
+      },
+      {
+        "arm": "kvserve",
+        "workdir": "/public/share/rogon_admin/.kvserve-tp8-store-8lvaQ9Cq/ssd-c8/store8-ssd-ssd_l3-c8-kvserve",
+        "node": "f14r2n18",
+        "tp": 8,
+        "concurrency": 8,
+        "history": 65536,
+        "summary": {
+          "reqs": 32,
+          "output_token_s": 27.888026539314517,
+          "ttft_p50_s": 2.269232674,
+          "ttft_p95_s": 6.038590168,
+          "wave_wall_s": [
+            6.591314868,
+            2.901351703,
+            2.778778786,
+            2.775274727
+          ],
+          "experiment_wall_s": 18.359133418,
+          "historical_cached_tokens": 2097152,
+          "recipe_sha256": "dd60ebc632b3725064551a97f6f52c5d5b729cee4af0aeb49fce4e619968d24d",
+          "historical_recomputed_tokens": 0,
+          "restoration_calls_by_rank": [
+            1032,
+            1032,
+            1032,
+            1032,
+            1032,
+            1032,
+            1032,
+            1032
+          ],
+          "read_payload_bytes": 23648536992,
+          "cpu_slot_peak_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "container_physical_read_bytes_by_wave": [
+            5952872448,
+            5948166144,
+            5948096512,
+            5948096512
+          ]
+        },
+        "qualification_sha256": "8317f7f95aec440e76d150bbb1c178621f9a00a22836fce2dfe833b7145987e7"
+      }
+    ],
+    "comparison": {
+      "scene": "ssd_l3",
+      "concurrency": 8,
+      "raw_input_token_s": 22312.437277998153,
+      "kvserve_input_token_s": 115100.85753438584,
+      "raw_output_token_s": 5.406126907262258,
+      "kvserve_output_token_s": 27.888026539314517,
+      "output_speedup": 5.158596351456615,
+      "raw_ttft_p95_s": 33.72715578,
+      "kvserve_ttft_p95_s": 6.038590168,
+      "first_token_agreement": null,
+      "full_output_agreement": null,
+      "raw_ttft_mean_s": 19.372863457375,
+      "kvserve_ttft_mean_s": 3.19148356659375,
+      "raw_ttft_p50_s": 14.779220252,
+      "kvserve_ttft_p50_s": 2.269232674,
+      "raw_tpot_mean_ms": 259.23924251875,
+      "kvserve_tpot_mean_ms": 36.48501181458334,
+      "raw_api_s": 31.729608389,
+      "kvserve_api_s": 5.772849107,
+      "api_saved_s": 25.956759282,
+      "api_speedup": 5.49635159362221,
+      "api_scope": "Union across eight ranks and all formal waves; native GET/H2D API activity, not pure SSD hardware time",
+      "reference": "matched native RAW from this run",
+      "compression_ratio": null,
+      "compression_ratio_scope": "Not inferred from GET traffic: residency/read counts can differ",
+      "codec_only_causality": false,
+      "accuracy_verified": false
+    },
+    "results": [
+      {
+        "scene": "ssd_l3",
+        "arm": "raw",
+        "test_group": "raw",
+        "concurrency": 8,
+        "requests": 32,
+        "input_token_s": 22312.437277998153,
+        "fresh_input_token_s": 168.94146585194557,
+        "output_token_s": 5.406126907262258,
+        "tp": 8,
+        "history_tokens": 65536,
+        "ttft_mean_s": 19.372863457375,
+        "ttft_p50_s": 14.779220252,
+        "ttft_p95_s": 33.72715578,
+        "tpot_mean_ms": 259.23924251875,
+        "full_wall_s": 94.707358666,
+        "read_or_send_api_s": 31.729608389,
+        "read_or_send_scope": "Union across eight ranks and all formal waves; native GET/H2D API activity, not pure SSD hardware time",
+        "cached_historical_tokens": 2097152,
+        "historical_recomputation_source": "client cache counts; LC also verifies actual model-forward traces",
+        "graph_requested": {
+          "decode": true,
+          "prefill": false
+        },
+        "actual_graph": {
+          "decode": [
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True"
+          ],
+          "prefill": [
+            "False",
+            "False",
+            "False",
+            "False",
+            "False"
+          ]
+        },
+        "qualification_passed": true,
+        "input_recipe_sha256": "dd60ebc632b3725064551a97f6f52c5d5b729cee4af0aeb49fce4e619968d24d",
+        "read_payload_bytes": 123447812096,
+        "evidence": "/public/share/rogon_admin/.kvserve-tp8-store-8lvaQ9Cq/ssd-c8/store8-ssd-ssd_l3-c8-raw",
+        "accuracy_verified": false,
+        "recomputed_historical_tokens": 0
+      },
+      {
+        "scene": "ssd_l3",
+        "arm": "kvserve",
+        "test_group": "kvserve",
+        "concurrency": 8,
+        "requests": 32,
+        "input_token_s": 115100.85753438584,
+        "fresh_input_token_s": 871.5008293535786,
+        "output_token_s": 27.888026539314517,
+        "tp": 8,
+        "history_tokens": 65536,
+        "ttft_mean_s": 3.19148356659375,
+        "ttft_p50_s": 2.269232674,
+        "ttft_p95_s": 6.038590168,
+        "tpot_mean_ms": 36.48501181458334,
+        "full_wall_s": 18.359133418,
+        "read_or_send_api_s": 5.772849107,
+        "read_or_send_scope": "Union across eight ranks and all formal waves; native GET/H2D API activity, not pure SSD hardware time",
+        "cached_historical_tokens": 2097152,
+        "historical_recomputation_source": "client cache counts; LC also verifies actual model-forward traces",
+        "graph_requested": {
+          "decode": true,
+          "prefill": false
+        },
+        "actual_graph": {
+          "0": {
+            "prefill": {
+              "calls": 4,
+              "used": 0
+            },
+            "decode": {
+              "calls": 64,
+              "used": 64
+            }
+          },
+          "1": {
+            "prefill": {
+              "calls": 4,
+              "used": 0
+            },
+            "decode": {
+              "calls": 64,
+              "used": 64
+            }
+          },
+          "2": {
+            "prefill": {
+              "calls": 4,
+              "used": 0
+            },
+            "decode": {
+              "calls": 64,
+              "used": 64
+            }
+          },
+          "3": {
+            "prefill": {
+              "calls": 4,
+              "used": 0
+            },
+            "decode": {
+              "calls": 64,
+              "used": 64
+            }
+          },
+          "4": {
+            "prefill": {
+              "calls": 4,
+              "used": 0
+            },
+            "decode": {
+              "calls": 64,
+              "used": 64
+            }
+          },
+          "5": {
+            "prefill": {
+              "calls": 4,
+              "used": 0
+            },
+            "decode": {
+              "calls": 64,
+              "used": 64
+            }
+          },
+          "6": {
+            "prefill": {
+              "calls": 4,
+              "used": 0
+            },
+            "decode": {
+              "calls": 64,
+              "used": 64
+            }
+          },
+          "7": {
+            "prefill": {
+              "calls": 4,
+              "used": 0
+            },
+            "decode": {
+              "calls": 64,
+              "used": 64
+            }
+          }
+        },
+        "qualification_passed": true,
+        "input_recipe_sha256": "dd60ebc632b3725064551a97f6f52c5d5b729cee4af0aeb49fce4e619968d24d",
+        "read_payload_bytes": 23648536992,
+        "evidence": "/public/share/rogon_admin/.kvserve-tp8-store-8lvaQ9Cq/ssd-c8/store8-ssd-ssd_l3-c8-kvserve",
+        "accuracy_verified": false,
+        "recomputed_historical_tokens": 0,
+        "actual_new_forward_tokens": 16000
+      }
+    ],
+    "comparison_csv_sha256": "e39528a3a63001b5893b7b5f6c4b1cfae174ddbc899c707f8dd13222cc8ceddb"
+  },
+  "hbm_cpu_offload": {
+    "source_manifest_sha256": "78438650dfe3643a9804e3e3616798e7b3319d241b4de5bf288972e56602d6a4",
+    "cases": [
+      {
+        "arm": "raw",
+        "workdir": "/public/share/rogon_admin/.kvserve-tp8-store-HCObLFyb/capacity-c16/store8-cap-hbm_cpu_offload-c16-raw",
+        "node": "f14r2n19",
+        "tp": 8,
+        "concurrency": 16,
+        "history": 131072,
+        "summary": {
+          "reqs": 64,
+          "output_token_s": 1.9982708213660476,
+          "ttft_p50_s": 41.676875029,
+          "ttft_p95_s": 215.24795709,
+          "wave_wall_s": [
+            219.353431297,
+            203.081056416,
+            43.770136563,
+            45.93595445
+          ],
+          "experiment_wall_s": 512.443052789,
+          "historical_cached_tokens": 8123392,
+          "recipe_sha256": "d246221bda32224877523ae879e77ed7a79fd79d27cdad448f3d67b08e1104c6",
+          "historical_recomputed_tokens": 265216,
+          "cpu_slot_peak_bytes": [
+            17179862832,
+            17179862832,
+            17179862832,
+            17179862832,
+            17179862832,
+            17179862832,
+            17179862832,
+            17179862832
+          ],
+          "restoration_calls_by_rank": [
+            720,
+            720,
+            720,
+            720,
+            720,
+            720,
+            720,
+            720
+          ],
+          "read_payload_bytes": 424074328320
+        },
+        "qualification_sha256": "1a1f0cec6a012cbe7974a094eeb546b1f4fd60da6b62c4a171f69b1a124c2313"
+      },
+      {
+        "arm": "kvserve",
+        "workdir": "/public/share/rogon_admin/.kvserve-tp8-store-HCObLFyb/capacity-c16/store8-cap-hbm_cpu_offload-c16-kvserve",
+        "node": "f14r2n19",
+        "tp": 8,
+        "concurrency": 16,
+        "history": 131072,
+        "summary": {
+          "reqs": 64,
+          "output_token_s": 28.839282575116933,
+          "ttft_p50_s": 4.580614643500001,
+          "ttft_p95_s": 12.627207975,
+          "wave_wall_s": [
+            13.413087682,
+            7.364315577,
+            7.479634958,
+            7.050815469
+          ],
+          "experiment_wall_s": 35.507124608,
+          "historical_cached_tokens": 8388608,
+          "recipe_sha256": "d246221bda32224877523ae879e77ed7a79fd79d27cdad448f3d67b08e1104c6",
+          "historical_recomputed_tokens": 0,
+          "cpu_slot_peak_bytes": [
+            3659726848,
+            3659726848,
+            3659726848,
+            3659726848,
+            3886411776,
+            3886411776,
+            3886411776,
+            3886411776
+          ],
+          "restoration_calls_by_rank": [
+            3863,
+            3863,
+            3863,
+            3863,
+            3863,
+            3863,
+            3863,
+            3863
+          ],
+          "read_payload_bytes": 87670587884
+        },
+        "qualification_sha256": "c98eb49967a35fcaf0fe0fbcbf51ee4d9d7020f669c58f78e6fe4c7b97dc8f38"
+      }
+    ],
+    "paired_complete": true,
+    "comparison": {
+      "scene": "hbm_cpu_offload",
+      "concurrency": 16,
+      "raw_input_token_s": 16432.28053179835,
+      "kvserve_input_token_s": 237152.63043583033,
+      "raw_output_token_s": 1.9982708213660476,
+      "kvserve_output_token_s": 28.839282575116933,
+      "output_speedup": 14.432119143591343,
+      "raw_ttft_p95_s": 215.24795709,
+      "kvserve_ttft_p95_s": 12.627207975,
+      "first_token_agreement": null,
+      "full_output_agreement": null,
+      "raw_ttft_mean_s": 102.17204206871875,
+      "kvserve_ttft_mean_s": 6.3811627389375,
+      "raw_ttft_p50_s": 41.676875029,
+      "kvserve_ttft_p50_s": 4.580614643500001,
+      "raw_tpot_mean_ms": 960.001758990625,
+      "kvserve_tpot_mean_ms": 44.0014642375,
+      "raw_api_s": 138.31940319,
+      "kvserve_api_s": 3.319044445,
+      "api_saved_s": 135.000358745,
+      "api_speedup": 41.67446549213052,
+      "api_scope": "Union across 8 ranks and all formal waves; native GET/H2D API activity, not pure SSD hardware time",
+      "reference": "matched native RAW from this run",
+      "compression_ratio": null,
+      "compression_ratio_scope": "Not inferred from GET traffic: residency/read counts can differ",
+      "codec_only_causality": false,
+      "accuracy_verified": false
+    },
+    "results": [
+      {
+        "scene": "hbm_cpu_offload",
+        "arm": "kvserve",
+        "test_group": "kvserve",
+        "concurrency": 16,
+        "requests": 64,
+        "input_token_s": 237152.63043583033,
+        "fresh_input_token_s": 901.2275804724042,
+        "output_token_s": 28.839282575116933,
+        "tp": 8,
+        "history_tokens": 131072,
+        "ttft_mean_s": 6.3811627389375,
+        "ttft_p50_s": 4.580614643500001,
+        "ttft_p95_s": 12.627207975,
+        "tpot_mean_ms": 44.0014642375,
+        "full_wall_s": 35.507124608,
+        "read_or_send_api_s": 3.319044445,
+        "read_or_send_scope": "Union across 8 ranks and all formal waves; native GET/H2D API activity, not pure SSD hardware time",
+        "cached_historical_tokens": 8388608,
+        "historical_recomputation_source": "client cache counts; LC also verifies actual model-forward traces",
+        "graph_requested": {
+          "decode": true,
+          "prefill": false
+        },
+        "actual_graph": {
+          "0": {
+            "prefill": {
+              "calls": 12,
+              "used": 0
+            },
+            "decode": {
+              "calls": 128,
+              "used": 128
+            }
+          },
+          "1": {
+            "prefill": {
+              "calls": 12,
+              "used": 0
+            },
+            "decode": {
+              "calls": 128,
+              "used": 128
+            }
+          },
+          "2": {
+            "prefill": {
+              "calls": 12,
+              "used": 0
+            },
+            "decode": {
+              "calls": 128,
+              "used": 128
+            }
+          },
+          "3": {
+            "prefill": {
+              "calls": 12,
+              "used": 0
+            },
+            "decode": {
+              "calls": 128,
+              "used": 128
+            }
+          },
+          "4": {
+            "prefill": {
+              "calls": 12,
+              "used": 0
+            },
+            "decode": {
+              "calls": 128,
+              "used": 128
+            }
+          },
+          "5": {
+            "prefill": {
+              "calls": 12,
+              "used": 0
+            },
+            "decode": {
+              "calls": 128,
+              "used": 128
+            }
+          },
+          "6": {
+            "prefill": {
+              "calls": 12,
+              "used": 0
+            },
+            "decode": {
+              "calls": 128,
+              "used": 128
+            }
+          },
+          "7": {
+            "prefill": {
+              "calls": 12,
+              "used": 0
+            },
+            "decode": {
+              "calls": 128,
+              "used": 128
+            }
+          }
+        },
+        "qualification_passed": true,
+        "input_recipe_sha256": "d246221bda32224877523ae879e77ed7a79fd79d27cdad448f3d67b08e1104c6",
+        "read_payload_bytes": 87670587884,
+        "evidence": "/public/share/rogon_admin/.kvserve-tp8-store-HCObLFyb/capacity-c16/store8-cap-hbm_cpu_offload-c16-kvserve",
+        "accuracy_verified": false,
+        "recomputed_historical_tokens": 0,
+        "cpu_reads_by_rank": [
+          3863,
+          3863,
+          3863,
+          3863,
+          3863,
+          3863,
+          3863,
+          3863
+        ],
+        "cpu_peak_bytes_by_rank": [
+          3659726848,
+          3659726848,
+          3659726848,
+          3659726848,
+          3886411776,
+          3886411776,
+          3886411776,
+          3886411776
+        ],
+        "actual_new_forward_tokens": 32000
+      },
+      {
+        "scene": "hbm_cpu_offload",
+        "arm": "raw",
+        "test_group": "raw",
+        "concurrency": 16,
+        "requests": 64,
+        "input_token_s": 16432.28053179835,
+        "fresh_input_token_s": 62.44596316768899,
+        "output_token_s": 1.9982708213660476,
+        "tp": 8,
+        "history_tokens": 131072,
+        "ttft_mean_s": 102.17204206871875,
+        "ttft_p50_s": 41.676875029,
+        "ttft_p95_s": 215.24795709,
+        "tpot_mean_ms": 960.001758990625,
+        "full_wall_s": 512.443052789,
+        "read_or_send_api_s": 138.31940319,
+        "read_or_send_scope": "Union across 8 ranks and all formal waves; native GET/H2D API activity, not pure SSD hardware time",
+        "cached_historical_tokens": 8123392,
+        "historical_recomputation_source": "client cache counts; LC also verifies actual model-forward traces",
+        "graph_requested": {
+          "decode": true,
+          "prefill": false
+        },
+        "actual_graph": {
+          "decode": [
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True",
+            "True"
+          ],
+          "prefill": [
+            "False",
+            "False",
+            "False",
+            "False",
+            "False",
+            "False",
+            "False",
+            "False",
+            "False",
+            "False",
+            "False",
+            "False",
+            "False",
+            "False",
+            "False",
+            "False",
+            "False",
+            "False",
+            "False",
+            "False",
+            "False",
+            "False",
+            "False",
+            "False",
+            "False",
+            "False",
+            "False",
+            "False",
+            "False",
+            "False",
+            "False",
+            "False",
+            "False",
+            "False",
+            "False",
+            "False",
+            "False",
+            "False",
+            "False",
+            "False",
+            "False",
+            "False",
+            "False",
+            "False",
+            "False",
+            "False",
+            "False",
+            "False"
+          ]
+        },
+        "qualification_passed": true,
+        "input_recipe_sha256": "d246221bda32224877523ae879e77ed7a79fd79d27cdad448f3d67b08e1104c6",
+        "read_payload_bytes": 424074328320,
+        "evidence": "/public/share/rogon_admin/.kvserve-tp8-store-HCObLFyb/capacity-c16/store8-cap-hbm_cpu_offload-c16-raw",
+        "accuracy_verified": false,
+        "recomputed_historical_tokens": 265216,
+        "cpu_reads_by_rank": [
+          720,
+          720,
+          720,
+          720,
+          720,
+          720,
+          720,
+          720
+        ],
+        "cpu_peak_bytes_by_rank": [
+          17179862832,
+          17179862832,
+          17179862832,
+          17179862832,
+          17179862832,
+          17179862832,
+          17179862832,
+          17179862832
+        ]
+      }
+    ],
+    "comparison_csv_sha256": "92cf80a4fa83150e4c6a7a6dfbd65fda774c3f5d842b41be62365d23a2be5e33"
+  },
+  "accuracy_verified": false
+}

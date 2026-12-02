@@ -1,0 +1,554 @@
+{
+  "base": "3c25f04",
+  "scope": "same-card synchronized host-complete FP8 main attention KV",
+  "node": "f14r2n19",
+  "hcu": 0,
+  "size_bytes": 17301504,
+  "summary": {
+    "baseline": {
+      "encode": {
+        "p50_us": 744.061,
+        "GB_s": 23.252803197587294
+      },
+      "decode": {
+        "p50_us": 714.6605,
+        "GB_s": 24.20940292628458
+      },
+      "roundtrip": {
+        "p50_us": 1461.1605,
+        "GB_s": 11.840933285563086
+      }
+    },
+    "candidate": {
+      "encode": {
+        "p50_us": 636.6645,
+        "GB_s": 27.175229653922905
+      },
+      "decode": {
+        "p50_us": 533.284,
+        "GB_s": 32.44332100719316
+      },
+      "roundtrip": {
+        "p50_us": 1170.4835,
+        "GB_s": 14.781501832362437
+      }
+    }
+  },
+  "variants": {
+    "header01": {
+      "encode": {
+        "p50_us": 863.102,
+        "GB_s": 20.04572344867698
+      },
+      "decode": {
+        "p50_us": 631.6595,
+        "GB_s": 27.39055456302011
+      },
+      "roundtrip": {
+        "p50_us": 1495.5459999999998,
+        "GB_s": 11.568687288789514
+      }
+    },
+    "parallel01": {
+      "encode": {
+        "p50_us": 864.3615,
+        "GB_s": 20.01651392386172
+      },
+      "decode": {
+        "p50_us": 681.8705,
+        "GB_s": 25.373592199691878
+      },
+      "roundtrip": {
+        "p50_us": 1546.406,
+        "GB_s": 11.18820283935784
+      }
+    },
+    "split-k01": {
+      "encode": {
+        "p50_us": 728.5705,
+        "GB_s": 23.747192618970985
+      },
+      "decode": {
+        "p50_us": 676.36,
+        "GB_s": 25.58031817375362
+      },
+      "roundtrip": {
+        "p50_us": 1409.725,
+        "GB_s": 12.27296387593325
+      }
+    },
+    "threshold01": {
+      "encode": {
+        "p50_us": 881.6765,
+        "GB_s": 19.623415164178695
+      },
+      "decode": {
+        "p50_us": 627.2995,
+        "GB_s": 27.580930639989354
+      },
+      "roundtrip": {
+        "p50_us": 1509.591,
+        "GB_s": 11.461054020592334
+      }
+    },
+    "special-split": {
+      "encode": {
+        "p50_us": 714.34,
+        "GB_s": 24.220264859870646
+      },
+      "decode": {
+        "p50_us": 641.635,
+        "GB_s": 26.964713583267745
+      },
+      "roundtrip": {
+        "p50_us": 1363.6405,
+        "GB_s": 12.687731113882288
+      }
+    },
+    "fp8-expand": {
+      "encode": {
+        "p50_us": 755.781,
+        "GB_s": 22.892218777661782
+      },
+      "decode": {
+        "p50_us": 640.2545,
+        "GB_s": 27.02285419313726
+      },
+      "roundtrip": {
+        "p50_us": 1399.5055,
+        "GB_s": 12.362583784058012
+      }
+    }
+  },
+  "trials": {
+    "baseline": [
+      {
+        "arm": "baseline",
+        "stats": {
+          "encode": {
+            "p50_us": 744.2055,
+            "GB_s": 23.248288275214303,
+            "p95_us": 754.425
+          },
+          "decode": {
+            "p50_us": 710.2805,
+            "GB_s": 24.358692094179695,
+            "p95_us": 721.916
+          },
+          "roundtrip": {
+            "p50_us": 1456.911,
+            "GB_s": 11.875470773437774,
+            "p95_us": 1468.201
+          }
+        },
+        "raw_bytes": 17301504,
+        "wire_bytes": 3152698,
+        "compression_ratio": 5.487840573375566,
+        "repeats": 240,
+        "sha256": {
+          "frame": "7ca66c22782a8be2d1a066e2dc458ad2c879e2b3a94879e4d735ea36e9472ed6",
+          "k": "dae135699a7b817df404e84980db2d3bf41383ed37db8f0e34aa436f96082bf1",
+          "v": "18ebee3a19dbb4cdfe8db0e853c64bb2e3746ded7a740b5bcbb7c16958bfae64"
+        },
+        "layout": {
+          "k": "token",
+          "v": "channel"
+        },
+        "corruption_check": "K and V header rejected"
+      },
+      {
+        "arm": "baseline",
+        "stats": {
+          "encode": {
+            "p50_us": 743.421,
+            "GB_s": 23.272821187456366,
+            "p95_us": 764.136
+          },
+          "decode": {
+            "p50_us": 715.616,
+            "GB_s": 24.17707820954255,
+            "p95_us": 737.646
+          },
+          "roundtrip": {
+            "p50_us": 1461.3255,
+            "GB_s": 11.839596311704684,
+            "p95_us": 1501.882
+          }
+        },
+        "raw_bytes": 17301504,
+        "wire_bytes": 3152698,
+        "compression_ratio": 5.487840573375566,
+        "repeats": 240,
+        "sha256": {
+          "frame": "7ca66c22782a8be2d1a066e2dc458ad2c879e2b3a94879e4d735ea36e9472ed6",
+          "k": "dae135699a7b817df404e84980db2d3bf41383ed37db8f0e34aa436f96082bf1",
+          "v": "18ebee3a19dbb4cdfe8db0e853c64bb2e3746ded7a740b5bcbb7c16958bfae64"
+        },
+        "layout": {
+          "k": "token",
+          "v": "channel"
+        },
+        "corruption_check": "K and V header rejected"
+      },
+      {
+        "arm": "baseline",
+        "stats": {
+          "encode": {
+            "p50_us": 744.061,
+            "GB_s": 23.252803197587294,
+            "p95_us": 756.815
+          },
+          "decode": {
+            "p50_us": 714.6605,
+            "GB_s": 24.20940292628458,
+            "p95_us": 730.245
+          },
+          "roundtrip": {
+            "p50_us": 1461.1605,
+            "GB_s": 11.840933285563086,
+            "p95_us": 1485.891
+          }
+        },
+        "raw_bytes": 17301504,
+        "wire_bytes": 3152698,
+        "compression_ratio": 5.487840573375566,
+        "repeats": 240,
+        "sha256": {
+          "frame": "7ca66c22782a8be2d1a066e2dc458ad2c879e2b3a94879e4d735ea36e9472ed6",
+          "k": "dae135699a7b817df404e84980db2d3bf41383ed37db8f0e34aa436f96082bf1",
+          "v": "18ebee3a19dbb4cdfe8db0e853c64bb2e3746ded7a740b5bcbb7c16958bfae64"
+        },
+        "layout": {
+          "k": "token",
+          "v": "channel"
+        },
+        "corruption_check": "K and V header rejected"
+      }
+    ],
+    "candidate": [
+      {
+        "arm": "candidate",
+        "stats": {
+          "encode": {
+            "p50_us": 637.5245,
+            "GB_s": 27.138571145108934,
+            "p95_us": 655.245
+          },
+          "decode": {
+            "p50_us": 533.764,
+            "GB_s": 32.41414557744621,
+            "p95_us": 552.484
+          },
+          "roundtrip": {
+            "p50_us": 1174.634,
+            "GB_s": 14.729272266935913,
+            "p95_us": 1201.679
+          }
+        },
+        "raw_bytes": 17301504,
+        "wire_bytes": 3152698,
+        "compression_ratio": 5.487840573375566,
+        "repeats": 240,
+        "sha256": {
+          "frame": "7ca66c22782a8be2d1a066e2dc458ad2c879e2b3a94879e4d735ea36e9472ed6",
+          "k": "dae135699a7b817df404e84980db2d3bf41383ed37db8f0e34aa436f96082bf1",
+          "v": "18ebee3a19dbb4cdfe8db0e853c64bb2e3746ded7a740b5bcbb7c16958bfae64"
+        },
+        "layout": {
+          "k": "token",
+          "v": "channel"
+        },
+        "corruption_check": "K and V header rejected"
+      },
+      {
+        "arm": "candidate",
+        "stats": {
+          "encode": {
+            "p50_us": 636.6645,
+            "GB_s": 27.175229653922905,
+            "p95_us": 646.904
+          },
+          "decode": {
+            "p50_us": 532.014,
+            "GB_s": 32.520768250459575,
+            "p95_us": 539.734
+          },
+          "roundtrip": {
+            "p50_us": 1169.099,
+            "GB_s": 14.799006756485124,
+            "p95_us": 1180.329
+          }
+        },
+        "raw_bytes": 17301504,
+        "wire_bytes": 3152698,
+        "compression_ratio": 5.487840573375566,
+        "repeats": 240,
+        "sha256": {
+          "frame": "7ca66c22782a8be2d1a066e2dc458ad2c879e2b3a94879e4d735ea36e9472ed6",
+          "k": "dae135699a7b817df404e84980db2d3bf41383ed37db8f0e34aa436f96082bf1",
+          "v": "18ebee3a19dbb4cdfe8db0e853c64bb2e3746ded7a740b5bcbb7c16958bfae64"
+        },
+        "layout": {
+          "k": "token",
+          "v": "channel"
+        },
+        "corruption_check": "K and V header rejected"
+      },
+      {
+        "arm": "candidate",
+        "stats": {
+          "encode": {
+            "p50_us": 636.355,
+            "GB_s": 27.188446700348074,
+            "p95_us": 647.355
+          },
+          "decode": {
+            "p50_us": 533.284,
+            "GB_s": 32.44332100719316,
+            "p95_us": 541.724
+          },
+          "roundtrip": {
+            "p50_us": 1170.4835,
+            "GB_s": 14.781501832362437,
+            "p95_us": 1181.929
+          }
+        },
+        "raw_bytes": 17301504,
+        "wire_bytes": 3152698,
+        "compression_ratio": 5.487840573375566,
+        "repeats": 240,
+        "sha256": {
+          "frame": "7ca66c22782a8be2d1a066e2dc458ad2c879e2b3a94879e4d735ea36e9472ed6",
+          "k": "dae135699a7b817df404e84980db2d3bf41383ed37db8f0e34aa436f96082bf1",
+          "v": "18ebee3a19dbb4cdfe8db0e853c64bb2e3746ded7a740b5bcbb7c16958bfae64"
+        },
+        "layout": {
+          "k": "token",
+          "v": "channel"
+        },
+        "corruption_check": "K and V header rejected"
+      }
+    ]
+  },
+  "larger_buffers": {
+    "construction": "repeat the captured FP8 pages, preserving K/V layouts",
+    "results": [
+      {
+        "size_mib": 33.0,
+        "arm": "baseline",
+        "rounds": 2,
+        "GB_s": {
+          "encode": 26.313544489402545,
+          "decode": 32.378768452783916,
+          "roundtrip": 14.519807587426332
+        }
+      },
+      {
+        "size_mib": 33.0,
+        "arm": "candidate",
+        "rounds": 2,
+        "GB_s": {
+          "encode": 33.321003197651656,
+          "decode": 39.69353866067654,
+          "roundtrip": 18.11425144050173
+        }
+      },
+      {
+        "size_mib": 66.0,
+        "arm": "baseline",
+        "rounds": 2,
+        "GB_s": {
+          "encode": 29.359190658615876,
+          "decode": 39.94107921808151,
+          "roundtrip": 16.911933448203946
+        }
+      },
+      {
+        "size_mib": 66.0,
+        "arm": "candidate",
+        "rounds": 2,
+        "GB_s": {
+          "encode": 37.41955580503942,
+          "decode": 44.25380532736985,
+          "roundtrip": 20.27270512580522
+        }
+      }
+    ]
+  },
+  "code_object_resources": {
+    "base_key": {
+      "vgpr_spill_count": 138,
+      "private_segment_fixed_size": 284
+    },
+    "new_key_transform": {
+      "vgpr_spill_count": 0,
+      "private_segment_fixed_size": 0
+    },
+    "new_key_quantize": {
+      "vgpr_spill_count": 0,
+      "private_segment_fixed_size": 0
+    }
+  },
+  "variable_frame_qualification": {
+    "bytes_equal": true,
+    "cases": [
+      {
+        "pages": 16,
+        "direct_calls": 2
+      },
+      {
+        "pages": 35,
+        "direct_calls": 0
+      },
+      {
+        "pages": 44,
+        "direct_calls": 3
+      },
+      {
+        "pages": 24,
+        "direct_calls": 2
+      },
+      {
+        "pages": 43,
+        "direct_calls": 0
+      },
+      {
+        "pages": 36,
+        "direct_calls": 2
+      },
+      {
+        "pages": 16,
+        "direct_calls": 3
+      },
+      {
+        "pages": 39,
+        "direct_calls": 0
+      },
+      {
+        "pages": 44,
+        "direct_calls": 3
+      },
+      {
+        "pages": 36,
+        "direct_calls": 3
+      }
+    ]
+  },
+  "store_operator_regression": {
+    "candidate": true,
+    "success": true,
+    "cases": [
+      {
+        "iteration": 0,
+        "count": 1,
+        "raw_bytes": 442368,
+        "stored_bytes": 209379,
+        "reference_bits_equal": true,
+        "lc_frame_equal": true,
+        "qsa_exact": true
+      },
+      {
+        "iteration": 1,
+        "count": 3,
+        "raw_bytes": 1327104,
+        "stored_bytes": 626551,
+        "reference_bits_equal": true,
+        "lc_frame_equal": true,
+        "qsa_exact": true
+      },
+      {
+        "iteration": 2,
+        "count": 4,
+        "raw_bytes": 1769472,
+        "stored_bytes": 834532,
+        "reference_bits_equal": true,
+        "lc_frame_equal": true,
+        "qsa_exact": true
+      },
+      {
+        "iteration": 3,
+        "count": 5,
+        "raw_bytes": 2211840,
+        "stored_bytes": 1044018,
+        "reference_bits_equal": true,
+        "lc_frame_equal": true,
+        "qsa_exact": true
+      },
+      {
+        "iteration": 4,
+        "count": 8,
+        "raw_bytes": 3538944,
+        "stored_bytes": 1669105,
+        "reference_bits_equal": true,
+        "lc_frame_equal": true,
+        "qsa_exact": true
+      },
+      {
+        "iteration": 5,
+        "count": 16,
+        "raw_bytes": 7077888,
+        "stored_bytes": 3338531,
+        "reference_bits_equal": true,
+        "lc_frame_equal": true,
+        "qsa_exact": true
+      },
+      {
+        "iteration": 6,
+        "count": 31,
+        "raw_bytes": 13713408,
+        "stored_bytes": 6468636,
+        "reference_bits_equal": true,
+        "lc_frame_equal": true,
+        "qsa_exact": true
+      },
+      {
+        "iteration": 7,
+        "count": 32,
+        "raw_bytes": 14155776,
+        "stored_bytes": 6676037,
+        "reference_bits_equal": true,
+        "lc_frame_equal": true,
+        "qsa_exact": true
+      },
+      {
+        "iteration": 8,
+        "count": 1,
+        "raw_bytes": 442368,
+        "stored_bytes": 209338,
+        "reference_bits_equal": true,
+        "lc_frame_equal": true,
+        "qsa_exact": true
+      },
+      {
+        "iteration": 9,
+        "count": 32,
+        "raw_bytes": 14155776,
+        "stored_bytes": 6676418,
+        "reference_bits_equal": true,
+        "lc_frame_equal": true,
+        "qsa_exact": true
+      },
+      {
+        "iteration": 10,
+        "count": 3,
+        "raw_bytes": 1327104,
+        "stored_bytes": 626564,
+        "reference_bits_equal": true,
+        "lc_frame_equal": true,
+        "qsa_exact": true
+      },
+      {
+        "iteration": 11,
+        "count": 32,
+        "raw_bytes": 14155776,
+        "stored_bytes": 6676753,
+        "reference_bits_equal": true,
+        "lc_frame_equal": true,
+        "qsa_exact": true
+      }
+    ],
+    "backend": "LC67_FP8_E5M2_parallel_LC1663_fused_writeback",
+    "corruption_rejected": true,
+    "time": 1795703289.4214447
+  }
+}

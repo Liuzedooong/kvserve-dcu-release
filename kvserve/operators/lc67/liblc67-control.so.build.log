@@ -1,0 +1,38 @@
+page_control.hip:38:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+page_control.hip:72:28: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+    if (e != hipSuccess) { hipHostFree(p->host); delete p; return nullptr; }
+                           ^~~~~~~~~~~ ~~~~~~~
+page_control.hip:91:16: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+    if (graph) hipGraphDestroy(graph);
+               ^~~~~~~~~~~~~~~ ~~~~~
+page_control.hip:108:20: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+        if (graph) hipGraphDestroy(graph);
+                   ^~~~~~~~~~~~~~~ ~~~~~
+page_control.hip:113:5: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+    hipGraphDestroy(graph);
+    ^~~~~~~~~~~~~~~ ~~~~~
+page_control.hip:155:45: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+    for (auto graph : p->graphs) if (graph) hipGraphExecDestroy(graph);
+                                            ^~~~~~~~~~~~~~~~~~~ ~~~~~
+6 warnings generated when compiling for gfx936.
+page_control.hip:38:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+page_control.hip:72:28: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+    if (e != hipSuccess) { hipHostFree(p->host); delete p; return nullptr; }
+                           ^~~~~~~~~~~ ~~~~~~~
+page_control.hip:91:16: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+    if (graph) hipGraphDestroy(graph);
+               ^~~~~~~~~~~~~~~ ~~~~~
+page_control.hip:108:20: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+        if (graph) hipGraphDestroy(graph);
+                   ^~~~~~~~~~~~~~~ ~~~~~
+page_control.hip:113:5: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+    hipGraphDestroy(graph);
+    ^~~~~~~~~~~~~~~ ~~~~~
+page_control.hip:155:45: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+    for (auto graph : p->graphs) if (graph) hipGraphExecDestroy(graph);
+                                            ^~~~~~~~~~~~~~~~~~~ ~~~~~
+6 warnings generated when compiling for host.

@@ -1,0 +1,98 @@
+{
+  "selected_source_files": {
+    "fp8_headmix_key.hip": {
+      "source": "/public/home/zedong_liu/scnet-workbench/kvserve-fp8-codec-opt-20261126/candidate/kvserve/operators/lc67/fp8_headmix_key.hip",
+      "sha256": "974083f2e37ee6c99ae9aafea3ba0a33a052c01e6e470a5a839f1363007d7d03"
+    },
+    "fp8_headmix.h": {
+      "source": "/public/home/zedong_liu/scnet-workbench/kvserve-fp8-codec-opt-20261126/candidate/kvserve/operators/lc67/fp8_headmix.h",
+      "sha256": "77c3f850ea60d739f84451b8ead2d0c8c1d271bdefec6b9a7335dd92020295ec"
+    },
+    "fp8_headmix_value.hip": {
+      "source": "/public/home/zedong_liu/scnet-workbench/kvserve-fp8-codec-opt-20261126/candidate/kvserve/operators/lc67/fp8_headmix_value.hip",
+      "sha256": "1bbc07865363722a0e6c48c50eb04e266ddbb4ebb002d3455d334fc4d245b87c"
+    },
+    "fp8_headmix_encode.hip": {
+      "source": "/public/home/zedong_liu/scnet-workbench/kvserve-fp8-codec-opt-20261126/candidate/kvserve/operators/lc67/fp8_headmix_encode.hip",
+      "sha256": "aa16c2085588cf368bb008c455a640d4a54609eca27155d369529aea050c9813"
+    },
+    "qwen-opt67-tuned.hip": {
+      "source": "/public/home/zedong_liu/scnet-workbench/kvserve-fp8-codec-opt-20261126/candidate/kvserve/operators/lc67/qwen-opt67-tuned.hip",
+      "sha256": "c2a1575a3c3e543840b54b5a8656c426c78b45e6549dfe2cfea6b445260a2827"
+    },
+    "fp8_headmix_restore.hip": {
+      "source": "/public/home/zedong_liu/scnet-workbench/kvserve-fp8-codec-opt-20261126/candidate/kvserve/operators/lc67/fp8_headmix_restore.hip",
+      "sha256": "f9f45db65a2bf32a8e6ce4bf683a6fa63abee1378b95ccda2c1deff53d58c226"
+    },
+    "qwen-opt70-restore.hip": {
+      "source": "/public/home/zedong_liu/scnet-workbench/kvserve-fp8-codec-opt-20261126/candidate/kvserve/operators/lc67/qwen-opt70-restore.hip",
+      "sha256": "6022dc4351af495d9a8415ecdc8b9cd9eb8af948a81b4acc8031908de760a0db"
+    },
+    "page_control.hip": {
+      "source": "/public/home/zedong_liu/scnet-workbench/kvserve-fp8-codec-opt-20261126/candidate/kvserve/operators/lc67/page_control.hip",
+      "sha256": "71740f6f79f9e635cc77fed3d57e7ce5c29ecbb8c0b72573e8fac1946a8349a2"
+    },
+    "page_control_batch.hip": {
+      "source": "/public/home/zedong_liu/scnet-workbench/kvserve-fp8-codec-opt-20261126/candidate/kvserve/operators/lc67/page_control_batch.hip",
+      "sha256": "c53c711507ad99429c270c400d84ea56546a1d3e36e6184587a20fd31a91c270"
+    },
+    "page_control_eventnode.hip": {
+      "source": "/public/home/zedong_liu/scnet-workbench/kvserve-fp8-codec-opt-20261126/candidate/kvserve/operators/lc67/page_control_eventnode.hip",
+      "sha256": "a9dc2ab8cfe017e39df2abea2af485a8fafa01470beaed291affe94bfc71663f"
+    },
+    "fp8_front_tiles.hip": {
+      "source": "/public/home/zedong_liu/scnet-workbench/kvserve-fp8-codec-opt-20261126/candidate/kvserve/operators/lc67/fp8_front_tiles.hip",
+      "sha256": "78c95b27eeee4643622e5e4025a62070eab15b2e9def184b2f46ca3b537ac651"
+    },
+    "fp8_value_lc_optional.hip": {
+      "source": "/public/home/zedong_liu/scnet-workbench/kvserve-fp8-codec-opt-20261126/candidate/kvserve/operators/lc67/fp8_value_lc_optional.hip",
+      "sha256": "d5799d4d6611ba889ba62b3e6b7fd6b46b02e61678d30f47e9098f25c20b199f"
+    },
+    "fp8_mixed_encode.hip": {
+      "source": "/public/home/zedong_liu/scnet-workbench/kvserve-fp8-codec-opt-20261126/candidate/kvserve/operators/lc67/fp8_mixed_encode.hip",
+      "sha256": "314bbf111eae3ce5c2dc4832c8873c8368971d38b69b693afdabafd48ba33934"
+    },
+    "fp8_qsa_wave.hip": {
+      "source": "/public/home/zedong_liu/scnet-workbench/kvserve-fp8-codec-opt-20261126/candidate/kvserve/operators/lc67/fp8_qsa_wave.hip",
+      "sha256": "8435739c816df480d91d8c6c9bc0ffe6ce9906416f6a6d7f8663f838d069af6e"
+    },
+    "fp8_headmix_encode_direct.hip": {
+      "source": "/public/home/zedong_liu/scnet-workbench/kvserve-fp8-codec-opt-20261126/candidate/kvserve/operators/lc67/fp8_headmix_encode_direct.hip",
+      "sha256": "86eab4ecdb2471e2d7d9448a2a70919d1f845022459a098b5bedd1b355b4492a"
+    },
+    "fp8_packet_fused.hip": {
+      "source": "/public/home/zedong_liu/scnet-workbench/kvserve-fp8-codec-opt-20261126/candidate/kvserve/operators/lc67/fp8_packet_fused.hip",
+      "sha256": "5c869a991da0f367b99238df9dc6b836148dab8dba233d7a86017335a10664d0"
+    },
+    "fp8_restore_value_precision.hip": {
+      "source": "/public/home/zedong_liu/scnet-workbench/kvserve-fp8-codec-opt-20261126/candidate/kvserve/operators/lc67/fp8_restore_value_precision.hip",
+      "sha256": "4c339a1ad2b6c8b58f85904cce7a84311efadcc24ee3de64f8bde85a04f4bd8c"
+    },
+    "group127_packet.hip": {
+      "source": "/public/home/zedong_liu/scnet-workbench/kvserve-fp8-codec-opt-20261126/strategy127/group127_packet.hip",
+      "sha256": "d96f9697648ff5d58a367e4c950600a91ec3c26b52c97d24aeb5e571e6527197"
+    },
+    "group127_qsa_wave.hip": {
+      "source": "/public/home/zedong_liu/scnet-workbench/kvserve-fp8-codec-opt-20261126/strategy127/group127_qsa_wave.hip",
+      "sha256": "b0a47c06d85284e8f9393fa54a510ba532e3f9f7fd787b500499e6b26d276ada"
+    },
+    "group127_encode_direct.hip": {
+      "source": "/public/home/zedong_liu/scnet-workbench/kvserve-fp8-codec-opt-20261126/strategy127/group127_encode_direct.hip",
+      "sha256": "270a557d403b47f4872d79e35e96492f2760b7702a115409da433c3795de9adb"
+    },
+    "group127_restore.hip": {
+      "source": "/public/home/zedong_liu/scnet-workbench/kvserve-fp8-codec-opt-20261126/strategy127/group127_restore.hip",
+      "sha256": "6ae8392e088d7134c48f3be1138f2a602ebdcde3309ad6219a008ba1681d6829"
+    },
+    "descriptor_fast.cpp": {
+      "source": "/public/home/zedong_liu/scnet-workbench/kvserve-fp8-codec-opt-20261126/candidate/kvserve/operators/lc67/descriptor_fast.cpp",
+      "sha256": "94d35e2d7f45753c659343ca28937709419bb066cc1a5f635a6ccfc60aa03b45"
+    },
+    "native_wait.hip": {
+      "source": "/public/home/zedong_liu/scnet-workbench/kvserve-fp8-codec-opt-20261126/native_wait.hip",
+      "sha256": "f5e00ec10a552471f6e83489308a7c547e23f99192da09e1c050628700806771"
+    }
+  },
+  "unresolved_optional_filenames": [],
+  "note": "Native libraries are hash-pinned verified artifacts; P/D bridge builds use the selected old image. Source tree contains selected codec and recursively resolved local headers."
+}

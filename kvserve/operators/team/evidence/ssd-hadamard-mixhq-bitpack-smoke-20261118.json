@@ -1,0 +1,23 @@
+{
+  "experiment": "composed_hip_operator_local_nvme_odirect",
+  "model": "Qwen3-8B BF16",
+  "profile": "hadamard-mixhq4-bitpack4",
+  "status": "smoke_passed",
+  "warmup": 8,
+  "measured": 8,
+  "rounds": 2,
+  "concurrency": 8,
+  "ttft_p50_s": 10.923794494,
+  "throughput_requests_per_s": 0.5261614662464024,
+  "physical_read_bytes": 4640563200,
+  "physical_write_bytes": 7348748288,
+  "ssd_read_calls": 1950,
+  "ssd_write_calls": 3088,
+  "ssd_lru_evictions": 0,
+  "get_hits": 1950,
+  "get_misses": 0,
+  "put_ok": 3088,
+  "fatal_events": 0,
+  "exit_code": 0,
+  "note": "Independent 8+8 smoke; not a matched BF16 comparison. Real P0 Hadamard/MixHQ + P1 BitPack4 on local NVMe via O_DIRECT."
+}

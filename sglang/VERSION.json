@@ -1,0 +1,6 @@
+{
+  "image": "sha256:461f8146292d3ca327f0b44350cbe2f29650783d2fa4b1d9179b21fc8a190ec5",
+  "sglang": "0.5.18+dtk2604.torch2110.2610211227.g414c32",
+  "source": "Installed Python package copied from the pinned image; not a checkout of current upstream.",
+  "git_history_included": false
+}

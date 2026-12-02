@@ -1,0 +1,96 @@
+{
+  "scenario": "P/D full input; no stored history",
+  "input_tokens_per_request": 65536,
+  "output_tokens_per_request": 8,
+  "concurrency": 8,
+  "measured_rounds": 3,
+  "nodes": [
+    "f14r2n18",
+    "f14r2n19"
+  ],
+  "cards_each": [
+    0,
+    1
+  ],
+  "tp_each": 2,
+  "prefill_graph": false,
+  "decode_graph": true,
+  "arms": {
+    "raw": {
+      "requests": 24,
+      "wall_s": 141.203228782,
+      "input_token_s": 11139.008743407021,
+      "output_token_s": 1.3597422782479274,
+      "ttft_mean_s": 26.394158633208335,
+      "ttft_p50_s": 26.38804503,
+      "ttft_p95_s": 46.841722457,
+      "tpot_mean_ms": 32.148377857142854,
+      "wire_bytes": 24523784448,
+      "wire_MiB": 23387.703369140625,
+      "components": {
+        "full_attention": 19327352832,
+        "other": 2771069952,
+        "qwen_ple": 8848128,
+        "qwen_qsa_ring": 594432,
+        "qwen_qsa_pages": 2415919104
+      },
+      "rdma_api_activity_union_s": 0.685529359,
+      "per_wave_output_token_s": [
+        1.3601779845002082,
+        1.3597640832714586,
+        1.359258188401448
+      ],
+      "cached_input_tokens": 0,
+      "prefill_num_retractions": 0,
+      "decode_num_retractions": 0,
+      "decode_graph_exercised": true,
+      "prefill_graph_exercised": false,
+      "run": "/public/home/zedong_liu/scnet-workbench/release-pd64k-20261128/formal-raw-c8",
+      "source_manifest_sha256": "54d8cdb4c69314707ecc9b29b44b72f2ecce410fd794a47c0c91e40ecb794b4e"
+    },
+    "lc": {
+      "requests": 24,
+      "wall_s": 141.933387414,
+      "input_token_s": 11081.70550042728,
+      "output_token_s": 1.352747253470127,
+      "ttft_mean_s": 26.53887944358333,
+      "ttft_p50_s": 26.5307349575,
+      "ttft_p95_s": 47.077928428999996,
+      "tpot_mean_ms": 32.343004660714286,
+      "wire_bytes": 4763725119,
+      "wire_MiB": 4543.042296409607,
+      "components": {
+        "kvserve_frame": 4340135487,
+        "gdn_int4": 414070272,
+        "qwen_ple": 8848128,
+        "qwen_qsa_ring": 594432,
+        "other": 76800
+      },
+      "rdma_api_activity_union_s": 0.223143158,
+      "per_wave_output_token_s": [
+        1.3528118747659885,
+        1.3529909723225984,
+        1.3524134037216984
+      ],
+      "cached_input_tokens": 0,
+      "prefill_num_retractions": 0,
+      "decode_num_retractions": 0,
+      "decode_graph_exercised": true,
+      "prefill_graph_exercised": false,
+      "run": "/public/home/zedong_liu/scnet-workbench/release-pd64k-20261128/formal-lc-c8",
+      "source_manifest_sha256": "54d8cdb4c69314707ecc9b29b44b72f2ecce410fd794a47c0c91e40ecb794b4e"
+    }
+  },
+  "matched_input_fingerprints": [
+    "c0042f280be8a1df97758bbd4b8e0571ba286149297150b57d3da3ebb414e3d8"
+  ],
+  "wire_compression_ratio": 5.148026772197139,
+  "output_speedup": 0.9948556245623151,
+  "ttft_mean_speedup": 0.9945468379445845,
+  "notes": [
+    "GB/s microbenchmarks are not output token/s.",
+    "RDMA API windows include software overhead; not pure physical link time.",
+    "Counter and packet validation do not establish generated-answer accuracy.",
+    "No SSD/cache-hit restoration experiment is included."
+  ]
+}

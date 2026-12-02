@@ -1,0 +1,18 @@
+{
+  "model": "Qwen3-8B",
+  "backend": "SCNet vLLM 0.28.1 HCU gfx936",
+  "route": "real Mooncake Store",
+  "profile": "int4-g128",
+  "concurrency": 8,
+  "measured_requests": 32,
+  "throughput_requests_per_s": 1.9102448459769772,
+  "ttft_p50_s": 1.654579172,
+  "store_put_objects": 3227,
+  "store_put_success": 3227,
+  "store_put_raw_bytes": 30453792768,
+  "store_put_payload_bytes": 8089288704,
+  "store_get_hits": 4689,
+  "store_get_misses": 0,
+  "fatal_errors": 0,
+  "exit_code": 0
+}

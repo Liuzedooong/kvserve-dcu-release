@@ -1,0 +1,140 @@
+{
+  "passed": true,
+  "checks": {
+    "request_count": {
+      "passed": true,
+      "detail": 24
+    },
+    "unique_rooms": {
+      "passed": true,
+      "detail": null
+    },
+    "token_counts": {
+      "passed": true,
+      "detail": null
+    },
+    "non_speculative": {
+      "passed": true,
+      "detail": null
+    },
+    "rdma_each_request": {
+      "passed": true,
+      "detail": null
+    },
+    "rdma_both_ranks": {
+      "passed": true,
+      "detail": null
+    },
+    "rdma_status": {
+      "passed": true,
+      "detail": null
+    },
+    "lc_and_state_wire": {
+      "passed": true,
+      "detail": {
+        "kvserve_frame": 4340135487,
+        "gdn_int4": 414070272,
+        "qwen_ple": 8848128,
+        "qwen_qsa_ring": 594432,
+        "other": 76800
+      }
+    },
+    "lc_each_request_each_rank": {
+      "passed": true,
+      "detail": null
+    },
+    "fixed_mixhq_3_2": {
+      "passed": true,
+      "detail": {
+        "735558873066244478": [
+          "mixhq-head-3-2-v1"
+        ],
+        "735558873066248574": [
+          "mixhq-head-3-2-v1"
+        ],
+        "735558873066250622": [
+          "mixhq-head-3-2-v1"
+        ],
+        "735558873066254718": [
+          "mixhq-head-3-2-v1"
+        ],
+        "735558873066258814": [
+          "mixhq-head-3-2-v1"
+        ],
+        "735558873066252670": [
+          "mixhq-head-3-2-v1"
+        ],
+        "735558873066256766": [
+          "mixhq-head-3-2-v1"
+        ],
+        "735558873066246526": [
+          "mixhq-head-3-2-v1"
+        ],
+        "735558873070438782": [
+          "mixhq-head-3-2-v1"
+        ],
+        "735558873070442878": [
+          "mixhq-head-3-2-v1"
+        ],
+        "735558873070444926": [
+          "mixhq-head-3-2-v1"
+        ],
+        "735558873070449022": [
+          "mixhq-head-3-2-v1"
+        ],
+        "735558873070453118": [
+          "mixhq-head-3-2-v1"
+        ],
+        "735558873070446974": [
+          "mixhq-head-3-2-v1"
+        ],
+        "735558873070440830": [
+          "mixhq-head-3-2-v1"
+        ],
+        "735558873070451070": [
+          "mixhq-head-3-2-v1"
+        ],
+        "735558873074633086": [
+          "mixhq-head-3-2-v1"
+        ],
+        "735558873074637182": [
+          "mixhq-head-3-2-v1"
+        ],
+        "735558873074635134": [
+          "mixhq-head-3-2-v1"
+        ],
+        "735558873074643326": [
+          "mixhq-head-3-2-v1"
+        ],
+        "735558873074639230": [
+          "mixhq-head-3-2-v1"
+        ],
+        "735558873074647422": [
+          "mixhq-head-3-2-v1"
+        ],
+        "735558873074641278": [
+          "mixhq-head-3-2-v1"
+        ],
+        "735558873074645374": [
+          "mixhq-head-3-2-v1"
+        ]
+      }
+    },
+    "prefill_graph_observed": {
+      "passed": true,
+      "detail": false
+    },
+    "decode_graph_observed": {
+      "passed": true,
+      "detail": true
+    },
+    "prefill_optimized_body": {
+      "passed": true,
+      "detail": null
+    }
+  },
+  "errors": [],
+  "accuracy_verified": false,
+  "smoke": false,
+  "notes": "Performance and execution-path checks only; numerical/semantic equivalence unresolved. Small shared-node runs are not benchmark records."
+}

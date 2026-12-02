@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "checks": {
+    "complete_request_count": true,
+    "pure_input_no_prefix_hit": true,
+    "all_expected_outputs": true,
+    "prefill_packet127_both_ranks": true,
+    "prefill_gdn130_loaded": true,
+    "decode_packet127_both_ranks": true,
+    "decode_gdn130_loaded": true,
+    "12_layer_packet127_covers_every_input": true,
+    "qsa_bundled_no_duplicate_wire": true,
+    "gdn130_restores_every_input": true,
+    "no_old_hadamard_main": true
+  },
+  "generated_answer_accuracy_tested": false
+}

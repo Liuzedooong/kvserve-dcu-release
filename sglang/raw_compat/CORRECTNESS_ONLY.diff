@@ -1,0 +1,161 @@
+--- vendor/srt/disaggregation/base/conn.py
++++ compat/srt/disaggregation/base/conn.py
+@@ -20,6 +20,10 @@
+ 
+ class StateType(str, enum.Enum):
+     MAMBA = "mamba"
++    QWEN_PLE = "qwen_ple"
++    QWEN_QSA_RING = "qwen_qsa_ring"
++    QWEN_QSA_PAGES = "qwen_qsa_pages"
++    QWEN_QSA_FP8 = "qwen_qsa_fp8"
+     SWA = "swa"
+     DSA = "dsa"
+     MINIMAX_INDEX_K = "minimax_index_k"
+
+--- vendor/srt/disaggregation/utils.py
++++ compat/srt/disaggregation/utils.py
+@@ -1759,6 +1759,9 @@
+                 slice_outer_counts,
+             )
+ 
++    from qwen_raw_state_compat import register_qwen_state
++    register_qwen_state(kv_args, token_to_kv_pool, req_to_token_pool, append_state_component)
++
+ 
+ def prepare_abort(req: Req, error_message: str, status_code=None):
+     from sglang.srt.managers.schedule_batch import FINISH_ABORT
+
+--- vendor/srt/disaggregation/decode.py
++++ compat/srt/disaggregation/decode.py
+@@ -242,6 +242,7 @@
+         linear_replayssm_cache_len: int = 16,
+         mamba_envelope_layout: bool = False,
+         enable_linear_replayssm_spec: bool = False,
++        **ple_kwargs,
+     ):
+         DecodeReqToTokenPool.__init__(
+             self,
+@@ -290,6 +291,7 @@
+             linear_replayssm_cache_len=linear_replayssm_cache_len,
+             mamba_envelope_layout=mamba_envelope_layout,
+             enable_linear_replayssm_spec=enable_linear_replayssm_spec,
++            **ple_kwargs,
+         )
+ 
+     def clear(self):
+@@ -2018,6 +2020,10 @@
+                     clear_c128_state(int(decode_req.req.req_pool_idx))
+             payloads = {
+                 StateType.MAMBA: _mamba_payload,
++                StateType.QWEN_PLE: _mamba_payload,
++                StateType.QWEN_QSA_RING: lambda: [int(decode_req.req.req_pool_idx)],
++                StateType.QWEN_QSA_PAGES: _full_kv_pages_payload,
++                StateType.QWEN_QSA_FP8: _full_kv_pages_payload,
+                 StateType.SWA: _swa_payload,
+                 StateType.DSA: _full_kv_pages_payload,
+                 StateType.MINIMAX_INDEX_K: _full_kv_pages_payload,
+
+--- vendor/srt/disaggregation/prefill.py
++++ compat/srt/disaggregation/prefill.py
+@@ -2635,6 +2635,10 @@
+                 payloads.update(
+                     {
+                         StateType.MAMBA: _mamba_payload,
++                        StateType.QWEN_PLE: _mamba_payload,
++                        StateType.QWEN_QSA_RING: lambda: [int(req.req_pool_idx)],
++                        StateType.QWEN_QSA_PAGES: _full_kv_pages_payload,
++                        StateType.QWEN_QSA_FP8: _full_kv_pages_payload,
+                         StateType.SWA: _swa_payload,
+                         StateType.DSA: _full_kv_pages_payload,
+                         StateType.MINIMAX_INDEX_K: _full_kv_pages_payload,
+
+--- vendor/srt/mem_cache/kv_cache_configurator.py
++++ compat/srt/mem_cache/kv_cache_configurator.py
+@@ -793,6 +793,24 @@
+             )
+         return req_to_token_pool
+ 
++    def _qwen_ple_kwargs(self):
++        from sglang.srt.configs.qwen4_exp import Qwen4ExpTextConfig
++
++        ple_kwargs = {}
++        if isinstance(self.mambaish_config, Qwen4ExpTextConfig):
++            ple_kwargs = dict(
++                short_conv_layer_ids=[
++                    i
++                    for i in self.mambaish_config.short_conv_layer_ids
++                    if self.layer_info.start_layer <= i < self.layer_info.end_layer
++                ],
++                short_conv_state_shape=self.mambaish_config.short_conv_state_shape,
++                ngram_context_len=self.mambaish_config.ngram_context_len,
++                ngram_eos_token_id=int(self.mambaish_config.eos_token_id),
++            )
++        return ple_kwargs
++
++
+     def _build_hybrid_mamba_decode_req_pool(
+         self,
+         *,
+@@ -837,6 +855,7 @@
+                     or kimi_linear_config(self.model_config) is not None
+                 )
+             ),
++            **self._qwen_ple_kwargs(),
+         )
+         return req_to_token_pool
+ 
+
+--- vendor/srt/disaggregation/mooncake/conn.py
++++ compat/srt/disaggregation/mooncake/conn.py
+@@ -889,9 +889,13 @@
+             return 0
+ 
+         src_addrs, dst_addrs, lengths = zip(*transfer_blocks)
+-        return self.engine.batch_transfer_sync(
++        started = time.monotonic_ns()
++        rc = self.engine.batch_transfer_sync(
+             mooncake_session_id, list(src_addrs), list(dst_addrs), list(lengths)
+         )
++        logger.info("RAW_API rank=%d bytes=%d start_ns=%d end_ns=%d status=%d",
++                    self.attn_tp_rank,sum(lengths),started,time.monotonic_ns(),rc)
++        return rc
+ 
+     def _send_kvcache_generic(
+         self,
+@@ -1667,7 +1671,23 @@
+                 else []
+             )
+ 
+-            if st == StateType.MAMBA:
++            if st in (StateType.QWEN_PLE, StateType.QWEN_QSA_RING,
++                      StateType.QWEN_QSA_PAGES, StateType.QWEN_QSA_FP8):
++                if self.pp_size != 1 or self.attn_tp_size != target_rank_registration_info.dst_attn_tp_size:
++                    raise ValueError("RAW Qwen state bridge requires equal TP and PP1")
++                if len(indices) != len(dst_indices) or list(src_item_lens) != list(dst_item_lens):
++                    raise ValueError("RAW Qwen state index or geometry mismatch")
++                rc = self._send_kvcache_generic(
++                    mooncake_session_id=req.mooncake_session_id,
++                    src_data_ptrs=src_data_ptrs, dst_data_ptrs=dst_data_ptrs,
++                    item_lens=src_item_lens,
++                    prefill_data_indices=np.asarray(indices, dtype=np.int32),
++                    dst_data_indices=np.asarray(dst_indices, dtype=np.int32),
++                    executor=executor, state_type=st, force_flat=True,
++                ) or rc
++                logger.info("RAW_COMPAT_STATE room=%d rank=%d kind=%s slots=%d bytes=%d status=%d",
++                            req.room,self.attn_tp_rank,st.value,len(indices),sum(src_item_lens)*len(indices),rc)
++            elif st == StateType.MAMBA:
+                 if (not src_dim_per_tensor or not dst_dim_per_tensor) and list(
+                     src_item_lens
+                 ) != list(dst_item_lens):
+@@ -1959,7 +1979,10 @@
+             dst_addr = dst_state_ptr + length * int(dst_mamba_index[0])
+             transfer_blocks.append((src_addr, dst_addr, length))
+ 
+-        return self._transfer_data(req.mooncake_session_id, transfer_blocks)
++        rc = self._transfer_data(req.mooncake_session_id, transfer_blocks)
++        logger.info("RAW_COMPAT_MAMBA room=%d rank=%d bytes=%d status=%d",
++                    req.room,self.attn_tp_rank,sum(x[2] for x in transfer_blocks),rc)
++        return rc
+ 
+     def _send_mamba_state_slice(
+         self,

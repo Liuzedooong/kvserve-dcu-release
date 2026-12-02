@@ -1,0 +1,455 @@
+{
+  "node": "f14r2n19",
+  "physical_hcu": 4,
+  "image": "sha256:57a6e53c35fa6d82760d4d7eeee704a6016040866ebd8ab7a499a23dc85096a2",
+  "mode": "ingress-scan-broadcast-tail",
+  "input_bytes": 16777216,
+  "stable_wall": {
+    "encode": {
+      "p50_us": 144.89350000000002,
+      "p90_us": 145.7445,
+      "GBs": 115.78998367766668
+    },
+    "decode": {
+      "p50_us": 111.603,
+      "p90_us": 112.07050000000001,
+      "GBs": 150.32943558864906
+    },
+    "roundtrip": {
+      "p50_us": 256.4895,
+      "p90_us": 257.67355,
+      "GBs": 65.41092715296337,
+      "n": 1200,
+      "per_process_GBs": [
+        65.3504150323106,
+        65.21210472205433,
+        65.40646454092871,
+        65.41539037399795,
+        65.42699759970205,
+        65.49455422740297
+      ],
+      "process_p90_us": [
+        258.16999999999996,
+        259.439,
+        257.64099999999996,
+        257.6571,
+        257.68999999999994,
+        257.194
+      ],
+      "iterations_at_or_above": {
+        "60": 1200,
+        "61": 1200,
+        "62": 1200,
+        "63": 1185,
+        "64": 1159,
+        "65": 1084,
+        "66": 0,
+        "67": 0,
+        "68": 0
+      }
+    }
+  },
+  "stable_gpu_stages_us": {
+    "page_ids": 5.6,
+    "kv_front": 91.04,
+    "joint_lc": 30.479999999999997,
+    "frame_compact": 8.56,
+    "frame_scan_gpu": 3.6,
+    "restore_after_scan_gpu": 99.28,
+    "restore_gpu_span": 102.88
+  },
+  "encode_initial_cta_p50_us": {
+    "K": {
+      "kv_load": 3.84,
+      "hadamard": 16.08,
+      "statistics": 4.48,
+      "quantize_and_store": 4.0,
+      "lc_code_load": 0.96,
+      "tupl8": 1.04,
+      "bit8_and_bitmap": 2.72,
+      "zero_encode": 1.6800000000000002,
+      "repeat_encode": 1.92,
+      "lc_scratch_store": 0.64
+    },
+    "V": {
+      "kv_load": 6.96,
+      "hadamard": 3.04,
+      "statistics": 1.28,
+      "quantize_and_store": 1.44,
+      "lc_code_load": 0.8,
+      "tupl8": 1.12,
+      "bit8_and_bitmap": 2.72,
+      "zero_encode": 1.76,
+      "repeat_encode": 2.08,
+      "lc_scratch_store": 0.64
+    }
+  },
+  "encode_refined_cta_p50_us": {
+    "K": {
+      "kv_load": 3.96,
+      "hadamard": 16.64,
+      "local_extrema": 0.16,
+      "statistics": 7.2,
+      "quantize": 4.699999999999999,
+      "code_store_issue": 1.44,
+      "lc_code_load": 0.8,
+      "tupl8": 0.96,
+      "bit8_and_bitmap": 2.72,
+      "zero_encode": 1.6,
+      "repeat_encode": 1.92,
+      "lc_scratch_store": 0.64
+    },
+    "V": {
+      "kv_load": 6.8,
+      "hadamard": 3.2,
+      "statistics": 1.12,
+      "quantize": 1.44,
+      "code_store_issue": 0.0,
+      "lc_code_load": 0.8,
+      "tupl8": 1.12,
+      "bit8_and_bitmap": 2.72,
+      "zero_encode": 1.76,
+      "repeat_encode": 1.96,
+      "lc_scratch_store": 0.64
+    }
+  },
+  "decode_cta_p50_us": {
+    "K": {
+      "compressed_load": 2.72,
+      "tail_bitmap": 1.48,
+      "bitmap_expand": 0.8,
+      "offset_scan": 1.12,
+      "zero_expand": 1.28,
+      "ibit8": 1.76,
+      "itupl8": 0.32,
+      "codes_and_aux_load": 0.64,
+      "dequantize": 0.48,
+      "inverse_hadamard": 4.16,
+      "normalize_and_sign": 1.12,
+      "bf16_store_issue": 0.64,
+      "compressed_blocks": 256.0
+    },
+    "V": {
+      "compressed_load": 2.72,
+      "tail_bitmap": 1.28,
+      "bitmap_expand": 0.8,
+      "offset_scan": 1.28,
+      "zero_expand": 1.6,
+      "ibit8": 1.76,
+      "itupl8": 0.32,
+      "codes_and_aux_load": 0.8,
+      "dequantize": 0.96,
+      "inverse_hadamard": 4.0,
+      "normalize_and_sign": 1.12,
+      "bf16_store_issue": 0.64,
+      "compressed_blocks": 256.0
+    }
+  },
+  "encode_store_wait_diagnostic_cta_p50_us": {
+    "K": {
+      "kv_load": 4.0,
+      "hadamard": 16.4,
+      "local_extrema": 0.16,
+      "statistics": 7.32,
+      "quantize": 4.72,
+      "code_store_issue": 1.38,
+      "lc_code_load": 0.88,
+      "tupl8": 0.96,
+      "bit8_and_bitmap": 2.72,
+      "zero_encode": 1.74,
+      "repeat_encode": 1.92,
+      "lc_scratch_store": 0.64
+    },
+    "V": {
+      "kv_load": 6.859999999999999,
+      "hadamard": 3.2,
+      "statistics": 1.12,
+      "quantize": 1.44,
+      "code_store_wait": 0.32,
+      "lc_code_load": 0.8,
+      "tupl8": 1.12,
+      "bit8_and_bitmap": 2.72,
+      "zero_encode": 1.76,
+      "repeat_encode": 2.08,
+      "lc_scratch_store": 0.64
+    }
+  },
+  "compressed_payloads": {
+    "K": {
+      "median_block_bytes": 7011.0,
+      "mean_block_bytes": 7040.03515625,
+      "n": 256,
+      "total_bytes": 1802249
+    },
+    "V": {
+      "median_block_bytes": 5847.5,
+      "mean_block_bytes": 5441.15234375,
+      "n": 256,
+      "total_bytes": 1392935
+    }
+  },
+  "cta_logical_throughput": {
+    "encode": {
+      "K": {
+        "kv_load": {
+          "p50_us": 3.96,
+          "logical_bytes_per_cta": 65536,
+          "GBs_per_cta": 16.54949494949495
+        },
+        "hadamard": {
+          "p50_us": 16.64,
+          "logical_bytes_per_cta": 65536,
+          "GBs_per_cta": 3.9384615384615387
+        },
+        "statistics": {
+          "p50_us": 7.2,
+          "logical_bytes_per_cta": 65536,
+          "GBs_per_cta": 9.102222222222222
+        },
+        "quantize": {
+          "p50_us": 4.699999999999999,
+          "logical_bytes_per_cta": 65536,
+          "GBs_per_cta": 13.943829787234046
+        },
+        "code_store_issue": {
+          "p50_us": 1.44,
+          "logical_bytes_per_cta": 32768,
+          "GBs_per_cta": 22.755555555555556
+        },
+        "local_extrema": {
+          "p50_us": 0.16,
+          "logical_bytes_per_cta": 65536,
+          "GBs_per_cta": 409.6
+        },
+        "lc_code_load": {
+          "p50_us": 0.96,
+          "logical_bytes_per_cta": 16384,
+          "GBs_per_cta": 17.066666666666666
+        },
+        "tupl8": {
+          "p50_us": 1.04,
+          "logical_bytes_per_cta": 16384,
+          "GBs_per_cta": 15.753846153846155
+        },
+        "bit8_and_bitmap": {
+          "p50_us": 2.72,
+          "logical_bytes_per_cta": 16384,
+          "GBs_per_cta": 6.023529411764706
+        },
+        "zero_encode": {
+          "p50_us": 1.6800000000000002,
+          "logical_bytes_per_cta": 16384,
+          "GBs_per_cta": 9.752380952380951
+        },
+        "repeat_encode": {
+          "p50_us": 1.92,
+          "logical_bytes_per_cta": 16384,
+          "GBs_per_cta": 8.533333333333333
+        },
+        "lc_scratch_store": {
+          "p50_us": 0.64,
+          "logical_bytes_per_cta": 7040.03515625,
+          "GBs_per_cta": 11.000054931640625
+        }
+      },
+      "V": {
+        "kv_load": {
+          "p50_us": 6.8,
+          "logical_bytes_per_cta": 32768,
+          "GBs_per_cta": 4.818823529411764
+        },
+        "hadamard": {
+          "p50_us": 3.2,
+          "logical_bytes_per_cta": 32768,
+          "GBs_per_cta": 10.24
+        },
+        "statistics": {
+          "p50_us": 1.12,
+          "logical_bytes_per_cta": 32768,
+          "GBs_per_cta": 29.257142857142856
+        },
+        "quantize": {
+          "p50_us": 1.44,
+          "logical_bytes_per_cta": 32768,
+          "GBs_per_cta": 22.755555555555556
+        },
+        "code_store_issue": {
+          "p50_us": 0.0,
+          "logical_bytes_per_cta": 16384,
+          "GBs_per_cta": null
+        },
+        "lc_code_load": {
+          "p50_us": 0.8,
+          "logical_bytes_per_cta": 16384,
+          "GBs_per_cta": 20.48
+        },
+        "tupl8": {
+          "p50_us": 1.12,
+          "logical_bytes_per_cta": 16384,
+          "GBs_per_cta": 14.628571428571428
+        },
+        "bit8_and_bitmap": {
+          "p50_us": 2.72,
+          "logical_bytes_per_cta": 16384,
+          "GBs_per_cta": 6.023529411764706
+        },
+        "zero_encode": {
+          "p50_us": 1.76,
+          "logical_bytes_per_cta": 16384,
+          "GBs_per_cta": 9.309090909090909
+        },
+        "repeat_encode": {
+          "p50_us": 2.08,
+          "logical_bytes_per_cta": 16384,
+          "GBs_per_cta": 7.876923076923077
+        },
+        "lc_scratch_store": {
+          "p50_us": 0.64,
+          "logical_bytes_per_cta": 5441.15234375,
+          "GBs_per_cta": 8.501800537109375
+        },
+        "code_store_wait": {
+          "p50_us": 0.32,
+          "logical_bytes_per_cta": 16384,
+          "GBs_per_cta": 51.2
+        }
+      }
+    },
+    "decode": {
+      "K": {
+        "compressed_load": {
+          "p50_us": 2.72,
+          "logical_bytes_per_cta": 7040.03515625,
+          "GBs_per_cta": 2.5882482192095586
+        },
+        "tail_bitmap": {
+          "p50_us": 1.48,
+          "logical_bytes_per_cta": 16384,
+          "GBs_per_cta": 11.07027027027027
+        },
+        "bitmap_expand": {
+          "p50_us": 0.8,
+          "logical_bytes_per_cta": 16384,
+          "GBs_per_cta": 20.48
+        },
+        "offset_scan": {
+          "p50_us": 1.12,
+          "logical_bytes_per_cta": 16384,
+          "GBs_per_cta": 14.628571428571428
+        },
+        "zero_expand": {
+          "p50_us": 1.28,
+          "logical_bytes_per_cta": 16384,
+          "GBs_per_cta": 12.8
+        },
+        "ibit8": {
+          "p50_us": 1.76,
+          "logical_bytes_per_cta": 16384,
+          "GBs_per_cta": 9.309090909090909
+        },
+        "itupl8": {
+          "p50_us": 0.32,
+          "logical_bytes_per_cta": 16384,
+          "GBs_per_cta": 51.2
+        },
+        "codes_and_aux_load": {
+          "p50_us": 0.64,
+          "logical_bytes_per_cta": 16384,
+          "GBs_per_cta": 25.6
+        },
+        "dequantize": {
+          "p50_us": 0.48,
+          "logical_bytes_per_cta": 16384,
+          "GBs_per_cta": 34.13333333333333
+        },
+        "inverse_hadamard": {
+          "p50_us": 4.16,
+          "logical_bytes_per_cta": 32768,
+          "GBs_per_cta": 7.876923076923077
+        },
+        "normalize_and_sign": {
+          "p50_us": 1.12,
+          "logical_bytes_per_cta": 32768,
+          "GBs_per_cta": 29.257142857142856
+        },
+        "bf16_store_issue": {
+          "p50_us": 0.64,
+          "logical_bytes_per_cta": 32768,
+          "GBs_per_cta": 51.2
+        }
+      },
+      "V": {
+        "compressed_load": {
+          "p50_us": 2.72,
+          "logical_bytes_per_cta": 5441.15234375,
+          "GBs_per_cta": 2.000423655790441
+        },
+        "tail_bitmap": {
+          "p50_us": 1.28,
+          "logical_bytes_per_cta": 16384,
+          "GBs_per_cta": 12.8
+        },
+        "bitmap_expand": {
+          "p50_us": 0.8,
+          "logical_bytes_per_cta": 16384,
+          "GBs_per_cta": 20.48
+        },
+        "offset_scan": {
+          "p50_us": 1.28,
+          "logical_bytes_per_cta": 16384,
+          "GBs_per_cta": 12.8
+        },
+        "zero_expand": {
+          "p50_us": 1.6,
+          "logical_bytes_per_cta": 16384,
+          "GBs_per_cta": 10.24
+        },
+        "ibit8": {
+          "p50_us": 1.76,
+          "logical_bytes_per_cta": 16384,
+          "GBs_per_cta": 9.309090909090909
+        },
+        "itupl8": {
+          "p50_us": 0.32,
+          "logical_bytes_per_cta": 16384,
+          "GBs_per_cta": 51.2
+        },
+        "codes_and_aux_load": {
+          "p50_us": 0.8,
+          "logical_bytes_per_cta": 16384,
+          "GBs_per_cta": 20.48
+        },
+        "dequantize": {
+          "p50_us": 0.96,
+          "logical_bytes_per_cta": 16384,
+          "GBs_per_cta": 17.066666666666666
+        },
+        "inverse_hadamard": {
+          "p50_us": 4.0,
+          "logical_bytes_per_cta": 32768,
+          "GBs_per_cta": 8.192
+        },
+        "normalize_and_sign": {
+          "p50_us": 1.12,
+          "logical_bytes_per_cta": 32768,
+          "GBs_per_cta": 29.257142857142856
+        },
+        "bf16_store_issue": {
+          "p50_us": 0.64,
+          "logical_bytes_per_cta": 32768,
+          "GBs_per_cta": 51.2
+        }
+      }
+    }
+  },
+  "sha256_files": {
+    "results/stage-breakdown-encode-hcu4-ingress-scan-broadcast-tail-1.json": "01719fb59d2baff0fb3de6ad05b79736e94c5e445c747e35564e327dfd8763dd",
+    "results/stage-breakdown-encode-hcu4-ingress-scan-broadcast-tail-2.json": "33e61b5ea23ad6dd0fa355cdd3cb4b39ef031ccab697aacaae59b0d159824e14",
+    "results/stage-breakdown-refined-encode-hcu4-ingress-scan-broadcast-tail-1.json": "4ee06192b18f7ffce0b3002895ec5c1ce83a2002aa2180b011747c84f4031fc0",
+    "results/stage-breakdown-refined-encode-hcu4-ingress-scan-broadcast-tail-2.json": "c1d43d7b4283844674b9133e6e8e0daa1ff88d078bf3e77fc5539c9bbdddd5d9",
+    "results/stage-breakdown-decode-hcu4-ingress-scan-broadcast-tail-1.json": "370c6791368c8c87072cc898ce582ca867e3496001d302b0984ec01ee448c198",
+    "results/stage-breakdown-decode-hcu4-ingress-scan-broadcast-tail-2.json": "720ca42b94111606a3c3f89c5ffd6dca6aaad639d6642601e0d3c5db8af76c52",
+    "results/stage-breakdown-v-store-hcu4-ingress-scan-broadcast-tail-1.json": "2004b868299449a921a9e8c0bac48aaee815f06a501c52c435cdb91c39d0e749",
+    "results/stage-breakdown-v-store-hcu4-ingress-scan-broadcast-tail-2.json": "83cd7142165fbd63b4a197521f02a1813811c29547787b870b14be7f433589f9"
+  }
+}

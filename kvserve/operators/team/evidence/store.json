@@ -1,0 +1,26 @@
+{
+  "summary": {
+    "status": "complete",
+    "warmup": 8,
+    "measured": 32,
+    "concurrency": 8,
+    "replicated_sessions": 0,
+    "peak_inflight": 8,
+    "wall_s": 19.327299299,
+    "throughput_requests_per_s": 1.6556891630304338,
+    "ttft_p50_s": 2.0254371425,
+    "jct_p50_s": 2.7926043755,
+    "cached_tokens": 793792,
+    "prompt_tokens": 807850,
+    "trace_sha256": "9548098ff36b29971e822a7f5208725e222aaed88d2aa50673434b15f87a46c0"
+  },
+  "codec": "dcu-int4-g128-v1",
+  "put_objects": 3227,
+  "get_batches": 733,
+  "get_blocks": 5802,
+  "get_misses": 0,
+  "restored_tokens": 371328,
+  "put_raw_bytes": 30453792768,
+  "put_payload_bytes": 8089288704,
+  "get_payload_bytes": 14544175104
+}

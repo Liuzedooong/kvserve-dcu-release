@@ -1,0 +1,47 @@
+{
+  "arch": "gfx936",
+  "libraries": {
+    "libqwen-fused-page-base.so": {
+      "translation_unit": "fused-page-base.hip",
+      "source_snapshot": "FP8 fusion and short LC scan",
+      "source_sha256": "aee3f6ef6d96500d1a3ed110c202eb37c56d5130797e5c72b96e31c5b941691d",
+      "prebuilt_sha256": "2b5aebcff9a3d2550ffa3c79c083f3c5ac270bf3e2a0927761c0a08a862d11e9",
+      "base_source_sha256": "41da22fe521023d30eeae25247ef8815710fd87608f5715f73331c4f456f0342",
+      "base_binary_sha256": "062b734339c7a477cdbb9413c05a2dee40092dc620d03f1222c11c9d50a26975",
+      "optimization_base": "d815de8"
+    },
+    "libqwen-pair.so": {
+      "translation_unit": "encode.hip",
+      "source_snapshot": "FP8 fusion and short LC scan",
+      "source_sha256": "8cc89b4c86e010f98f0794431499ee8dead82e5bf7f7baeb2148ae4ebf22c387",
+      "prebuilt_sha256": "3c712d556e0c13ba1e418100e30faa567b24d61e69ee6e9092142e2ceea1c066",
+      "optimization_base": "d815de8",
+      "linked_translation_units": {
+        "encode-completion.hip": "946d44f6251865b3ebe49b5ba3bc525f701135e834f96474bdbd87e3abb41f9a"
+      },
+      "shared_lc_body": {
+        "../../lc67/qwen-opt67-tuned.hip": "c2a1575a3c3e543840b54b5a8656c426c78b45e6549dfe2cfea6b445260a2827"
+      }
+    },
+    "libqwen-restore.so": {
+      "translation_unit": "restore.hip",
+      "source_snapshot": "FP8 fusion and short LC scan",
+      "source_sha256": "efac03ecd32979a5d82ff334b34d3b352c04df828e4cca3842d6e09bf210dce9",
+      "prebuilt_sha256": "efb73b611964239b4c0674284f4841b148f695f259b3207307f4d067419f7d1f",
+      "base_source_sha256": "5254a27ad3a3e9c89a3b31cc9678e7319df0c1a28408f37a50a344585bbeb212",
+      "base_binary_sha256": "69cded3edd22b978c5105583c2673aec185d031765a8373437bbeac30d091dda",
+      "optimization_base": "d815de8"
+    }
+  },
+  "shared_headers": "../../lc67",
+  "generated_lc_header_sha256": {
+    "lc_fused_p0.h": "beb4440b2dd15367638965ae3787e1e52d13cff2c6e6e9fdc976e3727827e371",
+    "lc.h": "fcb57c5b42c8a24356c2bf3216fa41e7f9713ac43b5d267bc1a7517a7401a50f",
+    "include/consts.h": "3f25b84342e045759c47b1f321378f3c7647c07b248e1e78cf8e35a7a84ee536",
+    "components/include/GPUcomponents.h": "a33432239ac8176c7b447319819da9280656ea98b26c7ce1b55f1043ba3a6c7c",
+    "preprocessors/include/GPUpreprocessors.h": "d8e2d00c94b7c8868104dc0eb66383a01ac713e78c8ec38d3f2885a1abdbb872",
+    "verifiers/include/verifiers.h": "339ff044c7b7125dcbd8bb5afe5ddbf3082cb668531c1ac56cfe2f870325b714"
+  },
+  "common_d256_header_sha256": "f42cdb2d790b5655969346d6e2d70fb662361862cbc09b663482064ccdc70060",
+  "prebuilt_verified": "Pinned gfx936 build; see release acceptance and FP8 handoff for validation."
+}

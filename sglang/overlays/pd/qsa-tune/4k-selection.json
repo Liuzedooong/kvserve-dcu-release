@@ -1,0 +1,37 @@
+{
+  "selected": [
+    16,
+    1,
+    1,
+    0,
+    2,
+    "",
+    false
+  ],
+  "replays": [
+    {
+      "batch": 4,
+      "randomized_indices": false,
+      "baseline_ms": 15.062224388122559,
+      "selected_ms": 7.47711181640625
+    },
+    {
+      "batch": 4,
+      "randomized_indices": true,
+      "baseline_ms": 15.061903953552246,
+      "selected_ms": 7.478551864624023
+    },
+    {
+      "batch": 8,
+      "randomized_indices": false,
+      "baseline_ms": 29.849407196044922,
+      "selected_ms": 14.621904373168945
+    },
+    {
+      "batch": 8,
+      "randomized_indices": true,
+      "baseline_ms": 29.842527389526367,
+      "selected_ms": 14.63326358795166
+    }
+  ]
+}

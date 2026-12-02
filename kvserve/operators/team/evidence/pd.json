@@ -1,0 +1,77 @@
+[
+  {
+    "request_id": "kvserve-int4-62add4482a",
+    "prompt_tokens": 330,
+    "pd_s": 0.28656727354973555,
+    "pd_text": " France. The question",
+    "raw_text": " France. The question",
+    "pd_token_ids": [
+      9625,
+      13,
+      576,
+      3405
+    ],
+    "raw_token_ids": [
+      9625,
+      13,
+      576,
+      3405
+    ],
+    "expected_answer_present": true,
+    "same_output": true,
+    "pages": 6,
+    "bytes": 15040512,
+    "raw_bytes": 56623104,
+    "compression_ratio": 3.764705882352941
+  },
+  {
+    "request_id": "kvserve-int4-68bc430154",
+    "prompt_tokens": 731,
+    "pd_s": 0.26279849372804165,
+    "pd_text": " Oslo is in Norway",
+    "raw_text": " Oslo is in Norway",
+    "pd_token_ids": [
+      57858,
+      374,
+      304,
+      31503
+    ],
+    "raw_token_ids": [
+      57858,
+      374,
+      304,
+      31503
+    ],
+    "expected_answer_present": true,
+    "same_output": true,
+    "pages": 12,
+    "bytes": 30081024,
+    "raw_bytes": 113246208,
+    "compression_ratio": 3.764705882352941
+  },
+  {
+    "request_id": "kvserve-int4-ce6ad03aa0",
+    "prompt_tokens": 1291,
+    "pd_s": 0.33226665016263723,
+    "pd_text": " Italy. Question:",
+    "raw_text": " Italy. Rome is",
+    "pd_token_ids": [
+      15344,
+      13,
+      15846,
+      25
+    ],
+    "raw_token_ids": [
+      15344,
+      13,
+      21718,
+      374
+    ],
+    "expected_answer_present": true,
+    "same_output": false,
+    "pages": 21,
+    "bytes": 52641792,
+    "raw_bytes": 198180864,
+    "compression_ratio": 3.764705882352941
+  }
+]

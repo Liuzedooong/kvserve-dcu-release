@@ -1,0 +1,9 @@
+/store/
+/run/
+__pycache__/
+*.pyc
+*.so
+*.o
+*.log
+*.tar.gz
+/build/

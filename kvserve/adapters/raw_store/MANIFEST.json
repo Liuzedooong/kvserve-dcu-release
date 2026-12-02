@@ -1,0 +1,23 @@
+{
+  "baseline": "vendor_compat_noopt",
+  "model_operator_scheduler_graph_overlays": [],
+  "native_backend_selector": "SGLANG_W4A8_TPMOE_BACKEND=aiter",
+  "correctness_bridge": [
+    "Register main FP8, QSA BF16 and native FP8 shadow, GDN and PLE slot states",
+    "Mamba external-linker allocation/commit/abort lifecycle",
+    "Cache-salt isolation for store object keys",
+    "Qwen hybrid pool descriptions for factory MooncakeDirectLinker",
+    "Bounded 16 GiB pinned CPU cache backend with plain synchronous hipMemcpy",
+    "SSD native Mooncake setup, disk-only barrier, API measurement logging",
+    "Pinned SDK cannot open sessions on disk-only objects (-702); use the image own MooncakeStore.batch_get_v2 whole-object GET, without added RAW kernels or performance scheduling",
+    "PLE readiness gate before model consumption",
+    "Respect pinned SDK SSD response capacity; verified GPU GET 512 KV objects succeeds but 606/1024 overflow. Partition only to fit that existing configured buffer.",
+    "TP8 uses eight distinct native SSD owners and one local HCA per rank"
+  ],
+  "files": {
+    "mamba_component.py": "1af9d70ad7af76fa230e2c743261ddbb510605d8f72bdf4708772c6ce8dd31d4",
+    "raw_store_compat.py": "903abbe22e371a43a72ef55e03dde8b921784f0c50be93de4ade2842450a7d70",
+    "registry.py": "25d89c201e23d915eaa0a26c09ebcafe1e3fbb8490d4f5295c89ec592a0dd89a",
+    "unified_cache_linker.py": "cba5715d33f9a5ec378cf2863d100edfe641e33f7a504787b1153e9fe6569429"
+  }
+}

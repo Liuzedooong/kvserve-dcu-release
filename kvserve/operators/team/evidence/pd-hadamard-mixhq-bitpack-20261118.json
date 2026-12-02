@@ -1,0 +1,17 @@
+{
+  "experiment": "true_two_node_mooncake_pd_composed_hip",
+  "model": "Qwen3-8B BF16",
+  "profile": "dcu-hadamard-mixhq4-bitpack4-v1-fd7112107b261ee663e5e502",
+  "status": "passed",
+  "requests": 3,
+  "matched_answer": 3,
+  "same_full_first_four_tokens": 1,
+  "restored_pages": 39,
+  "raw_transfer_bytes": 368050176,
+  "encoded_transfer_bytes": 92732016,
+  "node_prefill": "f14r2n18 HCU5",
+  "node_decode": "f14r2n19 HCU5",
+  "log_source": "/public/home/zedong_liu/kvserve-dcu-multiprofile-20261117/run/kvserve-mixhq-pd-1118d",
+  "exit_code": 0,
+  "note": "Separate from Store/SSD/HBM scenarios; verifies P/D chunk destination offsets and native Hadamard/MixHQ/BitPack4 payload frame."
+}

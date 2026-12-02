@@ -1,0 +1,4828 @@
+{
+  "node": "f14r2n18",
+  "hcu": 4,
+  "sglang": "0.5.18",
+  "cpu": "64-67",
+  "numa": 4,
+  "fixture": {
+    "source": "Saved real Qwen3.8 TP4 rank0 BF16 attention snapshot",
+    "snapshot_prefix_tokens": 32768,
+    "head_dim": 256,
+    "local_heads": 1,
+    "layers": [
+      3,
+      7,
+      11,
+      15,
+      19,
+      23,
+      27,
+      31
+    ],
+    "groups": 8,
+    "pages": 32,
+    "layer_tokens": 2048,
+    "input_bytes": 16777216,
+    "dtype": "BF16",
+    "parts": {
+      "k": {
+        "shape": [
+          8,
+          32,
+          64,
+          256
+        ],
+        "sha256": "899c6c6e138ee3839665488de54e7b8a6442f10e077a2c0bce3e85b05de84715"
+      },
+      "v": {
+        "shape": [
+          8,
+          32,
+          64,
+          256
+        ],
+        "sha256": "d5ce5a64b74c5b6aeedf37b9b14123903e75c9d3654e0e64418e3e45fdc3a180"
+      }
+    }
+  },
+  "screen": {
+    "control": {
+      "frame_sizes": [
+        1819030,
+        1327779
+      ],
+      "roundtrip_gbs": [
+        66.8526845129464,
+        66.86733917091466,
+        66.9006691177057
+      ],
+      "bit_exact": true,
+      "phases": {
+        "compress": {
+          "gb_s": 117.42008090592238,
+          "p50_us": 142.882,
+          "p95_us": 145.142
+        },
+        "decompress_writeback": {
+          "gb_s": 155.44966505137734,
+          "p50_us": 107.92699999999999,
+          "p95_us": 108.591
+        },
+        "roundtrip": {
+          "gb_s": 66.86733917091466,
+          "p50_us": 250.903,
+          "p95_us": 253.183
+        }
+      },
+      "profiled_value_kernel_us": 89.519
+    },
+    "dense": {
+      "frame_sizes": [
+        1819030,
+        1327779
+      ],
+      "roundtrip_gbs": [
+        66.00577548017532,
+        66.08767721172444,
+        66.09158236424948
+      ],
+      "bit_exact": true,
+      "phases": {
+        "compress": {
+          "gb_s": 115.444590475273,
+          "p50_us": 145.327,
+          "p95_us": 146.772
+        },
+        "decompress_writeback": {
+          "gb_s": 154.54183362349278,
+          "p50_us": 108.561,
+          "p95_us": 109.072
+        },
+        "roundtrip": {
+          "gb_s": 66.08767721172444,
+          "p50_us": 253.863,
+          "p95_us": 255.733
+        }
+      },
+      "profiled_value_kernel_us": 91.279
+    },
+    "copy": {
+      "frame_sizes": [
+        1819030,
+        1327779
+      ],
+      "roundtrip_gbs": [
+        49.29263323045192,
+        53.90460707045067,
+        53.71734480859621
+      ],
+      "bit_exact": true,
+      "phases": {
+        "compress": {
+          "gb_s": 82.43805555419065,
+          "p50_us": 203.51299999999998,
+          "p95_us": 233.754
+        },
+        "decompress_writeback": {
+          "gb_s": 154.54112185259046,
+          "p50_us": 108.5615,
+          "p95_us": 109.131
+        },
+        "roundtrip": {
+          "gb_s": 53.71734480859621,
+          "p50_us": 312.32399999999996,
+          "p95_us": 342.395
+        }
+      },
+      "profiled_value_kernel_us": null
+    },
+    "uniform": {
+      "frame_sizes": [
+        1819030,
+        1327779
+      ],
+      "roundtrip_gbs": [
+        67.5715942776131,
+        67.56751227331124,
+        67.62456896291116
+      ],
+      "bit_exact": true,
+      "phases": {
+        "compress": {
+          "gb_s": 120.22196743866085,
+          "p50_us": 139.552,
+          "p95_us": 142.141
+        },
+        "decompress_writeback": {
+          "gb_s": 154.61304383887347,
+          "p50_us": 108.511,
+          "p95_us": 109.172
+        },
+        "roundtrip": {
+          "gb_s": 67.5715942776131,
+          "p50_us": 248.288,
+          "p95_us": 251.003
+        }
+      },
+      "profiled_value_kernel_us": 89.43900000000002
+    },
+    "dense-uniform": {
+      "frame_sizes": [
+        1819030,
+        1327779
+      ],
+      "roundtrip_gbs": [
+        67.46969191234723,
+        67.60971678192045,
+        67.54167102794707
+      ],
+      "bit_exact": true,
+      "phases": {
+        "compress": {
+          "gb_s": 119.99453569500021,
+          "p50_us": 139.81650000000002,
+          "p95_us": 142.502
+        },
+        "decompress_writeback": {
+          "gb_s": 154.62729375766122,
+          "p50_us": 108.501,
+          "p95_us": 109.041
+        },
+        "roundtrip": {
+          "gb_s": 67.54167102794707,
+          "p50_us": 248.39800000000002,
+          "p95_us": 251.423
+        }
+      },
+      "profiled_value_kernel_us": 89.519
+    },
+    "uniform-spec": {
+      "frame_sizes": [
+        1819030,
+        1327779
+      ],
+      "roundtrip_gbs": [
+        67.7380146803511,
+        67.76126950277269,
+        67.70234273642752
+      ],
+      "bit_exact": true,
+      "phases": {
+        "compress": {
+          "gb_s": 120.53766708696605,
+          "p50_us": 139.1865,
+          "p95_us": 141.291
+        },
+        "decompress_writeback": {
+          "gb_s": 154.63299446067634,
+          "p50_us": 108.497,
+          "p95_us": 108.991
+        },
+        "roundtrip": {
+          "gb_s": 67.7380146803511,
+          "p50_us": 247.678,
+          "p95_us": 249.883
+        }
+      },
+      "profiled_value_kernel_us": 84.71900000000005
+    }
+  },
+  "formal": {
+    "baseline": {
+      "frame_sizes": [
+        1819030,
+        1327779
+      ],
+      "roundtrip_gbs": [
+        66.90733909464693,
+        66.95139432055805,
+        66.90066911770569,
+        66.02642675970145,
+        66.0979617726491,
+        66.09535778374406,
+        65.99279387006939,
+        65.9772226766501,
+        66.00577548017532
+      ],
+      "bit_exact": true,
+      "phases": {
+        "compress": {
+          "gb_s": 115.40091620695821,
+          "p50_us": 145.382,
+          "p95_us": 146.852
+        },
+        "decompress_writeback": {
+          "gb_s": 154.62729375766122,
+          "p50_us": 108.501,
+          "p95_us": 108.982
+        },
+        "roundtrip": {
+          "gb_s": 66.09535778374406,
+          "p50_us": 253.83350000000002,
+          "p95_us": 255.823
+        }
+      },
+      "profiled_value_kernel_us": 91.19900000000007
+    },
+    "candidate": {
+      "frame_sizes": [
+        1819030,
+        1327779
+      ],
+      "roundtrip_gbs": [
+        67.30040094107831,
+        67.32349129023326,
+        67.3112014716237,
+        67.19944885705931,
+        67.32349129023326,
+        67.26545798619185,
+        67.26410956487574,
+        67.28690515102963,
+        67.28434156279577
+      ],
+      "bit_exact": true,
+      "phases": {
+        "compress": {
+          "gb_s": 118.81292003937482,
+          "p50_us": 141.207,
+          "p95_us": 142.852
+        },
+        "decompress_writeback": {
+          "gb_s": 155.2130926113524,
+          "p50_us": 108.0915,
+          "p95_us": 108.691
+        },
+        "roundtrip": {
+          "gb_s": 67.28690515102963,
+          "p50_us": 249.3385,
+          "p95_us": 251.034
+        }
+      },
+      "profiled_value_kernel_us": 87.0390000000001
+    },
+    "mode": "uniform-spec",
+    "all_nine_above_65": true,
+    "improvement_pct": 1.8027701297633758
+  },
+  "raw_runs": {
+    "qwen-bf16-opt75-control-f14r2n18-hcu4-20261117-083620.json": {
+      "page_mode": "control",
+      "traced_value_us": [
+        99.999,
+        99.99900000000002,
+        98.399,
+        98.07899999999995,
+        109.75800000000004,
+        88.95900000000006,
+        88.95900000000006,
+        89.4390000000003,
+        88.95899999999983,
+        89.11900000000014,
+        91.35899999999992,
+        89.5989999999997
+      ],
+      "scale_opt": "v",
+      "capture_order": "parallel",
+      "opt70_mode": 4,
+      "lc_inline_mode": 1663,
+      "alternating_input_validation": [
+        {
+          "case": 0,
+          "frame_sizes": [
+            1812210,
+            1327781
+          ],
+          "bit_exact": true
+        },
+        {
+          "case": 1,
+          "frame_sizes": [
+            1812617,
+            1327780
+          ],
+          "bit_exact": true
+        },
+        {
+          "case": 2,
+          "frame_sizes": [
+            1812522,
+            1327781
+          ],
+          "bit_exact": true
+        }
+      ],
+      "fixture": {
+        "source": "Saved real Qwen3.8 TP4 rank0 BF16 attention snapshot",
+        "snapshot_prefix_tokens": 32768,
+        "head_dim": 256,
+        "local_heads": 1,
+        "layers": [
+          3,
+          7,
+          11,
+          15,
+          19,
+          23,
+          27,
+          31
+        ],
+        "groups": 8,
+        "pages": 32,
+        "layer_tokens": 2048,
+        "input_bytes": 16777216,
+        "dtype": "BF16",
+        "parts": {
+          "k": {
+            "shape": [
+              8,
+              32,
+              64,
+              256
+            ],
+            "sha256": "899c6c6e138ee3839665488de54e7b8a6442f10e077a2c0bce3e85b05de84715"
+          },
+          "v": {
+            "shape": [
+              8,
+              32,
+              64,
+              256
+            ],
+            "sha256": "d5ce5a64b74c5b6aeedf37b9b14123903e75c9d3654e0e64418e3e45fdc3a180"
+          }
+        }
+      },
+      "dcu": "BW",
+      "rounds": 3,
+      "iterations": 200,
+      "frame_sizes": [
+        1819030,
+        1327779
+      ],
+      "full_frame_and_writeback_bit_exact_between_schedules": true,
+      "wall_timing": "native roundtrip outer Python wall clock includes both waits, C length reads and boundary calls; coherent completion flags include length read and explicit encode/decode completion; two native HIP Graph launches with separate waits and pinned host length reads at encode wait including optional coalesced DMA; event-spin vs event-sync vs graphLaunch+streamSync",
+      "layouts": {
+        "K": "token",
+        "V": "token"
+      },
+      "variants": {
+        "compact1024": [
+          "compact",
+          "stock",
+          -1,
+          1024,
+          256,
+          false,
+          false,
+          "parallel",
+          0
+        ],
+        "parallel": [
+          "final",
+          "final",
+          7,
+          1024,
+          512,
+          true,
+          true,
+          "parallel",
+          0
+        ],
+        "stream_sync": [
+          "final",
+          "final",
+          7,
+          1024,
+          512,
+          true,
+          true,
+          "parallel",
+          0
+        ],
+        "signal_mapped": [
+          "final",
+          "final",
+          7,
+          1024,
+          512,
+          true,
+          true,
+          "parallel",
+          0
+        ]
+      },
+      "failed": {},
+      "measurements": {
+        "compact1024": [
+          {
+            "compress": {
+              "p50_us": 392.5105,
+              "gb_s": 42.74335591022406,
+              "p95_us": 396.586
+            },
+            "decompress_writeback": {
+              "p50_us": 214.1875,
+              "gb_s": 78.32957572220602,
+              "p95_us": 215.213
+            },
+            "roundtrip": {
+              "p50_us": 606.8625,
+              "gb_s": 27.645827514469918,
+              "p95_us": 610.828
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 392.32,
+              "gb_s": 42.76411092985318,
+              "p95_us": 395.015
+            },
+            "decompress_writeback": {
+              "p50_us": 214.162,
+              "gb_s": 78.33890232627637,
+              "p95_us": 215.813
+            },
+            "roundtrip": {
+              "p50_us": 606.6875,
+              "gb_s": 27.653801998557743,
+              "p95_us": 610.078
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 392.4755,
+              "gb_s": 42.74716765759901,
+              "p95_us": 395.515
+            },
+            "decompress_writeback": {
+              "p50_us": 214.2575,
+              "gb_s": 78.3039846913177,
+              "p95_us": 215.593
+            },
+            "roundtrip": {
+              "p50_us": 606.9375,
+              "gb_s": 27.642411286170322,
+              "p95_us": 609.928
+            }
+          }
+        ],
+        "parallel": [
+          {
+            "compress": {
+              "p50_us": 211.023,
+              "gb_s": 79.50420570269591,
+              "p95_us": 244.323
+            },
+            "decompress_writeback": {
+              "p50_us": 121.2715,
+              "gb_s": 138.34426060533596,
+              "p95_us": 121.801
+            },
+            "roundtrip": {
+              "p50_us": 332.44449999999995,
+              "gb_s": 50.466216165405065,
+              "p95_us": 365.984
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 211.553,
+              "gb_s": 79.30502521826682,
+              "p95_us": 244.263
+            },
+            "decompress_writeback": {
+              "p50_us": 121.591,
+              "gb_s": 137.98073870598975,
+              "p95_us": 122.181
+            },
+            "roundtrip": {
+              "p50_us": 333.2795,
+              "gb_s": 50.339777874126675,
+              "p95_us": 366.185
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 211.4025,
+              "gb_s": 79.36148342616573,
+              "p95_us": 244.253
+            },
+            "decompress_writeback": {
+              "p50_us": 121.382,
+              "gb_s": 138.21831902588522,
+              "p95_us": 121.941
+            },
+            "roundtrip": {
+              "p50_us": 332.91949999999997,
+              "gb_s": 50.39421241471287,
+              "p95_us": 365.805
+            }
+          }
+        ],
+        "stream_sync": [
+          {
+            "compress": {
+              "p50_us": 202.41199999999998,
+              "gb_s": 82.88646918166909,
+              "p95_us": 235.503
+            },
+            "decompress_writeback": {
+              "p50_us": 122.967,
+              "gb_s": 136.43673505899957,
+              "p95_us": 127.352
+            },
+            "roundtrip": {
+              "p50_us": 325.5145,
+              "gb_s": 51.5406103261145,
+              "p95_us": 362.084
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 202.3875,
+              "gb_s": 82.89650299549132,
+              "p95_us": 234.653
+            },
+            "decompress_writeback": {
+              "p50_us": 122.8615,
+              "gb_s": 136.55389198406337,
+              "p95_us": 127.831
+            },
+            "roundtrip": {
+              "p50_us": 325.454,
+              "gb_s": 51.55019142490183,
+              "p95_us": 358.535
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 202.4125,
+              "gb_s": 82.8862644352498,
+              "p95_us": 234.783
+            },
+            "decompress_writeback": {
+              "p50_us": 122.917,
+              "gb_s": 136.4922345973299,
+              "p95_us": 127.021
+            },
+            "roundtrip": {
+              "p50_us": 325.449,
+              "gb_s": 51.55098341061119,
+              "p95_us": 357.974
+            }
+          }
+        ],
+        "signal_mapped": [
+          {
+            "compress": {
+              "p50_us": 142.882,
+              "gb_s": 117.42008090592238,
+              "p95_us": 145.282
+            },
+            "decompress_writeback": {
+              "p50_us": 107.9515,
+              "gb_s": 155.41438516370778,
+              "p95_us": 108.661
+            },
+            "roundtrip": {
+              "p50_us": 250.958,
+              "gb_s": 66.8526845129464,
+              "p95_us": 253.394
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 142.96699999999998,
+              "gb_s": 117.35026964264483,
+              "p95_us": 144.432
+            },
+            "decompress_writeback": {
+              "p50_us": 107.89150000000001,
+              "gb_s": 155.50081331708242,
+              "p95_us": 108.591
+            },
+            "roundtrip": {
+              "p50_us": 250.903,
+              "gb_s": 66.86733917091466,
+              "p95_us": 252.573
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 142.777,
+              "gb_s": 117.50643310897414,
+              "p95_us": 145.142
+            },
+            "decompress_writeback": {
+              "p50_us": 107.92699999999999,
+              "gb_s": 155.44966505137734,
+              "p95_us": 108.471
+            },
+            "roundtrip": {
+              "p50_us": 250.778,
+              "gb_s": 66.9006691177057,
+              "p95_us": 253.183
+            }
+          }
+        ]
+      },
+      "run_node": "f14r2n18",
+      "physical_hcu": 4,
+      "shared_card": true,
+      "card_samples_before": [
+        "HCU[4]\t\t: HCU use (%): 0.0",
+        "HCU[4]\t\t: HCU memory use (%): 0",
+        "HCU[4]\t\t: HCU use (%): 0.0",
+        "HCU[4]\t\t: HCU memory use (%): 0",
+        "HCU[4]\t\t: HCU use (%): 0.0",
+        "HCU[4]\t\t: HCU memory use (%): 0"
+      ],
+      "card_sample_after": [
+        "HCU[4]\t\t: HCU use (%): 0.0",
+        "HCU[4]\t\t: HCU memory use (%): 0"
+      ]
+    },
+    "qwen-bf16-opt75-dense-f14r2n18-hcu4-20261117-083644.json": {
+      "page_mode": "dense",
+      "traced_value_us": [
+        99.679,
+        135.99900000000002,
+        133.91899999999998,
+        98.07900000000018,
+        91.03800000000001,
+        91.19900000000007,
+        91.19900000000007,
+        91.19900000000007,
+        91.19900000000007,
+        91.51800000000003,
+        91.51900000000023,
+        91.35899999999992
+      ],
+      "scale_opt": "v",
+      "capture_order": "parallel",
+      "opt70_mode": 4,
+      "lc_inline_mode": 1663,
+      "alternating_input_validation": [
+        {
+          "case": 0,
+          "frame_sizes": [
+            1812210,
+            1327778
+          ],
+          "bit_exact": true
+        },
+        {
+          "case": 1,
+          "frame_sizes": [
+            1812617,
+            1327776
+          ],
+          "bit_exact": true
+        },
+        {
+          "case": 2,
+          "frame_sizes": [
+            1812522,
+            1327777
+          ],
+          "bit_exact": true
+        }
+      ],
+      "fixture": {
+        "source": "Saved real Qwen3.8 TP4 rank0 BF16 attention snapshot",
+        "snapshot_prefix_tokens": 32768,
+        "head_dim": 256,
+        "local_heads": 1,
+        "layers": [
+          3,
+          7,
+          11,
+          15,
+          19,
+          23,
+          27,
+          31
+        ],
+        "groups": 8,
+        "pages": 32,
+        "layer_tokens": 2048,
+        "input_bytes": 16777216,
+        "dtype": "BF16",
+        "parts": {
+          "k": {
+            "shape": [
+              8,
+              32,
+              64,
+              256
+            ],
+            "sha256": "899c6c6e138ee3839665488de54e7b8a6442f10e077a2c0bce3e85b05de84715"
+          },
+          "v": {
+            "shape": [
+              8,
+              32,
+              64,
+              256
+            ],
+            "sha256": "d5ce5a64b74c5b6aeedf37b9b14123903e75c9d3654e0e64418e3e45fdc3a180"
+          }
+        }
+      },
+      "dcu": "BW",
+      "rounds": 3,
+      "iterations": 200,
+      "frame_sizes": [
+        1819030,
+        1327779
+      ],
+      "full_frame_and_writeback_bit_exact_between_schedules": true,
+      "wall_timing": "native roundtrip outer Python wall clock includes both waits, C length reads and boundary calls; coherent completion flags include length read and explicit encode/decode completion; two native HIP Graph launches with separate waits and pinned host length reads at encode wait including optional coalesced DMA; event-spin vs event-sync vs graphLaunch+streamSync",
+      "layouts": {
+        "K": "token",
+        "V": "token"
+      },
+      "variants": {
+        "compact1024": [
+          "compact",
+          "stock",
+          -1,
+          1024,
+          256,
+          false,
+          false,
+          "parallel",
+          0
+        ],
+        "parallel": [
+          "final",
+          "final",
+          7,
+          1024,
+          512,
+          true,
+          true,
+          "parallel",
+          0
+        ],
+        "stream_sync": [
+          "final",
+          "final",
+          7,
+          1024,
+          512,
+          true,
+          true,
+          "parallel",
+          0
+        ],
+        "signal_mapped": [
+          "final",
+          "final",
+          7,
+          1024,
+          512,
+          true,
+          true,
+          "parallel",
+          0
+        ]
+      },
+      "failed": {},
+      "measurements": {
+        "compact1024": [
+          {
+            "compress": {
+              "p50_us": 392.01,
+              "gb_s": 42.79792862426979,
+              "p95_us": 395.535
+            },
+            "decompress_writeback": {
+              "p50_us": 214.478,
+              "gb_s": 78.22348212870318,
+              "p95_us": 215.753
+            },
+            "roundtrip": {
+              "p50_us": 606.6030000000001,
+              "gb_s": 27.657654182389464,
+              "p95_us": 610.198
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 391.45,
+              "gb_s": 42.8591544258526,
+              "p95_us": 394.365
+            },
+            "decompress_writeback": {
+              "p50_us": 214.47250000000003,
+              "gb_s": 78.22548811619204,
+              "p95_us": 215.813
+            },
+            "roundtrip": {
+              "p50_us": 606.223,
+              "gb_s": 27.674990886192045,
+              "p95_us": 609.828
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 391.625,
+              "gb_s": 42.84000255346314,
+              "p95_us": 394.335
+            },
+            "decompress_writeback": {
+              "p50_us": 214.523,
+              "gb_s": 78.20707336742447,
+              "p95_us": 216.423
+            },
+            "roundtrip": {
+              "p50_us": 606.318,
+              "gb_s": 27.670654672960392,
+              "p95_us": 609.458
+            }
+          }
+        ],
+        "parallel": [
+          {
+            "compress": {
+              "p50_us": 214.5525,
+              "gb_s": 78.19632024795796,
+              "p95_us": 248.013
+            },
+            "decompress_writeback": {
+              "p50_us": 121.362,
+              "gb_s": 138.2410968837033,
+              "p95_us": 122.292
+            },
+            "roundtrip": {
+              "p50_us": 336.209,
+              "gb_s": 49.90115077228747,
+              "p95_us": 369.434
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 214.138,
+              "gb_s": 78.34768233569007,
+              "p95_us": 246.533
+            },
+            "decompress_writeback": {
+              "p50_us": 121.581,
+              "gb_s": 137.99208757947378,
+              "p95_us": 122.221
+            },
+            "roundtrip": {
+              "p50_us": 335.579,
+              "gb_s": 49.99483281134994,
+              "p95_us": 368.155
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 214.558,
+              "gb_s": 78.19431575611257,
+              "p95_us": 247.573
+            },
+            "decompress_writeback": {
+              "p50_us": 121.382,
+              "gb_s": 138.21831902588522,
+              "p95_us": 121.981
+            },
+            "roundtrip": {
+              "p50_us": 336.11,
+              "gb_s": 49.91584897801315,
+              "p95_us": 369.155
+            }
+          }
+        ],
+        "stream_sync": [
+          {
+            "compress": {
+              "p50_us": 205.0225,
+              "gb_s": 81.83109658695997,
+              "p95_us": 237.923
+            },
+            "decompress_writeback": {
+              "p50_us": 123.0315,
+              "gb_s": 136.36520728431336,
+              "p95_us": 128.152
+            },
+            "roundtrip": {
+              "p50_us": 328.5245,
+              "gb_s": 51.06838607166284,
+              "p95_us": 363.685
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 204.603,
+              "gb_s": 81.99887587181028,
+              "p95_us": 236.983
+            },
+            "decompress_writeback": {
+              "p50_us": 122.781,
+              "gb_s": 136.64342202783817,
+              "p95_us": 126.252
+            },
+            "roundtrip": {
+              "p50_us": 327.394,
+              "gb_s": 51.24472653744418,
+              "p95_us": 360.215
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 205.0575,
+              "gb_s": 81.81712934176998,
+              "p95_us": 237.563
+            },
+            "decompress_writeback": {
+              "p50_us": 122.89699999999999,
+              "gb_s": 136.5144470572919,
+              "p95_us": 127.462
+            },
+            "roundtrip": {
+              "p50_us": 328.22900000000004,
+              "gb_s": 51.11436222880975,
+              "p95_us": 360.545
+            }
+          }
+        ],
+        "signal_mapped": [
+          {
+            "compress": {
+              "p50_us": 145.527,
+              "gb_s": 115.28593319452747,
+              "p95_us": 147.222
+            },
+            "decompress_writeback": {
+              "p50_us": 108.6115,
+              "gb_s": 154.4699778568568,
+              "p95_us": 109.122
+            },
+            "roundtrip": {
+              "p50_us": 254.178,
+              "gb_s": 66.00577548017532,
+              "p95_us": 256.343
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 145.267,
+              "gb_s": 115.49227284930507,
+              "p95_us": 146.772
+            },
+            "decompress_writeback": {
+              "p50_us": 108.561,
+              "gb_s": 154.54183362349278,
+              "p95_us": 109.072
+            },
+            "roundtrip": {
+              "p50_us": 253.863,
+              "gb_s": 66.08767721172444,
+              "p95_us": 255.733
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 145.327,
+              "gb_s": 115.444590475273,
+              "p95_us": 146.631
+            },
+            "decompress_writeback": {
+              "p50_us": 108.532,
+              "gb_s": 154.5831275568496,
+              "p95_us": 108.931
+            },
+            "roundtrip": {
+              "p50_us": 253.848,
+              "gb_s": 66.09158236424948,
+              "p95_us": 255.383
+            }
+          }
+        ]
+      },
+      "run_node": "f14r2n18",
+      "physical_hcu": 4,
+      "shared_card": true,
+      "card_samples_before": [
+        "HCU[4]\t\t: HCU use (%): 0.0",
+        "HCU[4]\t\t: HCU memory use (%): 0",
+        "HCU[4]\t\t: HCU use (%): 0.0",
+        "HCU[4]\t\t: HCU memory use (%): 0",
+        "HCU[4]\t\t: HCU use (%): 0.0",
+        "HCU[4]\t\t: HCU memory use (%): 0"
+      ],
+      "card_sample_after": [
+        "HCU[4]\t\t: HCU use (%): 0.0",
+        "HCU[4]\t\t: HCU memory use (%): 0"
+      ]
+    },
+    "qwen-bf16-opt75-copy-f14r2n18-hcu4-20261117-083732.json": {
+      "page_mode": "copy",
+      "traced_value_us": [],
+      "scale_opt": "v",
+      "capture_order": "parallel",
+      "opt70_mode": 4,
+      "lc_inline_mode": 1663,
+      "alternating_input_validation": [
+        {
+          "case": 0,
+          "frame_sizes": [
+            1812210,
+            1327781
+          ],
+          "bit_exact": true
+        },
+        {
+          "case": 1,
+          "frame_sizes": [
+            1812617,
+            1327780
+          ],
+          "bit_exact": true
+        },
+        {
+          "case": 2,
+          "frame_sizes": [
+            1812522,
+            1327781
+          ],
+          "bit_exact": true
+        }
+      ],
+      "fixture": {
+        "source": "Saved real Qwen3.8 TP4 rank0 BF16 attention snapshot",
+        "snapshot_prefix_tokens": 32768,
+        "head_dim": 256,
+        "local_heads": 1,
+        "layers": [
+          3,
+          7,
+          11,
+          15,
+          19,
+          23,
+          27,
+          31
+        ],
+        "groups": 8,
+        "pages": 32,
+        "layer_tokens": 2048,
+        "input_bytes": 16777216,
+        "dtype": "BF16",
+        "parts": {
+          "k": {
+            "shape": [
+              8,
+              32,
+              64,
+              256
+            ],
+            "sha256": "899c6c6e138ee3839665488de54e7b8a6442f10e077a2c0bce3e85b05de84715"
+          },
+          "v": {
+            "shape": [
+              8,
+              32,
+              64,
+              256
+            ],
+            "sha256": "d5ce5a64b74c5b6aeedf37b9b14123903e75c9d3654e0e64418e3e45fdc3a180"
+          }
+        }
+      },
+      "dcu": "BW",
+      "rounds": 3,
+      "iterations": 200,
+      "frame_sizes": [
+        1819030,
+        1327779
+      ],
+      "full_frame_and_writeback_bit_exact_between_schedules": true,
+      "wall_timing": "native roundtrip outer Python wall clock includes both waits, C length reads and boundary calls; coherent completion flags include length read and explicit encode/decode completion; two native HIP Graph launches with separate waits and pinned host length reads at encode wait including optional coalesced DMA; event-spin vs event-sync vs graphLaunch+streamSync",
+      "layouts": {
+        "K": "token",
+        "V": "token"
+      },
+      "variants": {
+        "compact1024": [
+          "compact",
+          "stock",
+          -1,
+          1024,
+          256,
+          false,
+          false,
+          "parallel",
+          0
+        ],
+        "parallel": [
+          "final",
+          "final",
+          7,
+          1024,
+          512,
+          true,
+          true,
+          "parallel",
+          0
+        ],
+        "stream_sync": [
+          "final",
+          "final",
+          7,
+          1024,
+          512,
+          true,
+          true,
+          "parallel",
+          0
+        ],
+        "signal_mapped": [
+          "final",
+          "final",
+          7,
+          1024,
+          512,
+          true,
+          true,
+          "parallel",
+          0
+        ]
+      },
+      "failed": {},
+      "measurements": {
+        "compact1024": [
+          {
+            "compress": {
+              "p50_us": 391.835,
+              "gb_s": 42.81704288795029,
+              "p95_us": 395.625
+            },
+            "decompress_writeback": {
+              "p50_us": 214.4475,
+              "gb_s": 78.23460753797549,
+              "p95_us": 215.623
+            },
+            "roundtrip": {
+              "p50_us": 606.3425,
+              "gb_s": 27.66953660678577,
+              "p95_us": 610.698
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 391.68,
+              "gb_s": 42.83398692810457,
+              "p95_us": 394.775
+            },
+            "decompress_writeback": {
+              "p50_us": 214.433,
+              "gb_s": 78.23989777692799,
+              "p95_us": 216.493
+            },
+            "roundtrip": {
+              "p50_us": 606.243,
+              "gb_s": 27.67407788626013,
+              "p95_us": 611.698
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 391.67,
+              "gb_s": 42.835080552505936,
+              "p95_us": 394.555
+            },
+            "decompress_writeback": {
+              "p50_us": 214.457,
+              "gb_s": 78.23114190723548,
+              "p95_us": 215.842
+            },
+            "roundtrip": {
+              "p50_us": 606.158,
+              "gb_s": 27.677958552060684,
+              "p95_us": 609.828
+            }
+          }
+        ],
+        "parallel": [
+          {
+            "compress": {
+              "p50_us": 214.723,
+              "gb_s": 78.13422875052976,
+              "p95_us": 247.214
+            },
+            "decompress_writeback": {
+              "p50_us": 121.3665,
+              "gb_s": 138.23597121116617,
+              "p95_us": 121.962
+            },
+            "roundtrip": {
+              "p50_us": 336.1395,
+              "gb_s": 49.911468304082085,
+              "p95_us": 368.995
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 214.453,
+              "gb_s": 78.23260108275473,
+              "p95_us": 246.923
+            },
+            "decompress_writeback": {
+              "p50_us": 120.97649999999999,
+              "gb_s": 138.6816117179783,
+              "p95_us": 121.511
+            },
+            "roundtrip": {
+              "p50_us": 335.55899999999997,
+              "gb_s": 49.997812605234856,
+              "p95_us": 367.935
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 214.163,
+              "gb_s": 78.33853653525586,
+              "p95_us": 246.943
+            },
+            "decompress_writeback": {
+              "p50_us": 121.352,
+              "gb_s": 138.25248862812313,
+              "p95_us": 121.972
+            },
+            "roundtrip": {
+              "p50_us": 335.54949999999997,
+              "gb_s": 49.99922813176596,
+              "p95_us": 368.324
+            }
+          }
+        ],
+        "stream_sync": [
+          {
+            "compress": {
+              "p50_us": 205.668,
+              "gb_s": 81.5742653208083,
+              "p95_us": 238.553
+            },
+            "decompress_writeback": {
+              "p50_us": 122.9665,
+              "gb_s": 136.43728983097023,
+              "p95_us": 127.881
+            },
+            "roundtrip": {
+              "p50_us": 328.884,
+              "gb_s": 51.01256370027122,
+              "p95_us": 364.195
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 205.2875,
+              "gb_s": 81.72546307008464,
+              "p95_us": 238.263
+            },
+            "decompress_writeback": {
+              "p50_us": 122.67150000000001,
+              "gb_s": 136.7653937548656,
+              "p95_us": 125.772
+            },
+            "roundtrip": {
+              "p50_us": 327.97950000000003,
+              "gb_s": 51.15324585835394,
+              "p95_us": 360.815
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 205.363,
+              "gb_s": 81.69541738287812,
+              "p95_us": 238.223
+            },
+            "decompress_writeback": {
+              "p50_us": 122.902,
+              "gb_s": 136.50889326455226,
+              "p95_us": 127.302
+            },
+            "roundtrip": {
+              "p50_us": 328.504,
+              "gb_s": 51.07157294888342,
+              "p95_us": 361.265
+            }
+          }
+        ],
+        "signal_mapped": [
+          {
+            "compress": {
+              "p50_us": 231.918,
+              "gb_s": 72.34115506342759,
+              "p95_us": 233.993
+            },
+            "decompress_writeback": {
+              "p50_us": 108.5615,
+              "gb_s": 154.54112185259046,
+              "p95_us": 109.361
+            },
+            "roundtrip": {
+              "p50_us": 340.3595,
+              "gb_s": 49.29263323045192,
+              "p95_us": 343.155
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 202.572,
+              "gb_s": 82.82100191536836,
+              "p95_us": 233.693
+            },
+            "decompress_writeback": {
+              "p50_us": 108.59649999999999,
+              "gb_s": 154.4913141767921,
+              "p95_us": 109.131
+            },
+            "roundtrip": {
+              "p50_us": 311.23900000000003,
+              "gb_s": 53.90460707045067,
+              "p95_us": 342.395
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 203.51299999999998,
+              "gb_s": 82.43805555419065,
+              "p95_us": 233.754
+            },
+            "decompress_writeback": {
+              "p50_us": 108.521,
+              "gb_s": 154.59879654629057,
+              "p95_us": 109.081
+            },
+            "roundtrip": {
+              "p50_us": 312.32399999999996,
+              "gb_s": 53.71734480859621,
+              "p95_us": 342.374
+            }
+          }
+        ]
+      },
+      "run_node": "f14r2n18",
+      "physical_hcu": 4,
+      "shared_card": true,
+      "card_samples_before": [
+        "HCU[4]\t\t: HCU use (%): 0.0",
+        "HCU[4]\t\t: HCU memory use (%): 0",
+        "HCU[4]\t\t: HCU use (%): 0.0",
+        "HCU[4]\t\t: HCU memory use (%): 0",
+        "HCU[4]\t\t: HCU use (%): 0.0",
+        "HCU[4]\t\t: HCU memory use (%): 0"
+      ],
+      "card_sample_after": [
+        "HCU[4]\t\t: HCU use (%): 0.0",
+        "HCU[4]\t\t: HCU memory use (%): 0"
+      ]
+    },
+    "qwen-bf16-opt75-uniform-f14r2n18-hcu4-20261117-083708.json": {
+      "page_mode": "uniform",
+      "traced_value_us": [
+        95.517,
+        97.279,
+        93.59900000000005,
+        94.07900000000018,
+        94.55899999999997,
+        94.55899999999997,
+        95.19900000000007,
+        85.279,
+        85.279,
+        85.11900000000014,
+        85.27800000000025,
+        85.11900000000014
+      ],
+      "scale_opt": "v",
+      "capture_order": "parallel",
+      "opt70_mode": 4,
+      "lc_inline_mode": 1663,
+      "alternating_input_validation": [
+        {
+          "case": 0,
+          "frame_sizes": [
+            1812210,
+            1327781
+          ],
+          "bit_exact": true
+        },
+        {
+          "case": 1,
+          "frame_sizes": [
+            1812617,
+            1327780
+          ],
+          "bit_exact": true
+        },
+        {
+          "case": 2,
+          "frame_sizes": [
+            1812522,
+            1327781
+          ],
+          "bit_exact": true
+        }
+      ],
+      "fixture": {
+        "source": "Saved real Qwen3.8 TP4 rank0 BF16 attention snapshot",
+        "snapshot_prefix_tokens": 32768,
+        "head_dim": 256,
+        "local_heads": 1,
+        "layers": [
+          3,
+          7,
+          11,
+          15,
+          19,
+          23,
+          27,
+          31
+        ],
+        "groups": 8,
+        "pages": 32,
+        "layer_tokens": 2048,
+        "input_bytes": 16777216,
+        "dtype": "BF16",
+        "parts": {
+          "k": {
+            "shape": [
+              8,
+              32,
+              64,
+              256
+            ],
+            "sha256": "899c6c6e138ee3839665488de54e7b8a6442f10e077a2c0bce3e85b05de84715"
+          },
+          "v": {
+            "shape": [
+              8,
+              32,
+              64,
+              256
+            ],
+            "sha256": "d5ce5a64b74c5b6aeedf37b9b14123903e75c9d3654e0e64418e3e45fdc3a180"
+          }
+        }
+      },
+      "dcu": "BW",
+      "rounds": 3,
+      "iterations": 200,
+      "frame_sizes": [
+        1819030,
+        1327779
+      ],
+      "full_frame_and_writeback_bit_exact_between_schedules": true,
+      "wall_timing": "native roundtrip outer Python wall clock includes both waits, C length reads and boundary calls; coherent completion flags include length read and explicit encode/decode completion; two native HIP Graph launches with separate waits and pinned host length reads at encode wait including optional coalesced DMA; event-spin vs event-sync vs graphLaunch+streamSync",
+      "layouts": {
+        "K": "token",
+        "V": "token"
+      },
+      "variants": {
+        "compact1024": [
+          "compact",
+          "stock",
+          -1,
+          1024,
+          256,
+          false,
+          false,
+          "parallel",
+          0
+        ],
+        "parallel": [
+          "final",
+          "final",
+          7,
+          1024,
+          512,
+          true,
+          true,
+          "parallel",
+          0
+        ],
+        "stream_sync": [
+          "final",
+          "final",
+          7,
+          1024,
+          512,
+          true,
+          true,
+          "parallel",
+          0
+        ],
+        "signal_mapped": [
+          "final",
+          "final",
+          7,
+          1024,
+          512,
+          true,
+          true,
+          "parallel",
+          0
+        ]
+      },
+      "failed": {},
+      "measurements": {
+        "compact1024": [
+          {
+            "compress": {
+              "p50_us": 392.38,
+              "gb_s": 42.75757174167899,
+              "p95_us": 395.715
+            },
+            "decompress_writeback": {
+              "p50_us": 214.528,
+              "gb_s": 78.20525059665871,
+              "p95_us": 215.973
+            },
+            "roundtrip": {
+              "p50_us": 607.288,
+              "gb_s": 27.626457298678716,
+              "p95_us": 611.177
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 391.67,
+              "gb_s": 42.835080552505936,
+              "p95_us": 394.685
+            },
+            "decompress_writeback": {
+              "p50_us": 214.518,
+              "gb_s": 78.20889622316076,
+              "p95_us": 215.753
+            },
+            "roundtrip": {
+              "p50_us": 606.298,
+              "gb_s": 27.671567447031,
+              "p95_us": 609.408
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 391.6905,
+              "gb_s": 42.83283868258229,
+              "p95_us": 394.876
+            },
+            "decompress_writeback": {
+              "p50_us": 214.543,
+              "gb_s": 78.19978279412518,
+              "p95_us": 215.993
+            },
+            "roundtrip": {
+              "p50_us": 606.293,
+              "gb_s": 27.671795649958025,
+              "p95_us": 609.898
+            }
+          }
+        ],
+        "parallel": [
+          {
+            "compress": {
+              "p50_us": 214.6525,
+              "gb_s": 78.15989098659462,
+              "p95_us": 247.144
+            },
+            "decompress_writeback": {
+              "p50_us": 121.371,
+              "gb_s": 138.23084591871205,
+              "p95_us": 121.892
+            },
+            "roundtrip": {
+              "p50_us": 336.3245,
+              "gb_s": 49.88401380214644,
+              "p95_us": 368.715
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 214.3725,
+              "gb_s": 78.2619785653477,
+              "p95_us": 247.383
+            },
+            "decompress_writeback": {
+              "p50_us": 121.042,
+              "gb_s": 138.60656631582427,
+              "p95_us": 121.612
+            },
+            "roundtrip": {
+              "p50_us": 335.46900000000005,
+              "gb_s": 50.01122607454041,
+              "p95_us": 368.545
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 216.01749999999998,
+              "gb_s": 77.66600391172013,
+              "p95_us": 249.153
+            },
+            "decompress_writeback": {
+              "p50_us": 121.346,
+              "gb_s": 138.2593245760058,
+              "p95_us": 124.932
+            },
+            "roundtrip": {
+              "p50_us": 337.90999999999997,
+              "gb_s": 49.649954129797884,
+              "p95_us": 372.685
+            }
+          }
+        ],
+        "stream_sync": [
+          {
+            "compress": {
+              "p50_us": 205.503,
+              "gb_s": 81.6397619499472,
+              "p95_us": 238.144
+            },
+            "decompress_writeback": {
+              "p50_us": 122.81649999999999,
+              "gb_s": 136.60392536833407,
+              "p95_us": 126.981
+            },
+            "roundtrip": {
+              "p50_us": 328.85400000000004,
+              "gb_s": 51.017217366977434,
+              "p95_us": 363.365
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 205.1175,
+              "gb_s": 81.79319658244664,
+              "p95_us": 238.013
+            },
+            "decompress_writeback": {
+              "p50_us": 122.6115,
+              "gb_s": 136.83231996998651,
+              "p95_us": 126.222
+            },
+            "roundtrip": {
+              "p50_us": 327.954,
+              "gb_s": 51.15722326911701,
+              "p95_us": 360.925
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 205.248,
+              "gb_s": 81.74119114437168,
+              "p95_us": 238.034
+            },
+            "decompress_writeback": {
+              "p50_us": 122.741,
+              "gb_s": 136.6879526808483,
+              "p95_us": 127.111
+            },
+            "roundtrip": {
+              "p50_us": 328.154,
+              "gb_s": 51.126044479116516,
+              "p95_us": 360.715
+            }
+          }
+        ],
+        "signal_mapped": [
+          {
+            "compress": {
+              "p50_us": 139.662,
+              "gb_s": 120.12727871575662,
+              "p95_us": 142.091
+            },
+            "decompress_writeback": {
+              "p50_us": 108.511,
+              "gb_s": 154.61304383887347,
+              "p95_us": 109.241
+            },
+            "roundtrip": {
+              "p50_us": 248.288,
+              "gb_s": 67.5715942776131,
+              "p95_us": 250.763
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 139.552,
+              "gb_s": 120.22196743866085,
+              "p95_us": 142.141
+            },
+            "decompress_writeback": {
+              "p50_us": 108.5215,
+              "gb_s": 154.59808425058628,
+              "p95_us": 109.172
+            },
+            "roundtrip": {
+              "p50_us": 248.303,
+              "gb_s": 67.56751227331124,
+              "p95_us": 251.033
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 139.527,
+              "gb_s": 120.24350842489267,
+              "p95_us": 142.222
+            },
+            "decompress_writeback": {
+              "p50_us": 108.511,
+              "gb_s": 154.61304383887347,
+              "p95_us": 109.062
+            },
+            "roundtrip": {
+              "p50_us": 248.0935,
+              "gb_s": 67.62456896291116,
+              "p95_us": 251.003
+            }
+          }
+        ]
+      },
+      "run_node": "f14r2n18",
+      "physical_hcu": 4,
+      "shared_card": true,
+      "card_samples_before": [
+        "HCU[4]\t\t: HCU use (%): 0.0",
+        "HCU[4]\t\t: HCU memory use (%): 0",
+        "HCU[4]\t\t: HCU use (%): 0.0",
+        "HCU[4]\t\t: HCU memory use (%): 0",
+        "HCU[4]\t\t: HCU use (%): 0.0",
+        "HCU[4]\t\t: HCU memory use (%): 0"
+      ],
+      "card_sample_after": [
+        "HCU[4]\t\t: HCU use (%): 0.0",
+        "HCU[4]\t\t: HCU memory use (%): 0"
+      ]
+    },
+    "qwen-bf16-opt75-dense-uniform-f14r2n18-hcu4-20261117-083755.json": {
+      "page_mode": "dense-uniform",
+      "traced_value_us": [
+        95.67899999999997,
+        95.03899999999999,
+        94.399,
+        93.59900000000016,
+        93.91800000000012,
+        94.71900000000005,
+        94.8789999999999,
+        85.43899999999985,
+        85.11900000000014,
+        85.11899999999969,
+        85.11899999999969,
+        85.279
+      ],
+      "scale_opt": "v",
+      "capture_order": "parallel",
+      "opt70_mode": 4,
+      "lc_inline_mode": 1663,
+      "alternating_input_validation": [
+        {
+          "case": 0,
+          "frame_sizes": [
+            1812210,
+            1327778
+          ],
+          "bit_exact": true
+        },
+        {
+          "case": 1,
+          "frame_sizes": [
+            1812617,
+            1327776
+          ],
+          "bit_exact": true
+        },
+        {
+          "case": 2,
+          "frame_sizes": [
+            1812522,
+            1327777
+          ],
+          "bit_exact": true
+        }
+      ],
+      "fixture": {
+        "source": "Saved real Qwen3.8 TP4 rank0 BF16 attention snapshot",
+        "snapshot_prefix_tokens": 32768,
+        "head_dim": 256,
+        "local_heads": 1,
+        "layers": [
+          3,
+          7,
+          11,
+          15,
+          19,
+          23,
+          27,
+          31
+        ],
+        "groups": 8,
+        "pages": 32,
+        "layer_tokens": 2048,
+        "input_bytes": 16777216,
+        "dtype": "BF16",
+        "parts": {
+          "k": {
+            "shape": [
+              8,
+              32,
+              64,
+              256
+            ],
+            "sha256": "899c6c6e138ee3839665488de54e7b8a6442f10e077a2c0bce3e85b05de84715"
+          },
+          "v": {
+            "shape": [
+              8,
+              32,
+              64,
+              256
+            ],
+            "sha256": "d5ce5a64b74c5b6aeedf37b9b14123903e75c9d3654e0e64418e3e45fdc3a180"
+          }
+        }
+      },
+      "dcu": "BW",
+      "rounds": 3,
+      "iterations": 200,
+      "frame_sizes": [
+        1819030,
+        1327779
+      ],
+      "full_frame_and_writeback_bit_exact_between_schedules": true,
+      "wall_timing": "native roundtrip outer Python wall clock includes both waits, C length reads and boundary calls; coherent completion flags include length read and explicit encode/decode completion; two native HIP Graph launches with separate waits and pinned host length reads at encode wait including optional coalesced DMA; event-spin vs event-sync vs graphLaunch+streamSync",
+      "layouts": {
+        "K": "token",
+        "V": "token"
+      },
+      "variants": {
+        "compact1024": [
+          "compact",
+          "stock",
+          -1,
+          1024,
+          256,
+          false,
+          false,
+          "parallel",
+          0
+        ],
+        "parallel": [
+          "final",
+          "final",
+          7,
+          1024,
+          512,
+          true,
+          true,
+          "parallel",
+          0
+        ],
+        "stream_sync": [
+          "final",
+          "final",
+          7,
+          1024,
+          512,
+          true,
+          true,
+          "parallel",
+          0
+        ],
+        "signal_mapped": [
+          "final",
+          "final",
+          7,
+          1024,
+          512,
+          true,
+          true,
+          "parallel",
+          0
+        ]
+      },
+      "failed": {},
+      "measurements": {
+        "compact1024": [
+          {
+            "compress": {
+              "p50_us": 392.02,
+              "gb_s": 42.796836896076734,
+              "p95_us": 396.025
+            },
+            "decompress_writeback": {
+              "p50_us": 214.4925,
+              "gb_s": 78.21819410935115,
+              "p95_us": 215.863
+            },
+            "roundtrip": {
+              "p50_us": 606.653,
+              "gb_s": 27.655374654044405,
+              "p95_us": 611.108
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 391.735,
+              "gb_s": 42.82797299194608,
+              "p95_us": 394.745
+            },
+            "decompress_writeback": {
+              "p50_us": 214.4925,
+              "gb_s": 78.21819410935115,
+              "p95_us": 215.833
+            },
+            "roundtrip": {
+              "p50_us": 606.308,
+              "gb_s": 27.671111052468383,
+              "p95_us": 610.628
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 391.93,
+              "gb_s": 42.80666445538744,
+              "p95_us": 395.606
+            },
+            "decompress_writeback": {
+              "p50_us": 214.48250000000002,
+              "gb_s": 78.22184094273425,
+              "p95_us": 216.573
+            },
+            "roundtrip": {
+              "p50_us": 606.593,
+              "gb_s": 27.65811013315353,
+              "p95_us": 611.958
+            }
+          }
+        ],
+        "parallel": [
+          {
+            "compress": {
+              "p50_us": 214.7975,
+              "gb_s": 78.10712880736507,
+              "p95_us": 247.853
+            },
+            "decompress_writeback": {
+              "p50_us": 121.3215,
+              "gb_s": 138.28724504725048,
+              "p95_us": 121.971
+            },
+            "roundtrip": {
+              "p50_us": 336.3845,
+              "gb_s": 49.8751161245539,
+              "p95_us": 369.304
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 213.9525,
+              "gb_s": 78.41561094168098,
+              "p95_us": 247.213
+            },
+            "decompress_writeback": {
+              "p50_us": 121.3765,
+              "gb_s": 138.22458218847964,
+              "p95_us": 121.991
+            },
+            "roundtrip": {
+              "p50_us": 335.339,
+              "gb_s": 50.03061379678475,
+              "p95_us": 368.965
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 214.228,
+              "gb_s": 78.31476744403159,
+              "p95_us": 246.454
+            },
+            "decompress_writeback": {
+              "p50_us": 121.30199999999999,
+              "gb_s": 138.30947552389904,
+              "p95_us": 122.051
+            },
+            "roundtrip": {
+              "p50_us": 335.7345,
+              "gb_s": 49.97167702455363,
+              "p95_us": 367.915
+            }
+          }
+        ],
+        "stream_sync": [
+          {
+            "compress": {
+              "p50_us": 205.428,
+              "gb_s": 81.66956792647545,
+              "p95_us": 237.913
+            },
+            "decompress_writeback": {
+              "p50_us": 122.812,
+              "gb_s": 136.6089307233821,
+              "p95_us": 127.482
+            },
+            "roundtrip": {
+              "p50_us": 328.424,
+              "gb_s": 51.084013348598155,
+              "p95_us": 363.214
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 204.9925,
+              "gb_s": 81.84307230752344,
+              "p95_us": 237.564
+            },
+            "decompress_writeback": {
+              "p50_us": 122.67150000000001,
+              "gb_s": 136.7653937548656,
+              "p95_us": 123.221
+            },
+            "roundtrip": {
+              "p50_us": 327.889,
+              "gb_s": 51.16736456544745,
+              "p95_us": 360.454
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 204.84199999999998,
+              "gb_s": 81.90320344460609,
+              "p95_us": 237.603
+            },
+            "decompress_writeback": {
+              "p50_us": 122.887,
+              "gb_s": 136.52555599860034,
+              "p95_us": 127.442
+            },
+            "roundtrip": {
+              "p50_us": 328.09450000000004,
+              "gb_s": 51.135316197010305,
+              "p95_us": 361.404
+            }
+          }
+        ],
+        "signal_mapped": [
+          {
+            "compress": {
+              "p50_us": 140.0165,
+              "gb_s": 119.82313513050248,
+              "p95_us": 142.732
+            },
+            "decompress_writeback": {
+              "p50_us": 108.507,
+              "gb_s": 154.61874349120333,
+              "p95_us": 108.991
+            },
+            "roundtrip": {
+              "p50_us": 248.663,
+              "gb_s": 67.46969191234723,
+              "p95_us": 251.423
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 139.482,
+              "gb_s": 120.28230165899542,
+              "p95_us": 142.252
+            },
+            "decompress_writeback": {
+              "p50_us": 108.501,
+              "gb_s": 154.62729375766122,
+              "p95_us": 109.041
+            },
+            "roundtrip": {
+              "p50_us": 248.14800000000002,
+              "gb_s": 67.60971678192045,
+              "p95_us": 251.023
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 139.81650000000002,
+              "gb_s": 119.99453569500021,
+              "p95_us": 142.502
+            },
+            "decompress_writeback": {
+              "p50_us": 108.501,
+              "gb_s": 154.62729375766122,
+              "p95_us": 109.052
+            },
+            "roundtrip": {
+              "p50_us": 248.39800000000002,
+              "gb_s": 67.54167102794707,
+              "p95_us": 251.563
+            }
+          }
+        ]
+      },
+      "run_node": "f14r2n18",
+      "physical_hcu": 4,
+      "shared_card": true,
+      "card_samples_before": [
+        "HCU[4]\t\t: HCU use (%): 0.0",
+        "HCU[4]\t\t: HCU memory use (%): 0",
+        "HCU[4]\t\t: HCU use (%): 0.0",
+        "HCU[4]\t\t: HCU memory use (%): 0",
+        "HCU[4]\t\t: HCU use (%): 0.0",
+        "HCU[4]\t\t: HCU memory use (%): 0"
+      ],
+      "card_sample_after": [
+        "HCU[4]\t\t: HCU use (%): 0.0",
+        "HCU[4]\t\t: HCU memory use (%): 0"
+      ]
+    },
+    "qwen-bf16-opt75-uniform-spec-f14r2n18-hcu4-20261117-083923.json": {
+      "page_mode": "uniform",
+      "traced_value_us": [
+        96.797,
+        96.15899999999999,
+        92.47899999999993,
+        92.31900000000019,
+        99.35800000000017,
+        84.6389999999999,
+        84.6389999999999,
+        84.95900000000029,
+        84.79899999999998,
+        84.47800000000007,
+        84.63900000000012,
+        84.63900000000012
+      ],
+      "scale_opt": "v",
+      "capture_order": "parallel",
+      "opt70_mode": 4,
+      "lc_inline_mode": 1663,
+      "alternating_input_validation": [
+        {
+          "case": 0,
+          "frame_sizes": [
+            1812210,
+            1327781
+          ],
+          "bit_exact": true
+        },
+        {
+          "case": 1,
+          "frame_sizes": [
+            1812617,
+            1327780
+          ],
+          "bit_exact": true
+        },
+        {
+          "case": 2,
+          "frame_sizes": [
+            1812522,
+            1327781
+          ],
+          "bit_exact": true
+        }
+      ],
+      "fixture": {
+        "source": "Saved real Qwen3.8 TP4 rank0 BF16 attention snapshot",
+        "snapshot_prefix_tokens": 32768,
+        "head_dim": 256,
+        "local_heads": 1,
+        "layers": [
+          3,
+          7,
+          11,
+          15,
+          19,
+          23,
+          27,
+          31
+        ],
+        "groups": 8,
+        "pages": 32,
+        "layer_tokens": 2048,
+        "input_bytes": 16777216,
+        "dtype": "BF16",
+        "parts": {
+          "k": {
+            "shape": [
+              8,
+              32,
+              64,
+              256
+            ],
+            "sha256": "899c6c6e138ee3839665488de54e7b8a6442f10e077a2c0bce3e85b05de84715"
+          },
+          "v": {
+            "shape": [
+              8,
+              32,
+              64,
+              256
+            ],
+            "sha256": "d5ce5a64b74c5b6aeedf37b9b14123903e75c9d3654e0e64418e3e45fdc3a180"
+          }
+        }
+      },
+      "dcu": "BW",
+      "rounds": 3,
+      "iterations": 200,
+      "frame_sizes": [
+        1819030,
+        1327779
+      ],
+      "full_frame_and_writeback_bit_exact_between_schedules": true,
+      "wall_timing": "native roundtrip outer Python wall clock includes both waits, C length reads and boundary calls; coherent completion flags include length read and explicit encode/decode completion; two native HIP Graph launches with separate waits and pinned host length reads at encode wait including optional coalesced DMA; event-spin vs event-sync vs graphLaunch+streamSync",
+      "layouts": {
+        "K": "token",
+        "V": "token"
+      },
+      "variants": {
+        "compact1024": [
+          "compact",
+          "stock",
+          -1,
+          1024,
+          256,
+          false,
+          false,
+          "parallel",
+          0
+        ],
+        "parallel": [
+          "final",
+          "final",
+          7,
+          1024,
+          512,
+          true,
+          true,
+          "parallel",
+          0
+        ],
+        "stream_sync": [
+          "final",
+          "final",
+          7,
+          1024,
+          512,
+          true,
+          true,
+          "parallel",
+          0
+        ],
+        "signal_mapped": [
+          "final",
+          "final",
+          7,
+          1024,
+          512,
+          true,
+          true,
+          "parallel",
+          0
+        ]
+      },
+      "failed": {},
+      "measurements": {
+        "compact1024": [
+          {
+            "compress": {
+              "p50_us": 391.935,
+              "gb_s": 42.806118361463,
+              "p95_us": 395.846
+            },
+            "decompress_writeback": {
+              "p50_us": 214.6375,
+              "gb_s": 78.16535321181061,
+              "p95_us": 216.043
+            },
+            "roundtrip": {
+              "p50_us": 606.633,
+              "gb_s": 27.656286420290357,
+              "p95_us": 611.198
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 391.29,
+              "gb_s": 42.87667970047791,
+              "p95_us": 394.005
+            },
+            "decompress_writeback": {
+              "p50_us": 214.58249999999998,
+              "gb_s": 78.18538790441906,
+              "p95_us": 216.482
+            },
+            "roundtrip": {
+              "p50_us": 606.003,
+              "gb_s": 27.685037862848862,
+              "p95_us": 609.598
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 391.605,
+              "gb_s": 42.842190472542484,
+              "p95_us": 394.135
+            },
+            "decompress_writeback": {
+              "p50_us": 214.5925,
+              "gb_s": 78.18174446916831,
+              "p95_us": 216.583
+            },
+            "roundtrip": {
+              "p50_us": 606.278,
+              "gb_s": 27.67248028132309,
+              "p95_us": 609.998
+            }
+          }
+        ],
+        "parallel": [
+          {
+            "compress": {
+              "p50_us": 214.21249999999998,
+              "gb_s": 78.32043414833403,
+              "p95_us": 247.263
+            },
+            "decompress_writeback": {
+              "p50_us": 121.421,
+              "gb_s": 138.17392378583605,
+              "p95_us": 122.002
+            },
+            "roundtrip": {
+              "p50_us": 335.66949999999997,
+              "gb_s": 49.9813536827147,
+              "p95_us": 368.825
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 214.478,
+              "gb_s": 78.22348212870318,
+              "p95_us": 246.663
+            },
+            "decompress_writeback": {
+              "p50_us": 120.942,
+              "gb_s": 138.72117213209637,
+              "p95_us": 121.542
+            },
+            "roundtrip": {
+              "p50_us": 335.515,
+              "gb_s": 50.00436940226219,
+              "p95_us": 367.914
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 214.14249999999998,
+              "gb_s": 78.34603593401592,
+              "p95_us": 246.603
+            },
+            "decompress_writeback": {
+              "p50_us": 121.3715,
+              "gb_s": 138.23027646523278,
+              "p95_us": 122.091
+            },
+            "roundtrip": {
+              "p50_us": 335.6945,
+              "gb_s": 49.97763144764064,
+              "p95_us": 367.705
+            }
+          }
+        ],
+        "stream_sync": [
+          {
+            "compress": {
+              "p50_us": 205.168,
+              "gb_s": 81.77306402557903,
+              "p95_us": 237.893
+            },
+            "decompress_writeback": {
+              "p50_us": 122.807,
+              "gb_s": 136.61449265921323,
+              "p95_us": 126.821
+            },
+            "roundtrip": {
+              "p50_us": 328.0645,
+              "gb_s": 51.13999228810188,
+              "p95_us": 361.545
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 205.2425,
+              "gb_s": 81.74338160955942,
+              "p95_us": 237.473
+            },
+            "decompress_writeback": {
+              "p50_us": 122.622,
+              "gb_s": 136.8206031544095,
+              "p95_us": 126.222
+            },
+            "roundtrip": {
+              "p50_us": 328.134,
+              "gb_s": 51.12916064778414,
+              "p95_us": 360.104
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 204.54250000000002,
+              "gb_s": 82.02312966742852,
+              "p95_us": 237.453
+            },
+            "decompress_writeback": {
+              "p50_us": 122.78649999999999,
+              "gb_s": 136.63730133198683,
+              "p95_us": 127.082
+            },
+            "roundtrip": {
+              "p50_us": 327.464,
+              "gb_s": 51.2337722619891,
+              "p95_us": 360.495
+            }
+          }
+        ],
+        "signal_mapped": [
+          {
+            "compress": {
+              "p50_us": 139.1865,
+              "gb_s": 120.53766708696605,
+              "p95_us": 141.242
+            },
+            "decompress_writeback": {
+              "p50_us": 108.491,
+              "gb_s": 154.64154630338,
+              "p95_us": 108.981
+            },
+            "roundtrip": {
+              "p50_us": 247.678,
+              "gb_s": 67.7380146803511,
+              "p95_us": 249.763
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 139.022,
+              "gb_s": 120.68029520507545,
+              "p95_us": 141.392
+            },
+            "decompress_writeback": {
+              "p50_us": 108.497,
+              "gb_s": 154.63299446067634,
+              "p95_us": 109.121
+            },
+            "roundtrip": {
+              "p50_us": 247.593,
+              "gb_s": 67.76126950277269,
+              "p95_us": 249.893
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 139.267,
+              "gb_s": 120.46799313548794,
+              "p95_us": 141.291
+            },
+            "decompress_writeback": {
+              "p50_us": 108.501,
+              "gb_s": 154.62729375766122,
+              "p95_us": 108.991
+            },
+            "roundtrip": {
+              "p50_us": 247.80849999999998,
+              "gb_s": 67.70234273642752,
+              "p95_us": 249.883
+            }
+          }
+        ]
+      },
+      "run_node": "f14r2n18",
+      "physical_hcu": 4,
+      "shared_card": true,
+      "card_samples_before": [
+        "HCU[4]\t\t: HCU use (%): 0.0",
+        "HCU[4]\t\t: HCU memory use (%): 0",
+        "HCU[4]\t\t: HCU use (%): 0.0",
+        "HCU[4]\t\t: HCU memory use (%): 0",
+        "HCU[4]\t\t: HCU use (%): 0.0",
+        "HCU[4]\t\t: HCU memory use (%): 0"
+      ],
+      "card_sample_after": [
+        "HCU[4]\t\t: HCU use (%): 0.0",
+        "HCU[4]\t\t: HCU memory use (%): 0"
+      ]
+    },
+    "qwen-bf16-opt75-control-f14r2n18-hcu4-20261117-084004.json": {
+      "page_mode": "control",
+      "traced_value_us": [
+        99.67699999999996,
+        99.19900000000007,
+        97.279,
+        101.279,
+        101.43899999999985,
+        101.43900000000008,
+        88.7990000000002,
+        88.79899999999998,
+        88.95900000000029,
+        89.11799999999994,
+        89.11899999999969,
+        88.79899999999998
+      ],
+      "scale_opt": "v",
+      "capture_order": "parallel",
+      "opt70_mode": 4,
+      "lc_inline_mode": 1663,
+      "alternating_input_validation": [
+        {
+          "case": 0,
+          "frame_sizes": [
+            1812210,
+            1327781
+          ],
+          "bit_exact": true
+        },
+        {
+          "case": 1,
+          "frame_sizes": [
+            1812617,
+            1327780
+          ],
+          "bit_exact": true
+        },
+        {
+          "case": 2,
+          "frame_sizes": [
+            1812522,
+            1327781
+          ],
+          "bit_exact": true
+        }
+      ],
+      "fixture": {
+        "source": "Saved real Qwen3.8 TP4 rank0 BF16 attention snapshot",
+        "snapshot_prefix_tokens": 32768,
+        "head_dim": 256,
+        "local_heads": 1,
+        "layers": [
+          3,
+          7,
+          11,
+          15,
+          19,
+          23,
+          27,
+          31
+        ],
+        "groups": 8,
+        "pages": 32,
+        "layer_tokens": 2048,
+        "input_bytes": 16777216,
+        "dtype": "BF16",
+        "parts": {
+          "k": {
+            "shape": [
+              8,
+              32,
+              64,
+              256
+            ],
+            "sha256": "899c6c6e138ee3839665488de54e7b8a6442f10e077a2c0bce3e85b05de84715"
+          },
+          "v": {
+            "shape": [
+              8,
+              32,
+              64,
+              256
+            ],
+            "sha256": "d5ce5a64b74c5b6aeedf37b9b14123903e75c9d3654e0e64418e3e45fdc3a180"
+          }
+        }
+      },
+      "dcu": "BW",
+      "rounds": 3,
+      "iterations": 200,
+      "frame_sizes": [
+        1819030,
+        1327779
+      ],
+      "full_frame_and_writeback_bit_exact_between_schedules": true,
+      "wall_timing": "native roundtrip outer Python wall clock includes both waits, C length reads and boundary calls; coherent completion flags include length read and explicit encode/decode completion; two native HIP Graph launches with separate waits and pinned host length reads at encode wait including optional coalesced DMA; event-spin vs event-sync vs graphLaunch+streamSync",
+      "layouts": {
+        "K": "token",
+        "V": "token"
+      },
+      "variants": {
+        "compact1024": [
+          "compact",
+          "stock",
+          -1,
+          1024,
+          256,
+          false,
+          false,
+          "parallel",
+          0
+        ],
+        "parallel": [
+          "final",
+          "final",
+          7,
+          1024,
+          512,
+          true,
+          true,
+          "parallel",
+          0
+        ],
+        "stream_sync": [
+          "final",
+          "final",
+          7,
+          1024,
+          512,
+          true,
+          true,
+          "parallel",
+          0
+        ],
+        "signal_mapped": [
+          "final",
+          "final",
+          7,
+          1024,
+          512,
+          true,
+          true,
+          "parallel",
+          0
+        ]
+      },
+      "failed": {},
+      "measurements": {
+        "compact1024": [
+          {
+            "compress": {
+              "p50_us": 392.515,
+              "gb_s": 42.74286587773716,
+              "p95_us": 395.525
+            },
+            "decompress_writeback": {
+              "p50_us": 214.043,
+              "gb_s": 78.38245586167265,
+              "p95_us": 215.122
+            },
+            "roundtrip": {
+              "p50_us": 606.7375,
+              "gb_s": 27.651523105131957,
+              "p95_us": 610.288
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 392.52,
+              "gb_s": 42.742321410374,
+              "p95_us": 396.495
+            },
+            "decompress_writeback": {
+              "p50_us": 214.148,
+              "gb_s": 78.34402375926929,
+              "p95_us": 215.813
+            },
+            "roundtrip": {
+              "p50_us": 606.738,
+              "gb_s": 27.651500318094467,
+              "p95_us": 611.768
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 392.155,
+              "gb_s": 42.78210401499407,
+              "p95_us": 394.995
+            },
+            "decompress_writeback": {
+              "p50_us": 214.133,
+              "gb_s": 78.34951175204195,
+              "p95_us": 215.593
+            },
+            "roundtrip": {
+              "p50_us": 606.513,
+              "gb_s": 27.661758280531497,
+              "p95_us": 609.688
+            }
+          }
+        ],
+        "parallel": [
+          {
+            "compress": {
+              "p50_us": 211.458,
+              "gb_s": 79.3406539360062,
+              "p95_us": 244.743
+            },
+            "decompress_writeback": {
+              "p50_us": 121.39150000000001,
+              "gb_s": 138.20750217272212,
+              "p95_us": 121.922
+            },
+            "roundtrip": {
+              "p50_us": 332.97400000000005,
+              "gb_s": 50.38596406926666,
+              "p95_us": 366.165
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 211.4375,
+              "gb_s": 79.34834643807271,
+              "p95_us": 243.783
+            },
+            "decompress_writeback": {
+              "p50_us": 121.111,
+              "gb_s": 138.5275986491731,
+              "p95_us": 121.622
+            },
+            "roundtrip": {
+              "p50_us": 332.584,
+              "gb_s": 50.44504846895822,
+              "p95_us": 364.845
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 211.5375,
+              "gb_s": 79.31083614016427,
+              "p95_us": 244.523
+            },
+            "decompress_writeback": {
+              "p50_us": 121.481,
+              "gb_s": 138.10567907738658,
+              "p95_us": 122.121
+            },
+            "roundtrip": {
+              "p50_us": 333.18899999999996,
+              "gb_s": 50.35345104430219,
+              "p95_us": 366.334
+            }
+          }
+        ],
+        "stream_sync": [
+          {
+            "compress": {
+              "p50_us": 202.3825,
+              "gb_s": 82.8985510110805,
+              "p95_us": 234.893
+            },
+            "decompress_writeback": {
+              "p50_us": 123.07650000000001,
+              "gb_s": 136.31534858401074,
+              "p95_us": 126.891
+            },
+            "roundtrip": {
+              "p50_us": 325.629,
+              "gb_s": 51.52248724775742,
+              "p95_us": 358.245
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 202.3125,
+              "gb_s": 82.92723385851097,
+              "p95_us": 234.563
+            },
+            "decompress_writeback": {
+              "p50_us": 122.832,
+              "gb_s": 136.5866875081412,
+              "p95_us": 123.441
+            },
+            "roundtrip": {
+              "p50_us": 325.144,
+              "gb_s": 51.59934059985729,
+              "p95_us": 357.484
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 202.34300000000002,
+              "gb_s": 82.91473389244993,
+              "p95_us": 234.803
+            },
+            "decompress_writeback": {
+              "p50_us": 123.0565,
+              "gb_s": 136.33750350448778,
+              "p95_us": 127.321
+            },
+            "roundtrip": {
+              "p50_us": 325.514,
+              "gb_s": 51.54068949415386,
+              "p95_us": 358.245
+            }
+          }
+        ],
+        "signal_mapped": [
+          {
+            "compress": {
+              "p50_us": 142.68099999999998,
+              "gb_s": 117.5854949152305,
+              "p95_us": 144.912
+            },
+            "decompress_writeback": {
+              "p50_us": 107.931,
+              "gb_s": 155.44390397568816,
+              "p95_us": 108.622
+            },
+            "roundtrip": {
+              "p50_us": 250.753,
+              "gb_s": 66.90733909464693,
+              "p95_us": 253.243
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 142.647,
+              "gb_s": 117.61352149011195,
+              "p95_us": 145.052
+            },
+            "decompress_writeback": {
+              "p50_us": 107.946,
+              "gb_s": 155.4223037444648,
+              "p95_us": 108.731
+            },
+            "roundtrip": {
+              "p50_us": 250.588,
+              "gb_s": 66.95139432055805,
+              "p95_us": 253.053
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 142.712,
+              "gb_s": 117.55995291215875,
+              "p95_us": 144.992
+            },
+            "decompress_writeback": {
+              "p50_us": 107.9665,
+              "gb_s": 155.39279313490758,
+              "p95_us": 108.591
+            },
+            "roundtrip": {
+              "p50_us": 250.77800000000002,
+              "gb_s": 66.90066911770569,
+              "p95_us": 252.973
+            }
+          }
+        ]
+      },
+      "run_node": "f14r2n18",
+      "physical_hcu": 4,
+      "shared_card": true,
+      "card_samples_before": [
+        "HCU[4]\t\t: HCU use (%): 0.0",
+        "HCU[4]\t\t: HCU memory use (%): 0",
+        "HCU[4]\t\t: HCU use (%): 0.0",
+        "HCU[4]\t\t: HCU memory use (%): 0",
+        "HCU[4]\t\t: HCU use (%): 0.0",
+        "HCU[4]\t\t: HCU memory use (%): 0"
+      ],
+      "card_sample_after": [
+        "HCU[4]\t\t: HCU use (%): 0.0",
+        "HCU[4]\t\t: HCU memory use (%): 0"
+      ]
+    },
+    "qwen-bf16-opt75-control-f14r2n18-hcu4-20261117-084116.json": {
+      "page_mode": "control",
+      "traced_value_us": [
+        101.27699999999999,
+        99.67899999999997,
+        97.11900000000003,
+        97.75900000000001,
+        98.87900000000013,
+        101.9190000000001,
+        91.19900000000007,
+        91.19900000000007,
+        91.03900000000021,
+        91.03899999999976,
+        91.19900000000007,
+        91.19900000000007
+      ],
+      "scale_opt": "v",
+      "capture_order": "parallel",
+      "opt70_mode": 4,
+      "lc_inline_mode": 1663,
+      "alternating_input_validation": [
+        {
+          "case": 0,
+          "frame_sizes": [
+            1812210,
+            1327781
+          ],
+          "bit_exact": true
+        },
+        {
+          "case": 1,
+          "frame_sizes": [
+            1812617,
+            1327780
+          ],
+          "bit_exact": true
+        },
+        {
+          "case": 2,
+          "frame_sizes": [
+            1812522,
+            1327781
+          ],
+          "bit_exact": true
+        }
+      ],
+      "fixture": {
+        "source": "Saved real Qwen3.8 TP4 rank0 BF16 attention snapshot",
+        "snapshot_prefix_tokens": 32768,
+        "head_dim": 256,
+        "local_heads": 1,
+        "layers": [
+          3,
+          7,
+          11,
+          15,
+          19,
+          23,
+          27,
+          31
+        ],
+        "groups": 8,
+        "pages": 32,
+        "layer_tokens": 2048,
+        "input_bytes": 16777216,
+        "dtype": "BF16",
+        "parts": {
+          "k": {
+            "shape": [
+              8,
+              32,
+              64,
+              256
+            ],
+            "sha256": "899c6c6e138ee3839665488de54e7b8a6442f10e077a2c0bce3e85b05de84715"
+          },
+          "v": {
+            "shape": [
+              8,
+              32,
+              64,
+              256
+            ],
+            "sha256": "d5ce5a64b74c5b6aeedf37b9b14123903e75c9d3654e0e64418e3e45fdc3a180"
+          }
+        }
+      },
+      "dcu": "BW",
+      "rounds": 3,
+      "iterations": 200,
+      "frame_sizes": [
+        1819030,
+        1327779
+      ],
+      "full_frame_and_writeback_bit_exact_between_schedules": true,
+      "wall_timing": "native roundtrip outer Python wall clock includes both waits, C length reads and boundary calls; coherent completion flags include length read and explicit encode/decode completion; two native HIP Graph launches with separate waits and pinned host length reads at encode wait including optional coalesced DMA; event-spin vs event-sync vs graphLaunch+streamSync",
+      "layouts": {
+        "K": "token",
+        "V": "token"
+      },
+      "variants": {
+        "compact1024": [
+          "compact",
+          "stock",
+          -1,
+          1024,
+          256,
+          false,
+          false,
+          "parallel",
+          0
+        ],
+        "parallel": [
+          "final",
+          "final",
+          7,
+          1024,
+          512,
+          true,
+          true,
+          "parallel",
+          0
+        ],
+        "stream_sync": [
+          "final",
+          "final",
+          7,
+          1024,
+          512,
+          true,
+          true,
+          "parallel",
+          0
+        ],
+        "signal_mapped": [
+          "final",
+          "final",
+          7,
+          1024,
+          512,
+          true,
+          true,
+          "parallel",
+          0
+        ]
+      },
+      "failed": {},
+      "measurements": {
+        "compact1024": [
+          {
+            "compress": {
+              "p50_us": 391.74,
+              "gb_s": 42.82742635421453,
+              "p95_us": 395.985
+            },
+            "decompress_writeback": {
+              "p50_us": 214.688,
+              "gb_s": 78.14696676106722,
+              "p95_us": 215.923
+            },
+            "roundtrip": {
+              "p50_us": 606.6179999999999,
+              "gb_s": 27.656970284429416,
+              "p95_us": 611.338
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 391.645,
+              "gb_s": 42.8378148578432,
+              "p95_us": 395.346
+            },
+            "decompress_writeback": {
+              "p50_us": 214.6025,
+              "gb_s": 78.17810137346956,
+              "p95_us": 217.043
+            },
+            "roundtrip": {
+              "p50_us": 606.2775,
+              "gb_s": 27.67250310295203,
+              "p95_us": 611.347
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 391.555,
+              "gb_s": 42.84766124810052,
+              "p95_us": 394.455
+            },
+            "decompress_writeback": {
+              "p50_us": 214.733,
+              "gb_s": 78.13059008163627,
+              "p95_us": 216.502
+            },
+            "roundtrip": {
+              "p50_us": 606.318,
+              "gb_s": 27.670654672960392,
+              "p95_us": 611.148
+            }
+          }
+        ],
+        "parallel": [
+          {
+            "compress": {
+              "p50_us": 214.14249999999998,
+              "gb_s": 78.34603593401592,
+              "p95_us": 247.353
+            },
+            "decompress_writeback": {
+              "p50_us": 121.271,
+              "gb_s": 138.34483099834256,
+              "p95_us": 121.692
+            },
+            "roundtrip": {
+              "p50_us": 335.394,
+              "gb_s": 50.02240946468929,
+              "p95_us": 368.695
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 214.8425,
+              "gb_s": 78.09076881901858,
+              "p95_us": 247.694
+            },
+            "decompress_writeback": {
+              "p50_us": 120.942,
+              "gb_s": 138.72117213209637,
+              "p95_us": 121.571
+            },
+            "roundtrip": {
+              "p50_us": 336.034,
+              "gb_s": 49.92713832528851,
+              "p95_us": 368.895
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 214.06799999999998,
+              "gb_s": 78.37330194143918,
+              "p95_us": 246.403
+            },
+            "decompress_writeback": {
+              "p50_us": 121.382,
+              "gb_s": 138.21831902588522,
+              "p95_us": 121.881
+            },
+            "roundtrip": {
+              "p50_us": 335.55449999999996,
+              "gb_s": 49.99848310781111,
+              "p95_us": 368.044
+            }
+          }
+        ],
+        "stream_sync": [
+          {
+            "compress": {
+              "p50_us": 205.023,
+              "gb_s": 81.83089702130981,
+              "p95_us": 237.963
+            },
+            "decompress_writeback": {
+              "p50_us": 122.882,
+              "gb_s": 136.53111114727952,
+              "p95_us": 127.381
+            },
+            "roundtrip": {
+              "p50_us": 328.189,
+              "gb_s": 51.12059209784606,
+              "p95_us": 361.224
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 204.8625,
+              "gb_s": 81.89500762706693,
+              "p95_us": 237.404
+            },
+            "decompress_writeback": {
+              "p50_us": 122.64150000000001,
+              "gb_s": 136.7988486768345,
+              "p95_us": 123.261
+            },
+            "roundtrip": {
+              "p50_us": 327.55899999999997,
+              "gb_s": 51.21891323395175,
+              "p95_us": 360.105
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 205.038,
+              "gb_s": 81.82491050439431,
+              "p95_us": 237.543
+            },
+            "decompress_writeback": {
+              "p50_us": 122.901,
+              "gb_s": 136.51000398694885,
+              "p95_us": 126.592
+            },
+            "roundtrip": {
+              "p50_us": 328.084,
+              "gb_s": 51.13695273161751,
+              "p95_us": 360.714
+            }
+          }
+        ],
+        "signal_mapped": [
+          {
+            "compress": {
+              "p50_us": 145.5165,
+              "gb_s": 115.29425185460069,
+              "p95_us": 146.812
+            },
+            "decompress_writeback": {
+              "p50_us": 108.5265,
+              "gb_s": 154.59096165452678,
+              "p95_us": 108.982
+            },
+            "roundtrip": {
+              "p50_us": 254.0985,
+              "gb_s": 66.02642675970145,
+              "p95_us": 255.823
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 145.31150000000002,
+              "gb_s": 115.45690464966638,
+              "p95_us": 147.211
+            },
+            "decompress_writeback": {
+              "p50_us": 108.451,
+              "gb_s": 154.69858277009894,
+              "p95_us": 109.031
+            },
+            "roundtrip": {
+              "p50_us": 253.8235,
+              "gb_s": 66.0979617726491,
+              "p95_us": 256.323
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 145.382,
+              "gb_s": 115.40091620695821,
+              "p95_us": 146.982
+            },
+            "decompress_writeback": {
+              "p50_us": 108.501,
+              "gb_s": 154.62729375766122,
+              "p95_us": 108.981
+            },
+            "roundtrip": {
+              "p50_us": 253.83350000000002,
+              "gb_s": 66.09535778374406,
+              "p95_us": 255.774
+            }
+          }
+        ]
+      },
+      "run_node": "f14r2n18",
+      "physical_hcu": 4,
+      "shared_card": true,
+      "card_samples_before": [
+        "HCU[4]\t\t: HCU use (%): 0.0",
+        "HCU[4]\t\t: HCU memory use (%): 0",
+        "HCU[4]\t\t: HCU use (%): 0.0",
+        "HCU[4]\t\t: HCU memory use (%): 0",
+        "HCU[4]\t\t: HCU use (%): 0.0",
+        "HCU[4]\t\t: HCU memory use (%): 0"
+      ],
+      "card_sample_after": [
+        "HCU[4]\t\t: HCU use (%): 0.0",
+        "HCU[4]\t\t: HCU memory use (%): 0"
+      ]
+    },
+    "qwen-bf16-opt75-control-f14r2n18-hcu4-20261117-084139.json": {
+      "page_mode": "control",
+      "traced_value_us": [
+        100.31700000000001,
+        99.67899999999997,
+        97.59900000000005,
+        96.95900000000006,
+        99.19899999999984,
+        91.35899999999992,
+        91.03900000000021,
+        91.35899999999992,
+        91.19900000000007,
+        91.03900000000021,
+        91.35899999999992,
+        91.03899999999976
+      ],
+      "scale_opt": "v",
+      "capture_order": "parallel",
+      "opt70_mode": 4,
+      "lc_inline_mode": 1663,
+      "alternating_input_validation": [
+        {
+          "case": 0,
+          "frame_sizes": [
+            1812210,
+            1327781
+          ],
+          "bit_exact": true
+        },
+        {
+          "case": 1,
+          "frame_sizes": [
+            1812617,
+            1327780
+          ],
+          "bit_exact": true
+        },
+        {
+          "case": 2,
+          "frame_sizes": [
+            1812522,
+            1327781
+          ],
+          "bit_exact": true
+        }
+      ],
+      "fixture": {
+        "source": "Saved real Qwen3.8 TP4 rank0 BF16 attention snapshot",
+        "snapshot_prefix_tokens": 32768,
+        "head_dim": 256,
+        "local_heads": 1,
+        "layers": [
+          3,
+          7,
+          11,
+          15,
+          19,
+          23,
+          27,
+          31
+        ],
+        "groups": 8,
+        "pages": 32,
+        "layer_tokens": 2048,
+        "input_bytes": 16777216,
+        "dtype": "BF16",
+        "parts": {
+          "k": {
+            "shape": [
+              8,
+              32,
+              64,
+              256
+            ],
+            "sha256": "899c6c6e138ee3839665488de54e7b8a6442f10e077a2c0bce3e85b05de84715"
+          },
+          "v": {
+            "shape": [
+              8,
+              32,
+              64,
+              256
+            ],
+            "sha256": "d5ce5a64b74c5b6aeedf37b9b14123903e75c9d3654e0e64418e3e45fdc3a180"
+          }
+        }
+      },
+      "dcu": "BW",
+      "rounds": 3,
+      "iterations": 200,
+      "frame_sizes": [
+        1819030,
+        1327779
+      ],
+      "full_frame_and_writeback_bit_exact_between_schedules": true,
+      "wall_timing": "native roundtrip outer Python wall clock includes both waits, C length reads and boundary calls; coherent completion flags include length read and explicit encode/decode completion; two native HIP Graph launches with separate waits and pinned host length reads at encode wait including optional coalesced DMA; event-spin vs event-sync vs graphLaunch+streamSync",
+      "layouts": {
+        "K": "token",
+        "V": "token"
+      },
+      "variants": {
+        "compact1024": [
+          "compact",
+          "stock",
+          -1,
+          1024,
+          256,
+          false,
+          false,
+          "parallel",
+          0
+        ],
+        "parallel": [
+          "final",
+          "final",
+          7,
+          1024,
+          512,
+          true,
+          true,
+          "parallel",
+          0
+        ],
+        "stream_sync": [
+          "final",
+          "final",
+          7,
+          1024,
+          512,
+          true,
+          true,
+          "parallel",
+          0
+        ],
+        "signal_mapped": [
+          "final",
+          "final",
+          7,
+          1024,
+          512,
+          true,
+          true,
+          "parallel",
+          0
+        ]
+      },
+      "failed": {},
+      "measurements": {
+        "compact1024": [
+          {
+            "compress": {
+              "p50_us": 392.495,
+              "gb_s": 42.745043885909375,
+              "p95_us": 397.036
+            },
+            "decompress_writeback": {
+              "p50_us": 214.7375,
+              "gb_s": 78.12895279119856,
+              "p95_us": 216.923
+            },
+            "roundtrip": {
+              "p50_us": 607.498,
+              "gb_s": 27.61690738076504,
+              "p95_us": 613.818
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 392.1855,
+              "gb_s": 42.77877687981835,
+              "p95_us": 395.545
+            },
+            "decompress_writeback": {
+              "p50_us": 214.662,
+              "gb_s": 78.15643197212361,
+              "p95_us": 217.243
+            },
+            "roundtrip": {
+              "p50_us": 607.1375,
+              "gb_s": 27.633305470342385,
+              "p95_us": 611.158
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 392.375,
+              "gb_s": 42.75811659764256,
+              "p95_us": 396.465
+            },
+            "decompress_writeback": {
+              "p50_us": 214.632,
+              "gb_s": 78.16735621901674,
+              "p95_us": 217.223
+            },
+            "roundtrip": {
+              "p50_us": 607.343,
+              "gb_s": 27.62395549137802,
+              "p95_us": 611.678
+            }
+          }
+        ],
+        "parallel": [
+          {
+            "compress": {
+              "p50_us": 215.428,
+              "gb_s": 77.87853018177768,
+              "p95_us": 247.923
+            },
+            "decompress_writeback": {
+              "p50_us": 121.22149999999999,
+              "gb_s": 138.40132319761761,
+              "p95_us": 121.712
+            },
+            "roundtrip": {
+              "p50_us": 336.61,
+              "gb_s": 49.8417040491964,
+              "p95_us": 369.115
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 214.29250000000002,
+              "gb_s": 78.29119544547756,
+              "p95_us": 246.713
+            },
+            "decompress_writeback": {
+              "p50_us": 121.021,
+              "gb_s": 138.63061782665818,
+              "p95_us": 121.592
+            },
+            "roundtrip": {
+              "p50_us": 335.354,
+              "gb_s": 50.02837598478026,
+              "p95_us": 368.045
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 214.8625,
+              "gb_s": 78.0834999127349,
+              "p95_us": 247.284
+            },
+            "decompress_writeback": {
+              "p50_us": 121.371,
+              "gb_s": 138.23084591871205,
+              "p95_us": 121.921
+            },
+            "roundtrip": {
+              "p50_us": 336.23900000000003,
+              "gb_s": 49.89669847935545,
+              "p95_us": 368.545
+            }
+          }
+        ],
+        "stream_sync": [
+          {
+            "compress": {
+              "p50_us": 205.3025,
+              "gb_s": 81.71949196916745,
+              "p95_us": 238.083
+            },
+            "decompress_writeback": {
+              "p50_us": 122.752,
+              "gb_s": 136.6757038581856,
+              "p95_us": 126.962
+            },
+            "roundtrip": {
+              "p50_us": 328.379,
+              "gb_s": 51.09101373717564,
+              "p95_us": 361.005
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 205.228,
+              "gb_s": 81.74915703510243,
+              "p95_us": 237.803
+            },
+            "decompress_writeback": {
+              "p50_us": 122.7265,
+              "gb_s": 136.70410221101392,
+              "p95_us": 126.722
+            },
+            "roundtrip": {
+              "p50_us": 328.23400000000004,
+              "gb_s": 51.11358360194251,
+              "p95_us": 361.414
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 205.198,
+              "gb_s": 81.76110878273667,
+              "p95_us": 237.733
+            },
+            "decompress_writeback": {
+              "p50_us": 122.912,
+              "gb_s": 136.4977870346264,
+              "p95_us": 127.202
+            },
+            "roundtrip": {
+              "p50_us": 328.824,
+              "gb_s": 51.021871882830936,
+              "p95_us": 362.474
+            }
+          }
+        ],
+        "signal_mapped": [
+          {
+            "compress": {
+              "p50_us": 145.522,
+              "gb_s": 115.28989431151304,
+              "p95_us": 148.132
+            },
+            "decompress_writeback": {
+              "p50_us": 108.621,
+              "gb_s": 154.4564679021552,
+              "p95_us": 109.121
+            },
+            "roundtrip": {
+              "p50_us": 254.228,
+              "gb_s": 65.99279387006939,
+              "p95_us": 257.254
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 145.632,
+              "gb_s": 115.20281256866623,
+              "p95_us": 146.852
+            },
+            "decompress_writeback": {
+              "p50_us": 108.601,
+              "gb_s": 154.48491266194603,
+              "p95_us": 109.091
+            },
+            "roundtrip": {
+              "p50_us": 254.288,
+              "gb_s": 65.9772226766501,
+              "p95_us": 255.833
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 145.517,
+              "gb_s": 115.2938557007085,
+              "p95_us": 147.452
+            },
+            "decompress_writeback": {
+              "p50_us": 108.60650000000001,
+              "gb_s": 154.47708930865093,
+              "p95_us": 109.081
+            },
+            "roundtrip": {
+              "p50_us": 254.178,
+              "gb_s": 66.00577548017532,
+              "p95_us": 256.333
+            }
+          }
+        ]
+      },
+      "run_node": "f14r2n18",
+      "physical_hcu": 4,
+      "shared_card": true,
+      "card_samples_before": [
+        "HCU[4]\t\t: HCU use (%): 0.0",
+        "HCU[4]\t\t: HCU memory use (%): 0",
+        "HCU[4]\t\t: HCU use (%): 0.0",
+        "HCU[4]\t\t: HCU memory use (%): 0",
+        "HCU[4]\t\t: HCU use (%): 0.0",
+        "HCU[4]\t\t: HCU memory use (%): 0"
+      ],
+      "card_sample_after": [
+        "HCU[4]\t\t: HCU use (%): 0.0",
+        "HCU[4]\t\t: HCU memory use (%): 0"
+      ]
+    },
+    "qwen-bf16-opt75-uniform-spec-f14r2n18-hcu4-20261117-084028.json": {
+      "page_mode": "uniform",
+      "traced_value_us": [
+        94.87700000000001,
+        94.23900000000003,
+        94.23899999999992,
+        128.95900000000006,
+        93.4380000000001,
+        94.07899999999995,
+        97.91899999999987,
+        86.7189999999996,
+        87.03900000000021,
+        87.03900000000021,
+        86.71900000000005,
+        87.19900000000007
+      ],
+      "scale_opt": "v",
+      "capture_order": "parallel",
+      "opt70_mode": 4,
+      "lc_inline_mode": 1663,
+      "alternating_input_validation": [
+        {
+          "case": 0,
+          "frame_sizes": [
+            1812210,
+            1327781
+          ],
+          "bit_exact": true
+        },
+        {
+          "case": 1,
+          "frame_sizes": [
+            1812617,
+            1327780
+          ],
+          "bit_exact": true
+        },
+        {
+          "case": 2,
+          "frame_sizes": [
+            1812522,
+            1327781
+          ],
+          "bit_exact": true
+        }
+      ],
+      "fixture": {
+        "source": "Saved real Qwen3.8 TP4 rank0 BF16 attention snapshot",
+        "snapshot_prefix_tokens": 32768,
+        "head_dim": 256,
+        "local_heads": 1,
+        "layers": [
+          3,
+          7,
+          11,
+          15,
+          19,
+          23,
+          27,
+          31
+        ],
+        "groups": 8,
+        "pages": 32,
+        "layer_tokens": 2048,
+        "input_bytes": 16777216,
+        "dtype": "BF16",
+        "parts": {
+          "k": {
+            "shape": [
+              8,
+              32,
+              64,
+              256
+            ],
+            "sha256": "899c6c6e138ee3839665488de54e7b8a6442f10e077a2c0bce3e85b05de84715"
+          },
+          "v": {
+            "shape": [
+              8,
+              32,
+              64,
+              256
+            ],
+            "sha256": "d5ce5a64b74c5b6aeedf37b9b14123903e75c9d3654e0e64418e3e45fdc3a180"
+          }
+        }
+      },
+      "dcu": "BW",
+      "rounds": 3,
+      "iterations": 200,
+      "frame_sizes": [
+        1819030,
+        1327779
+      ],
+      "full_frame_and_writeback_bit_exact_between_schedules": true,
+      "wall_timing": "native roundtrip outer Python wall clock includes both waits, C length reads and boundary calls; coherent completion flags include length read and explicit encode/decode completion; two native HIP Graph launches with separate waits and pinned host length reads at encode wait including optional coalesced DMA; event-spin vs event-sync vs graphLaunch+streamSync",
+      "layouts": {
+        "K": "token",
+        "V": "token"
+      },
+      "variants": {
+        "compact1024": [
+          "compact",
+          "stock",
+          -1,
+          1024,
+          256,
+          false,
+          false,
+          "parallel",
+          0
+        ],
+        "parallel": [
+          "final",
+          "final",
+          7,
+          1024,
+          512,
+          true,
+          true,
+          "parallel",
+          0
+        ],
+        "stream_sync": [
+          "final",
+          "final",
+          7,
+          1024,
+          512,
+          true,
+          true,
+          "parallel",
+          0
+        ],
+        "signal_mapped": [
+          "final",
+          "final",
+          7,
+          1024,
+          512,
+          true,
+          true,
+          "parallel",
+          0
+        ]
+      },
+      "failed": {},
+      "measurements": {
+        "compact1024": [
+          {
+            "compress": {
+              "p50_us": 392.79,
+              "gb_s": 42.712940757147585,
+              "p95_us": 397.166
+            },
+            "decompress_writeback": {
+              "p50_us": 214.4375,
+              "gb_s": 78.23825590206937,
+              "p95_us": 215.942
+            },
+            "roundtrip": {
+              "p50_us": 607.4575,
+              "gb_s": 27.618748636735905,
+              "p95_us": 613.238
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 392.395,
+              "gb_s": 42.755937257100626,
+              "p95_us": 394.935
+            },
+            "decompress_writeback": {
+              "p50_us": 214.263,
+              "gb_s": 78.30197467598232,
+              "p95_us": 215.903
+            },
+            "roundtrip": {
+              "p50_us": 606.808,
+              "gb_s": 27.6483105034871,
+              "p95_us": 610.298
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 392.32,
+              "gb_s": 42.76411092985318,
+              "p95_us": 395.185
+            },
+            "decompress_writeback": {
+              "p50_us": 214.26749999999998,
+              "gb_s": 78.30033019473323,
+              "p95_us": 215.503
+            },
+            "roundtrip": {
+              "p50_us": 606.808,
+              "gb_s": 27.6483105034871,
+              "p95_us": 610.308
+            }
+          }
+        ],
+        "parallel": [
+          {
+            "compress": {
+              "p50_us": 211.988,
+              "gb_s": 79.1422910730796,
+              "p95_us": 244.993
+            },
+            "decompress_writeback": {
+              "p50_us": 121.202,
+              "gb_s": 138.42359036979587,
+              "p95_us": 121.841
+            },
+            "roundtrip": {
+              "p50_us": 333.2395,
+              "gb_s": 50.345820348428084,
+              "p95_us": 366.485
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 212.088,
+              "gb_s": 79.10497529327449,
+              "p95_us": 244.903
+            },
+            "decompress_writeback": {
+              "p50_us": 121.132,
+              "gb_s": 138.50358286827594,
+              "p95_us": 121.821
+            },
+            "roundtrip": {
+              "p50_us": 333.499,
+              "gb_s": 50.30664559713822,
+              "p95_us": 366.025
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 211.63299999999998,
+              "gb_s": 79.27504689722304,
+              "p95_us": 244.313
+            },
+            "decompress_writeback": {
+              "p50_us": 121.54650000000001,
+              "gb_s": 138.03125552771982,
+              "p95_us": 122.161
+            },
+            "roundtrip": {
+              "p50_us": 333.284,
+              "gb_s": 50.33909818653161,
+              "p95_us": 365.935
+            }
+          }
+        ],
+        "stream_sync": [
+          {
+            "compress": {
+              "p50_us": 202.8075,
+              "gb_s": 82.72483019612194,
+              "p95_us": 235.253
+            },
+            "decompress_writeback": {
+              "p50_us": 122.862,
+              "gb_s": 136.55333626345006,
+              "p95_us": 126.712
+            },
+            "roundtrip": {
+              "p50_us": 326.199,
+              "gb_s": 51.43245687448459,
+              "p95_us": 358.635
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 202.96300000000002,
+              "gb_s": 82.66145060922433,
+              "p95_us": 234.983
+            },
+            "decompress_writeback": {
+              "p50_us": 122.94649999999999,
+              "gb_s": 136.45948440988562,
+              "p95_us": 126.072
+            },
+            "roundtrip": {
+              "p50_us": 326.015,
+              "gb_s": 51.46148490100149,
+              "p95_us": 357.975
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 202.608,
+              "gb_s": 82.80628603016663,
+              "p95_us": 234.463
+            },
+            "decompress_writeback": {
+              "p50_us": 123.07650000000001,
+              "gb_s": 136.31534858401074,
+              "p95_us": 127.342
+            },
+            "roundtrip": {
+              "p50_us": 325.704,
+              "gb_s": 51.5106231424852,
+              "p95_us": 357.575
+            }
+          }
+        ],
+        "signal_mapped": [
+          {
+            "compress": {
+              "p50_us": 141.0515,
+              "gb_s": 118.9439034678823,
+              "p95_us": 142.852
+            },
+            "decompress_writeback": {
+              "p50_us": 108.092,
+              "gb_s": 155.21237464382193,
+              "p95_us": 108.671
+            },
+            "roundtrip": {
+              "p50_us": 249.2885,
+              "gb_s": 67.30040094107831,
+              "p95_us": 251.034
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 141.05700000000002,
+              "gb_s": 118.93926568692086,
+              "p95_us": 142.472
+            },
+            "decompress_writeback": {
+              "p50_us": 108.0915,
+              "gb_s": 155.2130926113524,
+              "p95_us": 108.691
+            },
+            "roundtrip": {
+              "p50_us": 249.203,
+              "gb_s": 67.32349129023326,
+              "p95_us": 250.784
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 141.05700000000002,
+              "gb_s": 118.93926568692086,
+              "p95_us": 142.771
+            },
+            "decompress_writeback": {
+              "p50_us": 108.111,
+              "gb_s": 155.18509679866062,
+              "p95_us": 108.601
+            },
+            "roundtrip": {
+              "p50_us": 249.24849999999998,
+              "gb_s": 67.3112014716237,
+              "p95_us": 250.663
+            }
+          }
+        ]
+      },
+      "run_node": "f14r2n18",
+      "physical_hcu": 4,
+      "shared_card": true,
+      "card_samples_before": [
+        "HCU[4]\t\t: HCU use (%): 0.0",
+        "HCU[4]\t\t: HCU memory use (%): 0",
+        "HCU[4]\t\t: HCU use (%): 0.0",
+        "HCU[4]\t\t: HCU memory use (%): 0",
+        "HCU[4]\t\t: HCU use (%): 0.0",
+        "HCU[4]\t\t: HCU memory use (%): 0"
+      ],
+      "card_sample_after": [
+        "HCU[4]\t\t: HCU use (%): 0.0",
+        "HCU[4]\t\t: HCU memory use (%): 0"
+      ]
+    },
+    "qwen-bf16-opt75-uniform-spec-f14r2n18-hcu4-20261117-084052.json": {
+      "page_mode": "uniform",
+      "traced_value_us": [
+        94.55699999999999,
+        94.55900000000008,
+        93.91899999999998,
+        93.43900000000008,
+        94.23799999999983,
+        87.03899999999999,
+        86.71900000000005,
+        86.8789999999999,
+        86.7189999999996,
+        86.71799999999985,
+        86.87900000000036,
+        86.8789999999999
+      ],
+      "scale_opt": "v",
+      "capture_order": "parallel",
+      "opt70_mode": 4,
+      "lc_inline_mode": 1663,
+      "alternating_input_validation": [
+        {
+          "case": 0,
+          "frame_sizes": [
+            1812210,
+            1327781
+          ],
+          "bit_exact": true
+        },
+        {
+          "case": 1,
+          "frame_sizes": [
+            1812617,
+            1327780
+          ],
+          "bit_exact": true
+        },
+        {
+          "case": 2,
+          "frame_sizes": [
+            1812522,
+            1327781
+          ],
+          "bit_exact": true
+        }
+      ],
+      "fixture": {
+        "source": "Saved real Qwen3.8 TP4 rank0 BF16 attention snapshot",
+        "snapshot_prefix_tokens": 32768,
+        "head_dim": 256,
+        "local_heads": 1,
+        "layers": [
+          3,
+          7,
+          11,
+          15,
+          19,
+          23,
+          27,
+          31
+        ],
+        "groups": 8,
+        "pages": 32,
+        "layer_tokens": 2048,
+        "input_bytes": 16777216,
+        "dtype": "BF16",
+        "parts": {
+          "k": {
+            "shape": [
+              8,
+              32,
+              64,
+              256
+            ],
+            "sha256": "899c6c6e138ee3839665488de54e7b8a6442f10e077a2c0bce3e85b05de84715"
+          },
+          "v": {
+            "shape": [
+              8,
+              32,
+              64,
+              256
+            ],
+            "sha256": "d5ce5a64b74c5b6aeedf37b9b14123903e75c9d3654e0e64418e3e45fdc3a180"
+          }
+        }
+      },
+      "dcu": "BW",
+      "rounds": 3,
+      "iterations": 200,
+      "frame_sizes": [
+        1819030,
+        1327779
+      ],
+      "full_frame_and_writeback_bit_exact_between_schedules": true,
+      "wall_timing": "native roundtrip outer Python wall clock includes both waits, C length reads and boundary calls; coherent completion flags include length read and explicit encode/decode completion; two native HIP Graph launches with separate waits and pinned host length reads at encode wait including optional coalesced DMA; event-spin vs event-sync vs graphLaunch+streamSync",
+      "layouts": {
+        "K": "token",
+        "V": "token"
+      },
+      "variants": {
+        "compact1024": [
+          "compact",
+          "stock",
+          -1,
+          1024,
+          256,
+          false,
+          false,
+          "parallel",
+          0
+        ],
+        "parallel": [
+          "final",
+          "final",
+          7,
+          1024,
+          512,
+          true,
+          true,
+          "parallel",
+          0
+        ],
+        "stream_sync": [
+          "final",
+          "final",
+          7,
+          1024,
+          512,
+          true,
+          true,
+          "parallel",
+          0
+        ],
+        "signal_mapped": [
+          "final",
+          "final",
+          7,
+          1024,
+          512,
+          true,
+          true,
+          "parallel",
+          0
+        ]
+      },
+      "failed": {},
+      "measurements": {
+        "compact1024": [
+          {
+            "compress": {
+              "p50_us": 393.725,
+              "gb_s": 42.61150803225602,
+              "p95_us": 398.845
+            },
+            "decompress_writeback": {
+              "p50_us": 214.387,
+              "gb_s": 78.2566853400626,
+              "p95_us": 216.493
+            },
+            "roundtrip": {
+              "p50_us": 608.348,
+              "gb_s": 27.57832030351049,
+              "p95_us": 614.008
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 392.74,
+              "gb_s": 42.718378571064825,
+              "p95_us": 395.685
+            },
+            "decompress_writeback": {
+              "p50_us": 214.283,
+              "gb_s": 78.29466639910773,
+              "p95_us": 215.592
+            },
+            "roundtrip": {
+              "p50_us": 607.048,
+              "gb_s": 27.63737958118633,
+              "p95_us": 611.488
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 392.58,
+              "gb_s": 42.735788883794385,
+              "p95_us": 396.355
+            },
+            "decompress_writeback": {
+              "p50_us": 214.253,
+              "gb_s": 78.30562932607711,
+              "p95_us": 215.883
+            },
+            "roundtrip": {
+              "p50_us": 607.083,
+              "gb_s": 27.635786210452277,
+              "p95_us": 611.788
+            }
+          }
+        ],
+        "parallel": [
+          {
+            "compress": {
+              "p50_us": 213.0225,
+              "gb_s": 78.75795279841331,
+              "p95_us": 245.223
+            },
+            "decompress_writeback": {
+              "p50_us": 121.59649999999999,
+              "gb_s": 137.97449762123088,
+              "p95_us": 122.162
+            },
+            "roundtrip": {
+              "p50_us": 334.815,
+              "gb_s": 50.10891387781312,
+              "p95_us": 367.415
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 212.303,
+              "gb_s": 79.02486540463394,
+              "p95_us": 244.864
+            },
+            "decompress_writeback": {
+              "p50_us": 121.16650000000001,
+              "gb_s": 138.4641464431175,
+              "p95_us": 121.601
+            },
+            "roundtrip": {
+              "p50_us": 333.47900000000004,
+              "gb_s": 50.30966267740996,
+              "p95_us": 366.394
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 212.02749999999997,
+              "gb_s": 79.12754713421609,
+              "p95_us": 245.103
+            },
+            "decompress_writeback": {
+              "p50_us": 121.5365,
+              "gb_s": 138.04261271305327,
+              "p95_us": 122.181
+            },
+            "roundtrip": {
+              "p50_us": 333.60450000000003,
+              "gb_s": 50.290736485868734,
+              "p95_us": 366.905
+            }
+          }
+        ],
+        "stream_sync": [
+          {
+            "compress": {
+              "p50_us": 202.71300000000002,
+              "gb_s": 82.76339455289003,
+              "p95_us": 235.043
+            },
+            "decompress_writeback": {
+              "p50_us": 123.06649999999999,
+              "gb_s": 136.32642514412942,
+              "p95_us": 127.401
+            },
+            "roundtrip": {
+              "p50_us": 325.9045,
+              "gb_s": 51.47893324578212,
+              "p95_us": 361.365
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 202.79250000000002,
+              "gb_s": 82.73094912287189,
+              "p95_us": 235.143
+            },
+            "decompress_writeback": {
+              "p50_us": 122.827,
+              "gb_s": 136.59224763284945,
+              "p95_us": 126.191
+            },
+            "roundtrip": {
+              "p50_us": 325.6395,
+              "gb_s": 51.52082594402706,
+              "p95_us": 358.085
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 202.8075,
+              "gb_s": 82.72483019612194,
+              "p95_us": 235.223
+            },
+            "decompress_writeback": {
+              "p50_us": 122.937,
+              "gb_s": 136.47002936463392,
+              "p95_us": 126.992
+            },
+            "roundtrip": {
+              "p50_us": 325.794,
+              "gb_s": 51.49639342652105,
+              "p95_us": 361.094
+            }
+          }
+        ],
+        "signal_mapped": [
+          {
+            "compress": {
+              "p50_us": 141.457,
+              "gb_s": 118.60293940914907,
+              "p95_us": 142.992
+            },
+            "decompress_writeback": {
+              "p50_us": 108.1215,
+              "gb_s": 155.17002631299047,
+              "p95_us": 108.781
+            },
+            "roundtrip": {
+              "p50_us": 249.663,
+              "gb_s": 67.19944885705931,
+              "p95_us": 251.354
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 141.102,
+              "gb_s": 118.90133378690592,
+              "p95_us": 142.252
+            },
+            "decompress_writeback": {
+              "p50_us": 108.0715,
+              "gb_s": 155.24181676020044,
+              "p95_us": 108.662
+            },
+            "roundtrip": {
+              "p50_us": 249.203,
+              "gb_s": 67.32349129023326,
+              "p95_us": 250.354
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 141.30149999999998,
+              "gb_s": 118.73346001280952,
+              "p95_us": 142.852
+            },
+            "decompress_writeback": {
+              "p50_us": 108.111,
+              "gb_s": 155.18509679866062,
+              "p95_us": 108.812
+            },
+            "roundtrip": {
+              "p50_us": 249.418,
+              "gb_s": 67.26545798619185,
+              "p95_us": 251.324
+            }
+          }
+        ]
+      },
+      "run_node": "f14r2n18",
+      "physical_hcu": 4,
+      "shared_card": true,
+      "card_samples_before": [
+        "HCU[4]\t\t: HCU use (%): 0.0",
+        "HCU[4]\t\t: HCU memory use (%): 0",
+        "HCU[4]\t\t: HCU use (%): 0.0",
+        "HCU[4]\t\t: HCU memory use (%): 0",
+        "HCU[4]\t\t: HCU use (%): 0.0",
+        "HCU[4]\t\t: HCU memory use (%): 0"
+      ],
+      "card_sample_after": [
+        "HCU[4]\t\t: HCU use (%): 0.0",
+        "HCU[4]\t\t: HCU memory use (%): 0"
+      ]
+    },
+    "qwen-bf16-opt75-uniform-spec-f14r2n18-hcu4-20261117-084203.json": {
+      "page_mode": "uniform",
+      "traced_value_us": [
+        94.87700000000001,
+        94.71900000000005,
+        94.07899999999995,
+        93.75900000000001,
+        94.07899999999995,
+        99.35900000000015,
+        87.03899999999999,
+        86.87900000000036,
+        86.39899999999989,
+        86.87800000000016,
+        87.03899999999976,
+        86.8789999999999
+      ],
+      "scale_opt": "v",
+      "capture_order": "parallel",
+      "opt70_mode": 4,
+      "lc_inline_mode": 1663,
+      "alternating_input_validation": [
+        {
+          "case": 0,
+          "frame_sizes": [
+            1812210,
+            1327781
+          ],
+          "bit_exact": true
+        },
+        {
+          "case": 1,
+          "frame_sizes": [
+            1812617,
+            1327780
+          ],
+          "bit_exact": true
+        },
+        {
+          "case": 2,
+          "frame_sizes": [
+            1812522,
+            1327781
+          ],
+          "bit_exact": true
+        }
+      ],
+      "fixture": {
+        "source": "Saved real Qwen3.8 TP4 rank0 BF16 attention snapshot",
+        "snapshot_prefix_tokens": 32768,
+        "head_dim": 256,
+        "local_heads": 1,
+        "layers": [
+          3,
+          7,
+          11,
+          15,
+          19,
+          23,
+          27,
+          31
+        ],
+        "groups": 8,
+        "pages": 32,
+        "layer_tokens": 2048,
+        "input_bytes": 16777216,
+        "dtype": "BF16",
+        "parts": {
+          "k": {
+            "shape": [
+              8,
+              32,
+              64,
+              256
+            ],
+            "sha256": "899c6c6e138ee3839665488de54e7b8a6442f10e077a2c0bce3e85b05de84715"
+          },
+          "v": {
+            "shape": [
+              8,
+              32,
+              64,
+              256
+            ],
+            "sha256": "d5ce5a64b74c5b6aeedf37b9b14123903e75c9d3654e0e64418e3e45fdc3a180"
+          }
+        }
+      },
+      "dcu": "BW",
+      "rounds": 3,
+      "iterations": 200,
+      "frame_sizes": [
+        1819030,
+        1327779
+      ],
+      "full_frame_and_writeback_bit_exact_between_schedules": true,
+      "wall_timing": "native roundtrip outer Python wall clock includes both waits, C length reads and boundary calls; coherent completion flags include length read and explicit encode/decode completion; two native HIP Graph launches with separate waits and pinned host length reads at encode wait including optional coalesced DMA; event-spin vs event-sync vs graphLaunch+streamSync",
+      "layouts": {
+        "K": "token",
+        "V": "token"
+      },
+      "variants": {
+        "compact1024": [
+          "compact",
+          "stock",
+          -1,
+          1024,
+          256,
+          false,
+          false,
+          "parallel",
+          0
+        ],
+        "parallel": [
+          "final",
+          "final",
+          7,
+          1024,
+          512,
+          true,
+          true,
+          "parallel",
+          0
+        ],
+        "stream_sync": [
+          "final",
+          "final",
+          7,
+          1024,
+          512,
+          true,
+          true,
+          "parallel",
+          0
+        ],
+        "signal_mapped": [
+          "final",
+          "final",
+          7,
+          1024,
+          512,
+          true,
+          true,
+          "parallel",
+          0
+        ]
+      },
+      "failed": {},
+      "measurements": {
+        "compact1024": [
+          {
+            "compress": {
+              "p50_us": 392.615,
+              "gb_s": 42.73197916534009,
+              "p95_us": 397.045
+            },
+            "decompress_writeback": {
+              "p50_us": 214.078,
+              "gb_s": 78.36964097198218,
+              "p95_us": 215.303
+            },
+            "roundtrip": {
+              "p50_us": 606.778,
+              "gb_s": 27.649677476770748,
+              "p95_us": 611.348
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 392.905,
+              "gb_s": 42.70043903742635,
+              "p95_us": 395.285
+            },
+            "decompress_writeback": {
+              "p50_us": 214.0275,
+              "gb_s": 78.3881323661679,
+              "p95_us": 215.702
+            },
+            "roundtrip": {
+              "p50_us": 607.058,
+              "gb_s": 27.636924313657016,
+              "p95_us": 609.928
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 392.63,
+              "gb_s": 42.73034663678272,
+              "p95_us": 395.465
+            },
+            "decompress_writeback": {
+              "p50_us": 214.14249999999998,
+              "gb_s": 78.34603593401592,
+              "p95_us": 216.013
+            },
+            "roundtrip": {
+              "p50_us": 607.0975,
+              "gb_s": 27.63512615354206,
+              "p95_us": 610.568
+            }
+          }
+        ],
+        "parallel": [
+          {
+            "compress": {
+              "p50_us": 212.0025,
+              "gb_s": 79.13687810285256,
+              "p95_us": 245.143
+            },
+            "decompress_writeback": {
+              "p50_us": 121.4565,
+              "gb_s": 138.13353752166412,
+              "p95_us": 121.982
+            },
+            "roundtrip": {
+              "p50_us": 333.4345,
+              "gb_s": 50.31637697958669,
+              "p95_us": 366.715
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 211.71800000000002,
+              "gb_s": 79.24321975457919,
+              "p95_us": 244.503
+            },
+            "decompress_writeback": {
+              "p50_us": 121.13650000000001,
+              "gb_s": 138.49843771282806,
+              "p95_us": 121.632
+            },
+            "roundtrip": {
+              "p50_us": 332.9445,
+              "gb_s": 50.390428434769156,
+              "p95_us": 365.785
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 211.9225,
+              "gb_s": 79.16675199660253,
+              "p95_us": 245.143
+            },
+            "decompress_writeback": {
+              "p50_us": 121.541,
+              "gb_s": 138.0375017483812,
+              "p95_us": 122.022
+            },
+            "roundtrip": {
+              "p50_us": 333.464,
+              "gb_s": 50.311925725115756,
+              "p95_us": 366.515
+            }
+          }
+        ],
+        "stream_sync": [
+          {
+            "compress": {
+              "p50_us": 202.45749999999998,
+              "gb_s": 82.8678413988121,
+              "p95_us": 235.093
+            },
+            "decompress_writeback": {
+              "p50_us": 122.8215,
+              "gb_s": 136.5983642928966,
+              "p95_us": 123.542
+            },
+            "roundtrip": {
+              "p50_us": 325.4145,
+              "gb_s": 51.556448775331155,
+              "p95_us": 357.924
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 202.4375,
+              "gb_s": 82.87602840382834,
+              "p95_us": 235.173
+            },
+            "decompress_writeback": {
+              "p50_us": 122.8515,
+              "gb_s": 136.56500734626763,
+              "p95_us": 123.532
+            },
+            "roundtrip": {
+              "p50_us": 325.419,
+              "gb_s": 51.55573583595303,
+              "p95_us": 358.094
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 202.377,
+              "gb_s": 82.90080394511234,
+              "p95_us": 234.973
+            },
+            "decompress_writeback": {
+              "p50_us": 122.822,
+              "gb_s": 136.5978082102555,
+              "p95_us": 126.431
+            },
+            "roundtrip": {
+              "p50_us": 325.179,
+              "gb_s": 51.5937868066511,
+              "p95_us": 357.864
+            }
+          }
+        ],
+        "signal_mapped": [
+          {
+            "compress": {
+              "p50_us": 141.262,
+              "gb_s": 118.76666053149467,
+              "p95_us": 143.161
+            },
+            "decompress_writeback": {
+              "p50_us": 108.0515,
+              "gb_s": 155.27055154255146,
+              "p95_us": 108.732
+            },
+            "roundtrip": {
+              "p50_us": 249.423,
+              "gb_s": 67.26410956487574,
+              "p95_us": 251.313
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 141.207,
+              "gb_s": 118.81292003937482,
+              "p95_us": 142.712
+            },
+            "decompress_writeback": {
+              "p50_us": 108.071,
+              "gb_s": 155.2425350001388,
+              "p95_us": 108.641
+            },
+            "roundtrip": {
+              "p50_us": 249.3385,
+              "gb_s": 67.28690515102963,
+              "p95_us": 250.864
+            }
+          },
+          {
+            "compress": {
+              "p50_us": 141.29149999999998,
+              "gb_s": 118.74186345250779,
+              "p95_us": 143.382
+            },
+            "decompress_writeback": {
+              "p50_us": 108.011,
+              "gb_s": 155.32877206951144,
+              "p95_us": 108.811
+            },
+            "roundtrip": {
+              "p50_us": 249.348,
+              "gb_s": 67.28434156279577,
+              "p95_us": 252.574
+            }
+          }
+        ]
+      },
+      "run_node": "f14r2n18",
+      "physical_hcu": 4,
+      "shared_card": true,
+      "card_samples_before": [
+        "HCU[4]\t\t: HCU use (%): 0.0",
+        "HCU[4]\t\t: HCU memory use (%): 0",
+        "HCU[4]\t\t: HCU use (%): 0.0",
+        "HCU[4]\t\t: HCU memory use (%): 0",
+        "HCU[4]\t\t: HCU use (%): 0.0",
+        "HCU[4]\t\t: HCU memory use (%): 0"
+      ],
+      "card_sample_after": [
+        "HCU[4]\t\t: HCU use (%): 0.0",
+        "HCU[4]\t\t: HCU memory use (%): 0"
+      ]
+    }
+  },
+  "layouts": {
+    "control": "Original random physical V page order",
+    "dense": "Preplaced continuous V pages",
+    "copy": "Original random V pages, actual index_select reorder charged to wall time",
+    "uniform": "Original random V pages with a block-uniform page base",
+    "dense_uniform": "Preplaced continuous pages with a block-uniform page base",
+    "uniform_spec": "Original physical pages with block-uniform page base and a specialized group count of eight"
+  }
+}

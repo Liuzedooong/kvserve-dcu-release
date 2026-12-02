@@ -1,0 +1,3489 @@
+{
+  "flat64-ssd-l3-c8": {
+    "plan": {
+      "scene": "ssd_l3",
+      "tag": "flat64-ssd-l3-c8",
+      "workdir": "/public/home/zedong_liu/scnet-workbench/kvserve-flat-64k-20261126/flat64-ssd-l3-c8",
+      "role": "kvserve-unified-20261126",
+      "image": "sha256:461f8146292d3ca327f0b44350cbe2f29650783d2fa4b1d9179b21fc8a190ec5",
+      "model": "/public/share/rogon_admin/models/Qwen3.8-Flash-Next-w4a8-slimquant-ngram-int8-mtp",
+      "arm": "lc",
+      "length": 65536,
+      "new_input": 500,
+      "output": 16,
+      "concurrency": 8,
+      "rounds": 4,
+      "job_id": "983290",
+      "nodes": [
+        "f14r2n18"
+      ],
+      "physical_cards": [
+        "4,5,6,7"
+      ],
+      "graph_requested": {
+        "prefill": false,
+        "decode": true
+      },
+      "graph_override": false,
+      "smoke": false,
+      "force_cpu_restore": false,
+      "requests_per_round": 8,
+      "actual_graph_verified": false,
+      "accuracy_verified": false,
+      "env": {
+        "KVOPT_VARIANT": "graph",
+        "KVSERVE_PREFILL_GRAPH": "0",
+        "KVSERVE_JOB_ID": "983290",
+        "KVSERVE_ROLE": "kvserve-unified-20261126",
+        "KVSERVE_PORT": "19188",
+        "KVSERVE_BENEFIT_NODE": "f14r2n18",
+        "KVSERVE_PHYSICAL_CARDS": "4,5,6,7",
+        "KVSERVE_NODE_RANK": "0",
+        "KVSERVE_PREFIX_TOKENS": "65536",
+        "KVSERVE_CONTEXT_LENGTH": "66560",
+        "KVSERVE_PREFILL_BUCKETS": "500 1000 1500 2000 2500 3000 3500 4000 4500 5000",
+        "KVSERVE_COMPARE_CODEC": "lc67",
+        "KVSERVE_QSA_SAFE_SCATTER": "1",
+        "KVSERVE_DEFERRED_INDICES": "0",
+        "KVSERVE_HBM_RUNTIME_CONFIG": "0",
+        "KVSERVE_PROFILE_LAYER_WAIT": "1",
+        "KVSERVE_LC67_HW_QUEUES": "2",
+        "KVSERVE_SCHEDULE_POLICY": "fcfs",
+        "KVSERVE_NATIVE_READERS": "4",
+        "KVSERVE_NATIVE_KV_DEPTH": "4",
+        "KVSERVE_SSD_DEPTH": "2",
+        "KVSERVE_SSD_KV_WIDTH": "32",
+        "KVSERVE_SSD_READERS": "2",
+        "KVSERVE_NUMA_TRANSPORT": "local",
+        "KVSERVE_MC_MASTER_HOST": "10.6.14.38",
+        "KVSERVE_MODEL_PATH": "/public/share/rogon_admin/models/Qwen3.8-Flash-Next-w4a8-slimquant-ngram-int8-mtp",
+        "KVSERVE_CACHE_TIER": "ssd",
+        "KVSERVE_SMOKE": "0",
+        "KVSERVE_LC67_NUMA_TRANSPORT": "local"
+      },
+      "source_manifest_sha256": "d080ab1794f1cd63e285b9b0987c8012b4e29a7ea18579a7dc801ddd773eae67",
+      "commands": {
+        "server": [
+          "bash",
+          "/public/home/zedong_liu/scnet-workbench/kvserve-flat-64k-20261126/flat64-ssd-l3-c8/start.sh",
+          "/public/home/zedong_liu/scnet-workbench/kvserve-flat-64k-20261126/flat64-ssd-l3-c8",
+          "ssd",
+          "composed",
+          "8",
+          "flat64-ssd-l3-c8"
+        ]
+      }
+    },
+    "result": {
+      "scene": "ssd_l3",
+      "requests": 32,
+      "full_window_output_token_s": 21.339465306933985,
+      "complete_measured_window_s": 23.993103512,
+      "request_window_output_token_s": 24.163613169627645,
+      "client_ttft_mean_s": 4.6848967011875,
+      "client_tpot_mean_s": 0.03925339615625,
+      "historical_cached_tokens": 2097152,
+      "historical_recomputed_tokens": 0,
+      "actual_new_forward_tokens": 16000,
+      "read_api_activity_union_s": 7.376960426,
+      "read_payload_bytes": 27728424576,
+      "read_reference": "none; no matched baseline measured",
+      "read_window_is_pure_hardware_time": false,
+      "graph_requested": {
+        "prefill": false,
+        "decode": true
+      },
+      "actual_graph_by_rank0_batch": {
+        "ForwardMode.EXTEND": {
+          "calls": 7,
+          "used": 0
+        },
+        "ForwardMode.DECODE": {
+          "calls": 64,
+          "used": 64
+        }
+      },
+      "graph_fallbacks": {
+        "ForwardMode.EXTEND": 0,
+        "ForwardMode.DECODE": 0
+      },
+      "cpu_capacity": [],
+      "cpu_slot_peak_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "accuracy_verified": false,
+      "full_window_input_token_s": 88073.30818804329,
+      "full_window_new_input_token_s": 666.8582908416871,
+      "restoration_calls_by_rank": [
+        1035,
+        1035,
+        1035,
+        1035
+      ],
+      "actual_graph_by_rank": {
+        "0": {
+          "prefill": {
+            "calls": 7,
+            "used": 0
+          },
+          "decode": {
+            "calls": 64,
+            "used": 64
+          }
+        },
+        "1": {
+          "prefill": {
+            "calls": 7,
+            "used": 0
+          },
+          "decode": {
+            "calls": 64,
+            "used": 64
+          }
+        },
+        "2": {
+          "prefill": {
+            "calls": 7,
+            "used": 0
+          },
+          "decode": {
+            "calls": 64,
+            "used": 64
+          }
+        },
+        "3": {
+          "prefill": {
+            "calls": 7,
+            "used": 0
+          },
+          "decode": {
+            "calls": 64,
+            "used": 64
+          }
+        }
+      },
+      "graph_disabled_eager_calls": {
+        "ForwardMode.EXTEND": 7,
+        "ForwardMode.DECODE": 0
+      },
+      "container_physical_read_bytes_by_wave": [
+        6970146816,
+        6970146816,
+        6970146816,
+        6970146816
+      ],
+      "physical_read_scope": "Container cgroup block reads; may include non-KV ancillary I/O, not a pure KV device timer.",
+      "smoke": false,
+      "formal_performance_qualified": null,
+      "qualification_errors": []
+    },
+    "qualification": {
+      "passed": true,
+      "checks": {
+        "prefill_graph_rank0": {
+          "passed": true,
+          "detail": {
+            "calls": 7,
+            "used": 0
+          }
+        },
+        "decode_graph_rank0": {
+          "passed": true,
+          "detail": {
+            "calls": 64,
+            "used": 64
+          }
+        },
+        "ssd_sealed_rank0": {
+          "passed": true,
+          "detail": null
+        },
+        "prefill_graph_rank1": {
+          "passed": true,
+          "detail": {
+            "calls": 7,
+            "used": 0
+          }
+        },
+        "decode_graph_rank1": {
+          "passed": true,
+          "detail": {
+            "calls": 64,
+            "used": 64
+          }
+        },
+        "ssd_sealed_rank1": {
+          "passed": true,
+          "detail": null
+        },
+        "prefill_graph_rank2": {
+          "passed": true,
+          "detail": {
+            "calls": 7,
+            "used": 0
+          }
+        },
+        "decode_graph_rank2": {
+          "passed": true,
+          "detail": {
+            "calls": 64,
+            "used": 64
+          }
+        },
+        "ssd_sealed_rank2": {
+          "passed": true,
+          "detail": null
+        },
+        "prefill_graph_rank3": {
+          "passed": true,
+          "detail": {
+            "calls": 7,
+            "used": 0
+          }
+        },
+        "decode_graph_rank3": {
+          "passed": true,
+          "detail": {
+            "calls": 64,
+            "used": 64
+          }
+        },
+        "ssd_sealed_rank3": {
+          "passed": true,
+          "detail": null
+        },
+        "lc67_bound_all_ranks": {
+          "passed": true,
+          "detail": [
+            "LC67_candidate_parallel_side_LC1663_coherent_opt70_interleaved",
+            "LC67_candidate_parallel_side_LC1663_coherent_opt70_interleaved",
+            "LC67_candidate_parallel_side_LC1663_coherent_opt70_interleaved",
+            "LC67_candidate_parallel_side_LC1663_coherent_opt70_interleaved"
+          ]
+        },
+        "optimized_receive": {
+          "passed": true,
+          "detail": null
+        },
+        "actual_restoration_all_ranks": {
+          "passed": true,
+          "detail": [
+            1035,
+            1035,
+            1035,
+            1035
+          ]
+        },
+        "restoration_observed": {
+          "passed": true,
+          "detail": [
+            1035,
+            1035,
+            1035,
+            1035
+          ],
+          "required": true
+        },
+        "prefill_graph_observed": {
+          "passed": true,
+          "detail": {
+            "calls": 7,
+            "used": 0
+          }
+        },
+        "decode_graph_observed": {
+          "passed": true,
+          "detail": {
+            "calls": 64,
+            "used": 64
+          }
+        },
+        "historical_token_accounting": {
+          "passed": true,
+          "detail": null
+        },
+        "physical_storage_reads_observed": {
+          "passed": true,
+          "detail": [
+            6970146816,
+            6970146816,
+            6970146816,
+            6970146816
+          ]
+        }
+      },
+      "errors": [],
+      "accuracy_verified": false,
+      "smoke": false,
+      "notes": "Performance and execution-path checks only; numerical/semantic equivalence unresolved. Small shared-node runs are not benchmark records."
+    },
+    "execution": {
+      "success": true,
+      "accuracy_verified": false
+    },
+    "summary": {
+      "tag": "flat64-ssd-l3-c8",
+      "scene": "ssd",
+      "arm": "composed",
+      "prefix_tokens": 65536,
+      "new_prefill_tokens": 500,
+      "count": 32,
+      "concurrency": 8,
+      "session_count": 8,
+      "rounds": 4,
+      "pilot": false,
+      "wall_start_ns": 5702161216864333,
+      "wall_end_ns": 5702185209967845,
+      "wall_s": 21.188884146,
+      "experiment_wall_s": 23.993103512,
+      "control_barrier_s": 2.8042193660000017,
+      "requests_per_s": 1.5102258231017278,
+      "output_tokens_per_s": 24.163613169627645,
+      "output_tokens": 512,
+      "ttft_mean_s": 4.6848967011875,
+      "ttft_p50_s": 3.6132347214999996,
+      "ttft_p95_s": 8.637647437,
+      "jct_mean_s": 5.27379483196875,
+      "jct_p50_s": 4.17911725,
+      "jct_p95_s": 9.213742838,
+      "cached_tokens": 2097152,
+      "external_reported_tokens": 2097152,
+      "prompt_min": 66036,
+      "prompt_max": 66036,
+      "recipe_sha256": "dd60ebc632b3725064551a97f6f52c5d5b729cee4af0aeb49fce4e619968d24d",
+      "data_sha256": "0aab73a13b514e54a892d984cf35603fc662707d14cc608fd7c034e4707be316",
+      "forced_cpu_restore": false,
+      "hbm_policy": "actual local SSD recovery; flush active HBM before every measured wave",
+      "waves": [
+        {
+          "turn": 1,
+          "count": 8,
+          "wall_s": 9.221366928,
+          "ttft_mean_s": 8.552935166874999,
+          "ttft_p95_s": 8.650693066,
+          "cached_tokens": 524288,
+          "tpot_mean_s": 0.04298341075833333,
+          "tpot_p95_s": 0.07787683193333333,
+          "disk_io_before": {
+            "kind": "cgroup_v1",
+            "text": "259:0 Read 245919744\n259:0 Write 11181568\n259:0 Sync 250592768\n259:0 Async 6508544\n259:0 Discard 0\n259:0 Total 257101312\nTotal 257101312\n",
+            "path": "/sys/fs/cgroup/blkio/system.slice/docker-52bc7294419b25026cd05bf7e364d6580dce866ffc4953d49a6460979a23851a.scope/blkio.throttle.io_service_bytes",
+            "time_ns": 5702161264027755
+          },
+          "disk_io_after": {
+            "kind": "cgroup_v1",
+            "text": "259:0 Read 7216066560\n259:0 Write 4367523328\n259:0 Sync 11577081344\n259:0 Async 6508544\n259:0 Discard 0\n259:0 Total 11583589888\nTotal 11583589888\n",
+            "path": "/sys/fs/cgroup/blkio/system.slice/docker-52bc7294419b25026cd05bf7e364d6580dce866ffc4953d49a6460979a23851a.scope/blkio.throttle.io_service_bytes",
+            "time_ns": 5702170507742923
+          }
+        },
+        {
+          "turn": 2,
+          "count": 8,
+          "wall_s": 3.589631964,
+          "ttft_mean_s": 2.993352320125,
+          "ttft_p95_s": 3.023941309,
+          "cached_tokens": 524288,
+          "tpot_mean_s": 0.038180310041666665,
+          "tpot_p95_s": 0.04183560326666667,
+          "disk_io_before": {
+            "kind": "cgroup_v1",
+            "text": "259:0 Read 7216066560\n259:0 Write 4367523328\n259:0 Sync 11577081344\n259:0 Async 6508544\n259:0 Discard 0\n259:0 Total 11583589888\nTotal 11583589888\n",
+            "path": "/sys/fs/cgroup/blkio/system.slice/docker-52bc7294419b25026cd05bf7e364d6580dce866ffc4953d49a6460979a23851a.scope/blkio.throttle.io_service_bytes",
+            "time_ns": 5702171649930955
+          },
+          "disk_io_after": {
+            "kind": "cgroup_v1",
+            "text": "259:0 Read 14186213376\n259:0 Write 4367523328\n259:0 Sync 18547228160\n259:0 Async 6508544\n259:0 Discard 0\n259:0 Total 18553736704\nTotal 18553736704\n",
+            "path": "/sys/fs/cgroup/blkio/system.slice/docker-52bc7294419b25026cd05bf7e364d6580dce866ffc4953d49a6460979a23851a.scope/blkio.throttle.io_service_bytes",
+            "time_ns": 5702175261781479
+          }
+        },
+        {
+          "turn": 3,
+          "count": 8,
+          "wall_s": 4.814893616,
+          "ttft_mean_s": 4.225054378875,
+          "ttft_p95_s": 4.24762273,
+          "cached_tokens": 524288,
+          "tpot_mean_s": 0.03776801178333333,
+          "tpot_p95_s": 0.037790362066666666,
+          "disk_io_before": {
+            "kind": "cgroup_v1",
+            "text": "259:0 Read 14186213376\n259:0 Write 4367523328\n259:0 Sync 18547228160\n259:0 Async 6508544\n259:0 Discard 0\n259:0 Total 18553736704\nTotal 18553736704\n",
+            "path": "/sys/fs/cgroup/blkio/system.slice/docker-52bc7294419b25026cd05bf7e364d6580dce866ffc4953d49a6460979a23851a.scope/blkio.throttle.io_service_bytes",
+            "time_ns": 5702175653370854
+          },
+          "disk_io_after": {
+            "kind": "cgroup_v1",
+            "text": "259:0 Read 21156360192\n259:0 Write 4367523328\n259:0 Sync 25517374976\n259:0 Async 6508544\n259:0 Discard 0\n259:0 Total 25523883520\nTotal 25523883520\n",
+            "path": "/sys/fs/cgroup/blkio/system.slice/docker-52bc7294419b25026cd05bf7e364d6580dce866ffc4953d49a6460979a23851a.scope/blkio.throttle.io_service_bytes",
+            "time_ns": 5702180488356461
+          }
+        },
+        {
+          "turn": 4,
+          "count": 8,
+          "wall_s": 3.562991638,
+          "ttft_mean_s": 2.968244938875,
+          "ttft_p95_s": 2.998468368,
+          "cached_tokens": 524288,
+          "tpot_mean_s": 0.03808185204166667,
+          "tpot_p95_s": 0.041584390666666665,
+          "disk_io_before": {
+            "kind": "cgroup_v1",
+            "text": "259:0 Read 21156360192\n259:0 Write 4367523328\n259:0 Sync 25517374976\n259:0 Async 6508544\n259:0 Discard 0\n259:0 Total 25523883520\nTotal 25523883520\n",
+            "path": "/sys/fs/cgroup/blkio/system.slice/docker-52bc7294419b25026cd05bf7e364d6580dce866ffc4953d49a6460979a23851a.scope/blkio.throttle.io_service_bytes",
+            "time_ns": 5702181626023665
+          },
+          "disk_io_after": {
+            "kind": "cgroup_v1",
+            "text": "259:0 Read 28126507008\n259:0 Write 4367523328\n259:0 Sync 32487521792\n259:0 Async 6508544\n259:0 Discard 0\n259:0 Total 32494030336\nTotal 32494030336\n",
+            "path": "/sys/fs/cgroup/blkio/system.slice/docker-52bc7294419b25026cd05bf7e364d6580dce866ffc4953d49a6460979a23851a.scope/blkio.throttle.io_service_bytes",
+            "time_ns": 5702185209477509
+          }
+        }
+      ],
+      "input_tokens": 2113152,
+      "new_input_tokens": 16000,
+      "tpot_mean_s": 0.03925339615625,
+      "tpot_p50_s": 0.03775712366666667,
+      "tpot_p95_s": 0.04183560326666667,
+      "first_frame_tokens": [
+        1
+      ],
+      "token_frame_counts": [
+        16
+      ],
+      "input_tokens_per_s": 99729.2724543457,
+      "new_input_tokens_per_s": 755.1129115508639,
+      "continuous_input_tokens_per_s": 88073.30818804329,
+      "continuous_new_input_tokens_per_s": 666.8582908416871,
+      "continuous_output_tokens_per_s": 21.339465306933985
+    },
+    "restored_payload_compression": {
+      "raw_equivalent_bytes": 113216323584,
+      "compressed_payload_bytes": 27728424576,
+      "ratio": 4.0830420521616295,
+      "objects_by_kind": {
+        "state": 128,
+        "kv": 131072
+      },
+      "scope": "Same actual restored objects; logical uncompressed bytes from runtime descriptor, not a RAW timing run."
+    }
+  },
+  "flat64-ssd-l3-c16": {
+    "plan": {
+      "scene": "ssd_l3",
+      "tag": "flat64-ssd-l3-c16",
+      "workdir": "/public/home/zedong_liu/scnet-workbench/kvserve-flat-64k-20261126/flat64-ssd-l3-c16",
+      "role": "kvserve-unified-20261126",
+      "image": "sha256:461f8146292d3ca327f0b44350cbe2f29650783d2fa4b1d9179b21fc8a190ec5",
+      "model": "/public/share/rogon_admin/models/Qwen3.8-Flash-Next-w4a8-slimquant-ngram-int8-mtp",
+      "arm": "lc",
+      "length": 65536,
+      "new_input": 500,
+      "output": 16,
+      "concurrency": 16,
+      "rounds": 4,
+      "job_id": "983290",
+      "nodes": [
+        "f14r2n18"
+      ],
+      "physical_cards": [
+        "4,5,6,7"
+      ],
+      "graph_requested": {
+        "prefill": false,
+        "decode": true
+      },
+      "graph_override": false,
+      "smoke": false,
+      "force_cpu_restore": false,
+      "requests_per_round": 16,
+      "actual_graph_verified": false,
+      "accuracy_verified": false,
+      "env": {
+        "KVOPT_VARIANT": "graph",
+        "KVSERVE_PREFILL_GRAPH": "0",
+        "KVSERVE_JOB_ID": "983290",
+        "KVSERVE_ROLE": "kvserve-unified-20261126",
+        "KVSERVE_PORT": "19188",
+        "KVSERVE_BENEFIT_NODE": "f14r2n18",
+        "KVSERVE_PHYSICAL_CARDS": "4,5,6,7",
+        "KVSERVE_NODE_RANK": "0",
+        "KVSERVE_PREFIX_TOKENS": "65536",
+        "KVSERVE_CONTEXT_LENGTH": "66560",
+        "KVSERVE_PREFILL_BUCKETS": "500 1000 1500 2000 2500 3000 3500 4000 4500 5000",
+        "KVSERVE_COMPARE_CODEC": "lc67",
+        "KVSERVE_QSA_SAFE_SCATTER": "1",
+        "KVSERVE_DEFERRED_INDICES": "0",
+        "KVSERVE_HBM_RUNTIME_CONFIG": "0",
+        "KVSERVE_PROFILE_LAYER_WAIT": "1",
+        "KVSERVE_LC67_HW_QUEUES": "2",
+        "KVSERVE_SCHEDULE_POLICY": "fcfs",
+        "KVSERVE_NATIVE_READERS": "4",
+        "KVSERVE_NATIVE_KV_DEPTH": "4",
+        "KVSERVE_SSD_DEPTH": "2",
+        "KVSERVE_SSD_KV_WIDTH": "32",
+        "KVSERVE_SSD_READERS": "2",
+        "KVSERVE_NUMA_TRANSPORT": "local",
+        "KVSERVE_MC_MASTER_HOST": "10.6.14.38",
+        "KVSERVE_MODEL_PATH": "/public/share/rogon_admin/models/Qwen3.8-Flash-Next-w4a8-slimquant-ngram-int8-mtp",
+        "KVSERVE_CACHE_TIER": "ssd",
+        "KVSERVE_SMOKE": "0",
+        "KVSERVE_LC67_NUMA_TRANSPORT": "local"
+      },
+      "source_manifest_sha256": "d080ab1794f1cd63e285b9b0987c8012b4e29a7ea18579a7dc801ddd773eae67",
+      "commands": {
+        "server": [
+          "bash",
+          "/public/home/zedong_liu/scnet-workbench/kvserve-flat-64k-20261126/flat64-ssd-l3-c16/start.sh",
+          "/public/home/zedong_liu/scnet-workbench/kvserve-flat-64k-20261126/flat64-ssd-l3-c16",
+          "ssd",
+          "composed",
+          "16",
+          "flat64-ssd-l3-c16"
+        ]
+      }
+    },
+    "result": {
+      "scene": "ssd_l3",
+      "requests": 64,
+      "full_window_output_token_s": 26.581631650443782,
+      "complete_measured_window_s": 38.522842144,
+      "request_window_output_token_s": 28.099947645862446,
+      "client_ttft_mean_s": 6.621715668796875,
+      "client_tpot_mean_s": 0.039134390334375,
+      "historical_cached_tokens": 4194304,
+      "historical_recomputed_tokens": 0,
+      "actual_new_forward_tokens": 32000,
+      "read_api_activity_union_s": 14.669273708,
+      "read_payload_bytes": 55454765776,
+      "read_reference": "none; no matched baseline measured",
+      "read_window_is_pure_hardware_time": false,
+      "graph_requested": {
+        "prefill": false,
+        "decode": true
+      },
+      "actual_graph_by_rank0_batch": {
+        "ForwardMode.EXTEND": {
+          "calls": 9,
+          "used": 0
+        },
+        "ForwardMode.DECODE": {
+          "calls": 128,
+          "used": 128
+        }
+      },
+      "graph_fallbacks": {
+        "ForwardMode.EXTEND": 0,
+        "ForwardMode.DECODE": 0
+      },
+      "cpu_capacity": [],
+      "cpu_slot_peak_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "accuracy_verified": false,
+      "full_window_input_token_s": 109709.0392292941,
+      "full_window_new_input_token_s": 830.6759890763682,
+      "restoration_calls_by_rank": [
+        2065,
+        2065,
+        2065,
+        2065
+      ],
+      "actual_graph_by_rank": {
+        "0": {
+          "prefill": {
+            "calls": 9,
+            "used": 0
+          },
+          "decode": {
+            "calls": 128,
+            "used": 128
+          }
+        },
+        "1": {
+          "prefill": {
+            "calls": 9,
+            "used": 0
+          },
+          "decode": {
+            "calls": 128,
+            "used": 128
+          }
+        },
+        "2": {
+          "prefill": {
+            "calls": 9,
+            "used": 0
+          },
+          "decode": {
+            "calls": 128,
+            "used": 128
+          }
+        },
+        "3": {
+          "prefill": {
+            "calls": 9,
+            "used": 0
+          },
+          "decode": {
+            "calls": 128,
+            "used": 128
+          }
+        }
+      },
+      "graph_disabled_eager_calls": {
+        "ForwardMode.EXTEND": 9,
+        "ForwardMode.DECODE": 0
+      },
+      "container_physical_read_bytes_by_wave": [
+        13952950272,
+        13940465664,
+        13940293632,
+        13940293632
+      ],
+      "physical_read_scope": "Container cgroup block reads; may include non-KV ancillary I/O, not a pure KV device timer.",
+      "smoke": false,
+      "formal_performance_qualified": null,
+      "qualification_errors": []
+    },
+    "qualification": {
+      "passed": true,
+      "checks": {
+        "prefill_graph_rank0": {
+          "passed": true,
+          "detail": {
+            "calls": 9,
+            "used": 0
+          }
+        },
+        "decode_graph_rank0": {
+          "passed": true,
+          "detail": {
+            "calls": 128,
+            "used": 128
+          }
+        },
+        "ssd_sealed_rank0": {
+          "passed": true,
+          "detail": null
+        },
+        "prefill_graph_rank1": {
+          "passed": true,
+          "detail": {
+            "calls": 9,
+            "used": 0
+          }
+        },
+        "decode_graph_rank1": {
+          "passed": true,
+          "detail": {
+            "calls": 128,
+            "used": 128
+          }
+        },
+        "ssd_sealed_rank1": {
+          "passed": true,
+          "detail": null
+        },
+        "prefill_graph_rank2": {
+          "passed": true,
+          "detail": {
+            "calls": 9,
+            "used": 0
+          }
+        },
+        "decode_graph_rank2": {
+          "passed": true,
+          "detail": {
+            "calls": 128,
+            "used": 128
+          }
+        },
+        "ssd_sealed_rank2": {
+          "passed": true,
+          "detail": null
+        },
+        "prefill_graph_rank3": {
+          "passed": true,
+          "detail": {
+            "calls": 9,
+            "used": 0
+          }
+        },
+        "decode_graph_rank3": {
+          "passed": true,
+          "detail": {
+            "calls": 128,
+            "used": 128
+          }
+        },
+        "ssd_sealed_rank3": {
+          "passed": true,
+          "detail": null
+        },
+        "lc67_bound_all_ranks": {
+          "passed": true,
+          "detail": [
+            "LC67_candidate_parallel_side_LC1663_coherent_opt70_interleaved",
+            "LC67_candidate_parallel_side_LC1663_coherent_opt70_interleaved",
+            "LC67_candidate_parallel_side_LC1663_coherent_opt70_interleaved",
+            "LC67_candidate_parallel_side_LC1663_coherent_opt70_interleaved"
+          ]
+        },
+        "optimized_receive": {
+          "passed": true,
+          "detail": null
+        },
+        "actual_restoration_all_ranks": {
+          "passed": true,
+          "detail": [
+            2065,
+            2065,
+            2065,
+            2065
+          ]
+        },
+        "restoration_observed": {
+          "passed": true,
+          "detail": [
+            2065,
+            2065,
+            2065,
+            2065
+          ],
+          "required": true
+        },
+        "prefill_graph_observed": {
+          "passed": true,
+          "detail": {
+            "calls": 9,
+            "used": 0
+          }
+        },
+        "decode_graph_observed": {
+          "passed": true,
+          "detail": {
+            "calls": 128,
+            "used": 128
+          }
+        },
+        "historical_token_accounting": {
+          "passed": true,
+          "detail": null
+        },
+        "physical_storage_reads_observed": {
+          "passed": true,
+          "detail": [
+            13952950272,
+            13940465664,
+            13940293632,
+            13940293632
+          ]
+        }
+      },
+      "errors": [],
+      "accuracy_verified": false,
+      "smoke": false,
+      "notes": "Performance and execution-path checks only; numerical/semantic equivalence unresolved. Small shared-node runs are not benchmark records."
+    },
+    "execution": {
+      "success": true,
+      "accuracy_verified": false
+    },
+    "summary": {
+      "tag": "flat64-ssd-l3-c16",
+      "scene": "ssd",
+      "arm": "composed",
+      "prefix_tokens": 65536,
+      "new_prefill_tokens": 500,
+      "count": 64,
+      "concurrency": 16,
+      "session_count": 16,
+      "rounds": 4,
+      "pilot": false,
+      "wall_start_ns": 5702653622308400,
+      "wall_end_ns": 5702692145150544,
+      "wall_s": 36.441349034,
+      "experiment_wall_s": 38.522842144,
+      "control_barrier_s": 2.081493110000004,
+      "requests_per_s": 1.756246727866403,
+      "output_tokens_per_s": 28.099947645862446,
+      "output_tokens": 1024,
+      "ttft_mean_s": 6.621715668796875,
+      "ttft_p50_s": 6.7704315925,
+      "ttft_p95_s": 11.402483135,
+      "jct_mean_s": 7.208836592234375,
+      "jct_p50_s": 7.3519929865,
+      "jct_p95_s": 11.957012299,
+      "cached_tokens": 4194304,
+      "external_reported_tokens": 4194304,
+      "prompt_min": 66036,
+      "prompt_max": 66036,
+      "recipe_sha256": "648d1ea80d26adb4f88b097ed0952e4174d81cefad03bb0c772135c078976301",
+      "data_sha256": "0aab73a13b514e54a892d984cf35603fc662707d14cc608fd7c034e4707be316",
+      "forced_cpu_restore": false,
+      "hbm_policy": "actual local SSD recovery; flush active HBM before every measured wave",
+      "waves": [
+        {
+          "turn": 1,
+          "count": 16,
+          "wall_s": 12.047254999,
+          "ttft_mean_s": 8.93362142775,
+          "ttft_p95_s": 11.423231056,
+          "cached_tokens": 1048576,
+          "tpot_mean_s": 0.03900274749583333,
+          "tpot_p95_s": 0.04024655246666666,
+          "disk_io_before": {
+            "kind": "cgroup_v1",
+            "text": "259:0 Read 2318336\n259:0 Write 12922880\n259:0 Sync 7524352\n259:0 Async 7716864\n259:0 Discard 0\n259:0 Total 15241216\nTotal 15241216\n",
+            "path": "/sys/fs/cgroup/blkio/system.slice/docker-37587cb0c7c82ec787bbd826806ab0cc4979bfc1a64a90451b2cfb683419d3dd.scope/blkio.throttle.io_service_bytes",
+            "time_ns": 5702653669938903
+          },
+          "disk_io_after": {
+            "kind": "cgroup_v1",
+            "text": "259:0 Read 13955268608\n259:0 Write 28553216\n259:0 Sync 13976104960\n259:0 Async 7716864\n259:0 Discard 0\n259:0 Total 13983821824\nTotal 13983821824\n",
+            "path": "/sys/fs/cgroup/blkio/system.slice/docker-37587cb0c7c82ec787bbd826806ab0cc4979bfc1a64a90451b2cfb683419d3dd.scope/blkio.throttle.io_service_bytes",
+            "time_ns": 5702665737856682
+          }
+        },
+        {
+          "turn": 2,
+          "count": 16,
+          "wall_s": 10.61008232,
+          "ttft_mean_s": 8.313585552375,
+          "ttft_p95_s": 10.019381452,
+          "cached_tokens": 1048576,
+          "tpot_mean_s": 0.03944772344583333,
+          "tpot_p95_s": 0.04531606493333333,
+          "disk_io_before": {
+            "kind": "cgroup_v1",
+            "text": "259:0 Read 13955268608\n259:0 Write 28553216\n259:0 Sync 13976104960\n259:0 Async 7716864\n259:0 Discard 0\n259:0 Total 13983821824\nTotal 13983821824\n",
+            "path": "/sys/fs/cgroup/blkio/system.slice/docker-37587cb0c7c82ec787bbd826806ab0cc4979bfc1a64a90451b2cfb683419d3dd.scope/blkio.throttle.io_service_bytes",
+            "time_ns": 5702666886780221
+          },
+          "disk_io_after": {
+            "kind": "cgroup_v1",
+            "text": "259:0 Read 27895734272\n259:0 Write 28553216\n259:0 Sync 27916570624\n259:0 Async 7716864\n259:0 Discard 0\n259:0 Total 27924287488\nTotal 27924287488\n",
+            "path": "/sys/fs/cgroup/blkio/system.slice/docker-37587cb0c7c82ec787bbd826806ab0cc4979bfc1a64a90451b2cfb683419d3dd.scope/blkio.throttle.io_service_bytes",
+            "time_ns": 5702677517515581
+          }
+        },
+        {
+          "turn": 3,
+          "count": 16,
+          "wall_s": 6.87651267,
+          "ttft_mean_s": 4.6136711773125,
+          "ttft_p95_s": 6.265128291,
+          "cached_tokens": 1048576,
+          "tpot_mean_s": 0.03902969227916667,
+          "tpot_p95_s": 0.040247382533333334,
+          "disk_io_before": {
+            "kind": "cgroup_v1",
+            "text": "259:0 Read 27895734272\n259:0 Write 28553216\n259:0 Sync 27916570624\n259:0 Async 7716864\n259:0 Discard 0\n259:0 Total 27924287488\nTotal 27924287488\n",
+            "path": "/sys/fs/cgroup/blkio/system.slice/docker-37587cb0c7c82ec787bbd826806ab0cc4979bfc1a64a90451b2cfb683419d3dd.scope/blkio.throttle.io_service_bytes",
+            "time_ns": 5702677914971721
+          },
+          "disk_io_after": {
+            "kind": "cgroup_v1",
+            "text": "259:0 Read 41836027904\n259:0 Write 28553216\n259:0 Sync 41856864256\n259:0 Async 7716864\n259:0 Discard 0\n259:0 Total 41864581120\nTotal 41864581120\n",
+            "path": "/sys/fs/cgroup/blkio/system.slice/docker-37587cb0c7c82ec787bbd826806ab0cc4979bfc1a64a90451b2cfb683419d3dd.scope/blkio.throttle.io_service_bytes",
+            "time_ns": 5702684813109085
+          }
+        },
+        {
+          "turn": 4,
+          "count": 16,
+          "wall_s": 6.907499045,
+          "ttft_mean_s": 4.62598451775,
+          "ttft_p95_s": 6.280827116,
+          "cached_tokens": 1048576,
+          "tpot_mean_s": 0.03905739811666667,
+          "tpot_p95_s": 0.040253349333333334,
+          "disk_io_before": {
+            "kind": "cgroup_v1",
+            "text": "259:0 Read 41836027904\n259:0 Write 28553216\n259:0 Sync 41856864256\n259:0 Async 7716864\n259:0 Discard 0\n259:0 Total 41864581120\nTotal 41864581120\n",
+            "path": "/sys/fs/cgroup/blkio/system.slice/docker-37587cb0c7c82ec787bbd826806ab0cc4979bfc1a64a90451b2cfb683419d3dd.scope/blkio.throttle.io_service_bytes",
+            "time_ns": 5702685216398401
+          },
+          "disk_io_after": {
+            "kind": "cgroup_v1",
+            "text": "259:0 Read 55776321536\n259:0 Write 28553216\n259:0 Sync 55797157888\n259:0 Async 7716864\n259:0 Discard 0\n259:0 Total 55804874752\nTotal 55804874752\n",
+            "path": "/sys/fs/cgroup/blkio/system.slice/docker-37587cb0c7c82ec787bbd826806ab0cc4979bfc1a64a90451b2cfb683419d3dd.scope/blkio.throttle.io_service_bytes",
+            "time_ns": 5702692144356574
+          }
+        }
+      ],
+      "input_tokens": 4226304,
+      "new_input_tokens": 32000,
+      "tpot_mean_s": 0.039134390334375,
+      "tpot_p50_s": 0.04021940953333333,
+      "tpot_p95_s": 0.040408746,
+      "first_frame_tokens": [
+        1
+      ],
+      "token_frame_counts": [
+        16
+      ],
+      "input_tokens_per_s": 115975.50892138579,
+      "new_input_tokens_per_s": 878.1233639332015,
+      "continuous_input_tokens_per_s": 109709.0392292941,
+      "continuous_new_input_tokens_per_s": 830.6759890763682,
+      "continuous_output_tokens_per_s": 26.581631650443782
+    },
+    "restored_payload_compression": {
+      "raw_equivalent_bytes": 226432647168,
+      "compressed_payload_bytes": 55454765776,
+      "ratio": 4.083195447666947,
+      "objects_by_kind": {
+        "state": 256,
+        "kv": 262144
+      },
+      "scope": "Same actual restored objects; logical uncompressed bytes from runtime descriptor, not a RAW timing run."
+    }
+  },
+  "flat64-hbm-cpu-offload-c8": {
+    "plan": {
+      "scene": "hbm_cpu_offload",
+      "tag": "flat64-hbm-cpu-offload-c8",
+      "workdir": "/public/home/zedong_liu/scnet-workbench/kvserve-flat-64k-20261126/flat64-hbm-cpu-offload-c8",
+      "role": "kvserve-unified-20261126",
+      "image": "sha256:461f8146292d3ca327f0b44350cbe2f29650783d2fa4b1d9179b21fc8a190ec5",
+      "model": "/public/share/rogon_admin/models/Qwen3.8-Flash-Next-w4a8-slimquant-ngram-int8-mtp",
+      "arm": "lc",
+      "length": 65536,
+      "new_input": 500,
+      "output": 16,
+      "concurrency": 8,
+      "rounds": 4,
+      "job_id": "983290",
+      "nodes": [
+        "f14r2n18"
+      ],
+      "physical_cards": [
+        "4,5,6,7"
+      ],
+      "graph_requested": {
+        "prefill": false,
+        "decode": true
+      },
+      "graph_override": false,
+      "smoke": false,
+      "force_cpu_restore": false,
+      "requests_per_round": 8,
+      "actual_graph_verified": false,
+      "accuracy_verified": false,
+      "env": {
+        "KVOPT_VARIANT": "graph",
+        "KVSERVE_PREFILL_GRAPH": "0",
+        "KVSERVE_JOB_ID": "983290",
+        "KVSERVE_ROLE": "kvserve-unified-20261126",
+        "KVSERVE_PORT": "19188",
+        "KVSERVE_BENEFIT_NODE": "f14r2n18",
+        "KVSERVE_PHYSICAL_CARDS": "4,5,6,7",
+        "KVSERVE_NODE_RANK": "0",
+        "KVSERVE_PREFIX_TOKENS": "65536",
+        "KVSERVE_CONTEXT_LENGTH": "66560",
+        "KVSERVE_PREFILL_BUCKETS": "500 1000 1500 2000 2500 3000 3500 4000 4500 5000",
+        "KVSERVE_COMPARE_CODEC": "lc67",
+        "KVSERVE_QSA_SAFE_SCATTER": "1",
+        "KVSERVE_DEFERRED_INDICES": "0",
+        "KVSERVE_HBM_RUNTIME_CONFIG": "0",
+        "KVSERVE_PROFILE_LAYER_WAIT": "1",
+        "KVSERVE_LC67_HW_QUEUES": "2",
+        "KVSERVE_SCHEDULE_POLICY": "fcfs",
+        "KVSERVE_NATIVE_READERS": "4",
+        "KVSERVE_NATIVE_KV_DEPTH": "4",
+        "KVSERVE_SSD_DEPTH": "2",
+        "KVSERVE_SSD_KV_WIDTH": "32",
+        "KVSERVE_SSD_READERS": "2",
+        "KVSERVE_NUMA_TRANSPORT": "local",
+        "KVSERVE_MC_MASTER_HOST": "10.6.14.38",
+        "KVSERVE_MODEL_PATH": "/public/share/rogon_admin/models/Qwen3.8-Flash-Next-w4a8-slimquant-ngram-int8-mtp",
+        "KVSERVE_CACHE_TIER": "cpu",
+        "KVSERVE_CPU_CACHE_GIB": "16",
+        "KVSERVE_SMOKE": "0",
+        "KVSERVE_LC67_NUMA_TRANSPORT": "local"
+      },
+      "source_manifest_sha256": "d080ab1794f1cd63e285b9b0987c8012b4e29a7ea18579a7dc801ddd773eae67",
+      "commands": {
+        "server": [
+          "bash",
+          "/public/home/zedong_liu/scnet-workbench/kvserve-flat-64k-20261126/flat64-hbm-cpu-offload-c8/start.sh",
+          "/public/home/zedong_liu/scnet-workbench/kvserve-flat-64k-20261126/flat64-hbm-cpu-offload-c8",
+          "ssd",
+          "composed",
+          "8",
+          "flat64-hbm-cpu-offload-c8"
+        ]
+      }
+    },
+    "result": {
+      "scene": "hbm_cpu_offload",
+      "requests": 32,
+      "full_window_output_token_s": 39.99702666478449,
+      "complete_measured_window_s": 12.800951538,
+      "request_window_output_token_s": 40.64407905557441,
+      "client_ttft_mean_s": 2.50837951290625,
+      "client_tpot_mean_s": 0.04107330560208333,
+      "historical_cached_tokens": 2097152,
+      "historical_recomputed_tokens": 0,
+      "actual_new_forward_tokens": 16000,
+      "read_api_activity_union_s": 0.0,
+      "read_payload_bytes": 0,
+      "read_reference": "none; no matched baseline measured",
+      "read_window_is_pure_hardware_time": false,
+      "graph_requested": {
+        "prefill": false,
+        "decode": true
+      },
+      "actual_graph_by_rank0_batch": {
+        "ForwardMode.EXTEND": {
+          "calls": 8,
+          "used": 0
+        },
+        "ForwardMode.DECODE": {
+          "calls": 64,
+          "used": 64
+        }
+      },
+      "graph_fallbacks": {
+        "ForwardMode.EXTEND": 0,
+        "ForwardMode.DECODE": 0
+      },
+      "cpu_capacity": [
+        {
+          "event": "cpu_cache_bound",
+          "rank": 0,
+          "monotonic_ns": 5702993516536277,
+          "thread_id": 113,
+          "rank_local": true,
+          "capacity_bytes": 17179869184,
+          "pinned": true,
+          "ssd_enabled": false,
+          "network_enabled": false
+        },
+        {
+          "event": "cpu_cache_bound",
+          "rank": 1,
+          "monotonic_ns": 5702993399575198,
+          "thread_id": 114,
+          "rank_local": true,
+          "capacity_bytes": 17179869184,
+          "pinned": true,
+          "ssd_enabled": false,
+          "network_enabled": false
+        },
+        {
+          "event": "cpu_cache_bound",
+          "rank": 2,
+          "monotonic_ns": 5702993584856790,
+          "thread_id": 115,
+          "rank_local": true,
+          "capacity_bytes": 17179869184,
+          "pinned": true,
+          "ssd_enabled": false,
+          "network_enabled": false
+        },
+        {
+          "event": "cpu_cache_bound",
+          "rank": 3,
+          "monotonic_ns": 5703004796224049,
+          "thread_id": 116,
+          "rank_local": true,
+          "capacity_bytes": 17179869184,
+          "pinned": true,
+          "ssd_enabled": false,
+          "network_enabled": false
+        }
+      ],
+      "cpu_slot_peak_bytes": [
+        2265055232,
+        2265055232,
+        2265026560,
+        2265026560
+      ],
+      "accuracy_verified": false,
+      "full_window_input_token_s": 165077.7283022318,
+      "full_window_new_input_token_s": 1249.9070832745153,
+      "restoration_calls_by_rank": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "actual_graph_by_rank": {
+        "0": {
+          "prefill": {
+            "calls": 8,
+            "used": 0
+          },
+          "decode": {
+            "calls": 64,
+            "used": 64
+          }
+        },
+        "1": {
+          "prefill": {
+            "calls": 8,
+            "used": 0
+          },
+          "decode": {
+            "calls": 64,
+            "used": 64
+          }
+        },
+        "2": {
+          "prefill": {
+            "calls": 8,
+            "used": 0
+          },
+          "decode": {
+            "calls": 64,
+            "used": 64
+          }
+        },
+        "3": {
+          "prefill": {
+            "calls": 8,
+            "used": 0
+          },
+          "decode": {
+            "calls": 64,
+            "used": 64
+          }
+        }
+      },
+      "graph_disabled_eager_calls": {
+        "ForwardMode.EXTEND": 8,
+        "ForwardMode.DECODE": 0
+      },
+      "smoke": false,
+      "formal_performance_qualified": null,
+      "qualification_errors": []
+    },
+    "qualification": {
+      "passed": true,
+      "checks": {
+        "prefill_graph_rank0": {
+          "passed": true,
+          "detail": {
+            "calls": 8,
+            "used": 0
+          }
+        },
+        "decode_graph_rank0": {
+          "passed": true,
+          "detail": {
+            "calls": 64,
+            "used": 64
+          }
+        },
+        "cpu_only_rank0": {
+          "passed": true,
+          "detail": null
+        },
+        "prefill_graph_rank1": {
+          "passed": true,
+          "detail": {
+            "calls": 8,
+            "used": 0
+          }
+        },
+        "decode_graph_rank1": {
+          "passed": true,
+          "detail": {
+            "calls": 64,
+            "used": 64
+          }
+        },
+        "cpu_only_rank1": {
+          "passed": true,
+          "detail": null
+        },
+        "prefill_graph_rank2": {
+          "passed": true,
+          "detail": {
+            "calls": 8,
+            "used": 0
+          }
+        },
+        "decode_graph_rank2": {
+          "passed": true,
+          "detail": {
+            "calls": 64,
+            "used": 64
+          }
+        },
+        "cpu_only_rank2": {
+          "passed": true,
+          "detail": null
+        },
+        "prefill_graph_rank3": {
+          "passed": true,
+          "detail": {
+            "calls": 8,
+            "used": 0
+          }
+        },
+        "decode_graph_rank3": {
+          "passed": true,
+          "detail": {
+            "calls": 64,
+            "used": 64
+          }
+        },
+        "cpu_only_rank3": {
+          "passed": true,
+          "detail": null
+        },
+        "lc67_bound_all_ranks": {
+          "passed": true,
+          "detail": [
+            "LC67_candidate_parallel_side_LC1663_coherent_opt70_interleaved",
+            "LC67_candidate_parallel_side_LC1663_coherent_opt70_interleaved",
+            "LC67_candidate_parallel_side_LC1663_coherent_opt70_interleaved",
+            "LC67_candidate_parallel_side_LC1663_coherent_opt70_interleaved"
+          ]
+        },
+        "optimized_receive": {
+          "passed": true,
+          "detail": null
+        },
+        "restoration_observed": {
+          "passed": false,
+          "detail": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "required": false
+        },
+        "prefill_graph_observed": {
+          "passed": true,
+          "detail": {
+            "calls": 8,
+            "used": 0
+          }
+        },
+        "decode_graph_observed": {
+          "passed": true,
+          "detail": {
+            "calls": 64,
+            "used": 64
+          }
+        },
+        "historical_token_accounting": {
+          "passed": true,
+          "detail": null
+        }
+      },
+      "errors": [],
+      "accuracy_verified": false,
+      "smoke": false,
+      "notes": "Performance and execution-path checks only; numerical/semantic equivalence unresolved. Small shared-node runs are not benchmark records."
+    },
+    "execution": {
+      "success": true,
+      "accuracy_verified": false
+    },
+    "summary": {
+      "tag": "flat64-hbm-cpu-offload-c8",
+      "scene": "hbm",
+      "arm": "composed",
+      "prefix_tokens": 65536,
+      "new_prefill_tokens": 500,
+      "count": 32,
+      "concurrency": 8,
+      "session_count": 8,
+      "rounds": 4,
+      "pilot": false,
+      "wall_start_ns": 5703117977455953,
+      "wall_end_ns": 5703130778407491,
+      "wall_s": 12.597160813999999,
+      "experiment_wall_s": 12.800951538,
+      "control_barrier_s": 0.20379072400000098,
+      "requests_per_s": 2.5402549409734005,
+      "output_tokens_per_s": 40.64407905557441,
+      "output_tokens": 512,
+      "ttft_mean_s": 2.50837951290625,
+      "ttft_p50_s": 1.3839351585,
+      "ttft_p95_s": 6.013794304,
+      "jct_mean_s": 3.12456293853125,
+      "jct_p50_s": 1.9782287185,
+      "jct_p95_s": 6.609568275,
+      "cached_tokens": 2097152,
+      "external_reported_tokens": 0,
+      "prompt_min": 66036,
+      "prompt_max": 66036,
+      "recipe_sha256": "dd60ebc632b3725064551a97f6f52c5d5b729cee4af0aeb49fce4e619968d24d",
+      "data_sha256": "0aab73a13b514e54a892d984cf35603fc662707d14cc608fd7c034e4707be316",
+      "forced_cpu_restore": false,
+      "hbm_policy": "natural LRU; no flush between warmup and measurement or measured waves",
+      "waves": [
+        {
+          "turn": 1,
+          "count": 8,
+          "wall_s": 6.617482988,
+          "ttft_mean_s": 5.9264344935,
+          "ttft_p95_s": 6.027679886,
+          "cached_tokens": 524288,
+          "tpot_mean_s": 0.04440876616666667,
+          "tpot_p95_s": 0.08030744673333333,
+          "disk_io_before": {
+            "kind": "cgroup_v1",
+            "text": "259:0 Read 73675776\n259:0 Write 13956096\n259:0 Sync 79730688\n259:0 Async 7901184\n259:0 Discard 0\n259:0 Total 87631872\nTotal 87631872\n",
+            "path": "/sys/fs/cgroup/blkio/system.slice/docker-992f4dd9bcaffc69ab15b102ff446eea2c9e56d0e7457805615061cd9de6f90d.scope/blkio.throttle.io_service_bytes",
+            "time_ns": 5703118029745527
+          },
+          "disk_io_after": {
+            "kind": "cgroup_v1",
+            "text": "259:0 Read 73675776\n259:0 Write 13956096\n259:0 Sync 79730688\n259:0 Async 7901184\n259:0 Discard 0\n259:0 Total 87631872\nTotal 87631872\n",
+            "path": "/sys/fs/cgroup/blkio/system.slice/docker-992f4dd9bcaffc69ab15b102ff446eea2c9e56d0e7457805615061cd9de6f90d.scope/blkio.throttle.io_service_bytes",
+            "time_ns": 5703124666747700
+          }
+        },
+        {
+          "turn": 2,
+          "count": 8,
+          "wall_s": 1.991637062,
+          "ttft_mean_s": 1.368784600125,
+          "ttft_p95_s": 1.405466207,
+          "cached_tokens": 524288,
+          "tpot_mean_s": 0.03986050246666667,
+          "tpot_p95_s": 0.04565461293333333,
+          "disk_io_before": {
+            "kind": "cgroup_v1",
+            "text": "259:0 Read 73675776\n259:0 Write 13956096\n259:0 Sync 79730688\n259:0 Async 7901184\n259:0 Discard 0\n259:0 Total 87631872\nTotal 87631872\n",
+            "path": "/sys/fs/cgroup/blkio/system.slice/docker-992f4dd9bcaffc69ab15b102ff446eea2c9e56d0e7457805615061cd9de6f90d.scope/blkio.throttle.io_service_bytes",
+            "time_ns": 5703124690846555
+          },
+          "disk_io_after": {
+            "kind": "cgroup_v1",
+            "text": "259:0 Read 73675776\n259:0 Write 13956096\n259:0 Sync 79730688\n259:0 Async 7901184\n259:0 Discard 0\n259:0 Total 87631872\nTotal 87631872\n",
+            "path": "/sys/fs/cgroup/blkio/system.slice/docker-992f4dd9bcaffc69ab15b102ff446eea2c9e56d0e7457805615061cd9de6f90d.scope/blkio.throttle.io_service_bytes",
+            "time_ns": 5703126703408781
+          }
+        },
+        {
+          "turn": 3,
+          "count": 8,
+          "wall_s": 1.980937947,
+          "ttft_mean_s": 1.355969720375,
+          "ttft_p95_s": 1.391106386,
+          "cached_tokens": 524288,
+          "tpot_mean_s": 0.04001924015,
+          "tpot_p95_s": 0.045166484400000005,
+          "disk_io_before": {
+            "kind": "cgroup_v1",
+            "text": "259:0 Read 73675776\n259:0 Write 13956096\n259:0 Sync 79730688\n259:0 Async 7901184\n259:0 Discard 0\n259:0 Total 87631872\nTotal 87631872\n",
+            "path": "/sys/fs/cgroup/blkio/system.slice/docker-992f4dd9bcaffc69ab15b102ff446eea2c9e56d0e7457805615061cd9de6f90d.scope/blkio.throttle.io_service_bytes",
+            "time_ns": 5703126726882308
+          },
+          "disk_io_after": {
+            "kind": "cgroup_v1",
+            "text": "259:0 Read 73675776\n259:0 Write 13956096\n259:0 Sync 79730688\n259:0 Async 7901184\n259:0 Discard 0\n259:0 Total 87631872\nTotal 87631872\n",
+            "path": "/sys/fs/cgroup/blkio/system.slice/docker-992f4dd9bcaffc69ab15b102ff446eea2c9e56d0e7457805615061cd9de6f90d.scope/blkio.throttle.io_service_bytes",
+            "time_ns": 5703128726808262
+          }
+        },
+        {
+          "turn": 4,
+          "count": 8,
+          "wall_s": 2.007102817,
+          "ttft_mean_s": 1.382329237625,
+          "ttft_p95_s": 1.417774544,
+          "cached_tokens": 524288,
+          "tpot_mean_s": 0.040004713625,
+          "tpot_p95_s": 0.045231306,
+          "disk_io_before": {
+            "kind": "cgroup_v1",
+            "text": "259:0 Read 73675776\n259:0 Write 13956096\n259:0 Sync 79730688\n259:0 Async 7901184\n259:0 Discard 0\n259:0 Total 87631872\nTotal 87631872\n",
+            "path": "/sys/fs/cgroup/blkio/system.slice/docker-992f4dd9bcaffc69ab15b102ff446eea2c9e56d0e7457805615061cd9de6f90d.scope/blkio.throttle.io_service_bytes",
+            "time_ns": 5703128750673844
+          },
+          "disk_io_after": {
+            "kind": "cgroup_v1",
+            "text": "259:0 Read 73675776\n259:0 Write 13956096\n259:0 Sync 79730688\n259:0 Async 7901184\n259:0 Discard 0\n259:0 Total 87631872\nTotal 87631872\n",
+            "path": "/sys/fs/cgroup/blkio/system.slice/docker-992f4dd9bcaffc69ab15b102ff446eea2c9e56d0e7457805615061cd9de6f90d.scope/blkio.throttle.io_service_bytes",
+            "time_ns": 5703130777881425
+          }
+        }
+      ],
+      "input_tokens": 2113152,
+      "new_input_tokens": 16000,
+      "tpot_mean_s": 0.04107330560208333,
+      "tpot_p50_s": 0.039273470133333335,
+      "tpot_p95_s": 0.04565461293333333,
+      "first_frame_tokens": [
+        1
+      ],
+      "token_frame_counts": [
+        16
+      ],
+      "input_tokens_per_s": 167748.27528211946,
+      "new_input_tokens_per_s": 1270.1274704867003,
+      "continuous_input_tokens_per_s": 165077.7283022318,
+      "continuous_new_input_tokens_per_s": 1249.9070832745153,
+      "continuous_output_tokens_per_s": 39.99702666478449
+    },
+    "restored_payload_compression": {
+      "raw_equivalent_bytes": 0,
+      "compressed_payload_bytes": 0,
+      "ratio": null,
+      "objects_by_kind": {},
+      "scope": "Same actual restored objects; logical uncompressed bytes from runtime descriptor, not a RAW timing run."
+    }
+  },
+  "flat64-hbm-cpu-offload-c16": {
+    "plan": {
+      "scene": "hbm_cpu_offload",
+      "tag": "flat64-hbm-cpu-offload-c16",
+      "workdir": "/public/home/zedong_liu/scnet-workbench/kvserve-flat-64k-20261126/flat64-hbm-cpu-offload-c16",
+      "role": "kvserve-unified-20261126",
+      "image": "sha256:461f8146292d3ca327f0b44350cbe2f29650783d2fa4b1d9179b21fc8a190ec5",
+      "model": "/public/share/rogon_admin/models/Qwen3.8-Flash-Next-w4a8-slimquant-ngram-int8-mtp",
+      "arm": "lc",
+      "length": 65536,
+      "new_input": 500,
+      "output": 16,
+      "concurrency": 16,
+      "rounds": 4,
+      "job_id": "983290",
+      "nodes": [
+        "f14r2n18"
+      ],
+      "physical_cards": [
+        "4,5,6,7"
+      ],
+      "graph_requested": {
+        "prefill": false,
+        "decode": true
+      },
+      "graph_override": false,
+      "smoke": false,
+      "force_cpu_restore": false,
+      "requests_per_round": 16,
+      "actual_graph_verified": false,
+      "accuracy_verified": false,
+      "env": {
+        "KVOPT_VARIANT": "graph",
+        "KVSERVE_PREFILL_GRAPH": "0",
+        "KVSERVE_JOB_ID": "983290",
+        "KVSERVE_ROLE": "kvserve-unified-20261126",
+        "KVSERVE_PORT": "19188",
+        "KVSERVE_BENEFIT_NODE": "f14r2n18",
+        "KVSERVE_PHYSICAL_CARDS": "4,5,6,7",
+        "KVSERVE_NODE_RANK": "0",
+        "KVSERVE_PREFIX_TOKENS": "65536",
+        "KVSERVE_CONTEXT_LENGTH": "66560",
+        "KVSERVE_PREFILL_BUCKETS": "500 1000 1500 2000 2500 3000 3500 4000 4500 5000",
+        "KVSERVE_COMPARE_CODEC": "lc67",
+        "KVSERVE_QSA_SAFE_SCATTER": "1",
+        "KVSERVE_DEFERRED_INDICES": "0",
+        "KVSERVE_HBM_RUNTIME_CONFIG": "0",
+        "KVSERVE_PROFILE_LAYER_WAIT": "1",
+        "KVSERVE_LC67_HW_QUEUES": "2",
+        "KVSERVE_SCHEDULE_POLICY": "fcfs",
+        "KVSERVE_NATIVE_READERS": "4",
+        "KVSERVE_NATIVE_KV_DEPTH": "4",
+        "KVSERVE_SSD_DEPTH": "2",
+        "KVSERVE_SSD_KV_WIDTH": "32",
+        "KVSERVE_SSD_READERS": "2",
+        "KVSERVE_NUMA_TRANSPORT": "local",
+        "KVSERVE_MC_MASTER_HOST": "10.6.14.38",
+        "KVSERVE_MODEL_PATH": "/public/share/rogon_admin/models/Qwen3.8-Flash-Next-w4a8-slimquant-ngram-int8-mtp",
+        "KVSERVE_CACHE_TIER": "cpu",
+        "KVSERVE_CPU_CACHE_GIB": "16",
+        "KVSERVE_SMOKE": "0",
+        "KVSERVE_LC67_NUMA_TRANSPORT": "local"
+      },
+      "source_manifest_sha256": "d080ab1794f1cd63e285b9b0987c8012b4e29a7ea18579a7dc801ddd773eae67",
+      "commands": {
+        "server": [
+          "bash",
+          "/public/home/zedong_liu/scnet-workbench/kvserve-flat-64k-20261126/flat64-hbm-cpu-offload-c16/start.sh",
+          "/public/home/zedong_liu/scnet-workbench/kvserve-flat-64k-20261126/flat64-hbm-cpu-offload-c16",
+          "ssd",
+          "composed",
+          "16",
+          "flat64-hbm-cpu-offload-c16"
+        ]
+      }
+    },
+    "result": {
+      "scene": "hbm_cpu_offload",
+      "requests": 64,
+      "full_window_output_token_s": 40.92659051096264,
+      "complete_measured_window_s": 25.02040818,
+      "request_window_output_token_s": 41.26515558788512,
+      "client_ttft_mean_s": 4.217465378,
+      "client_tpot_mean_s": 0.042694357067708334,
+      "historical_cached_tokens": 4194304,
+      "historical_recomputed_tokens": 0,
+      "actual_new_forward_tokens": 32000,
+      "read_api_activity_union_s": 2.445624878,
+      "read_payload_bytes": 54588527764,
+      "read_reference": "none; no matched baseline measured",
+      "read_window_is_pure_hardware_time": false,
+      "graph_requested": {
+        "prefill": false,
+        "decode": true
+      },
+      "actual_graph_by_rank0_batch": {
+        "ForwardMode.EXTEND": {
+          "calls": 12,
+          "used": 0
+        },
+        "ForwardMode.DECODE": {
+          "calls": 128,
+          "used": 128
+        }
+      },
+      "graph_fallbacks": {
+        "ForwardMode.EXTEND": 0,
+        "ForwardMode.DECODE": 0
+      },
+      "cpu_capacity": [
+        {
+          "event": "cpu_cache_bound",
+          "rank": 0,
+          "monotonic_ns": 5703436754570194,
+          "thread_id": 113,
+          "rank_local": true,
+          "capacity_bytes": 17179869184,
+          "pinned": true,
+          "ssd_enabled": false,
+          "network_enabled": false
+        },
+        {
+          "event": "cpu_cache_bound",
+          "rank": 1,
+          "monotonic_ns": 5703436841330537,
+          "thread_id": 114,
+          "rank_local": true,
+          "capacity_bytes": 17179869184,
+          "pinned": true,
+          "ssd_enabled": false,
+          "network_enabled": false
+        },
+        {
+          "event": "cpu_cache_bound",
+          "rank": 2,
+          "monotonic_ns": 5703436817969302,
+          "thread_id": 115,
+          "rank_local": true,
+          "capacity_bytes": 17179869184,
+          "pinned": true,
+          "ssd_enabled": false,
+          "network_enabled": false
+        },
+        {
+          "event": "cpu_cache_bound",
+          "rank": 3,
+          "monotonic_ns": 5703438072774955,
+          "thread_id": 116,
+          "rank_local": true,
+          "capacity_bytes": 17179869184,
+          "pinned": true,
+          "ssd_enabled": false,
+          "network_enabled": false
+        }
+      ],
+      "cpu_slot_peak_bytes": [
+        4530110464,
+        4530110464,
+        4530053120,
+        4530053120
+      ],
+      "accuracy_verified": false,
+      "full_window_input_token_s": 168914.27068637055,
+      "full_window_new_input_token_s": 1278.9559534675825,
+      "restoration_calls_by_rank": [
+        2035,
+        2035,
+        2035,
+        2035
+      ],
+      "actual_graph_by_rank": {
+        "0": {
+          "prefill": {
+            "calls": 12,
+            "used": 0
+          },
+          "decode": {
+            "calls": 128,
+            "used": 128
+          }
+        },
+        "1": {
+          "prefill": {
+            "calls": 12,
+            "used": 0
+          },
+          "decode": {
+            "calls": 128,
+            "used": 128
+          }
+        },
+        "2": {
+          "prefill": {
+            "calls": 12,
+            "used": 0
+          },
+          "decode": {
+            "calls": 128,
+            "used": 128
+          }
+        },
+        "3": {
+          "prefill": {
+            "calls": 12,
+            "used": 0
+          },
+          "decode": {
+            "calls": 128,
+            "used": 128
+          }
+        }
+      },
+      "graph_disabled_eager_calls": {
+        "ForwardMode.EXTEND": 12,
+        "ForwardMode.DECODE": 0
+      },
+      "smoke": false,
+      "formal_performance_qualified": null,
+      "qualification_errors": []
+    },
+    "qualification": {
+      "passed": true,
+      "checks": {
+        "prefill_graph_rank0": {
+          "passed": true,
+          "detail": {
+            "calls": 12,
+            "used": 0
+          }
+        },
+        "decode_graph_rank0": {
+          "passed": true,
+          "detail": {
+            "calls": 128,
+            "used": 128
+          }
+        },
+        "cpu_only_rank0": {
+          "passed": true,
+          "detail": null
+        },
+        "prefill_graph_rank1": {
+          "passed": true,
+          "detail": {
+            "calls": 12,
+            "used": 0
+          }
+        },
+        "decode_graph_rank1": {
+          "passed": true,
+          "detail": {
+            "calls": 128,
+            "used": 128
+          }
+        },
+        "cpu_only_rank1": {
+          "passed": true,
+          "detail": null
+        },
+        "prefill_graph_rank2": {
+          "passed": true,
+          "detail": {
+            "calls": 12,
+            "used": 0
+          }
+        },
+        "decode_graph_rank2": {
+          "passed": true,
+          "detail": {
+            "calls": 128,
+            "used": 128
+          }
+        },
+        "cpu_only_rank2": {
+          "passed": true,
+          "detail": null
+        },
+        "prefill_graph_rank3": {
+          "passed": true,
+          "detail": {
+            "calls": 12,
+            "used": 0
+          }
+        },
+        "decode_graph_rank3": {
+          "passed": true,
+          "detail": {
+            "calls": 128,
+            "used": 128
+          }
+        },
+        "cpu_only_rank3": {
+          "passed": true,
+          "detail": null
+        },
+        "lc67_bound_all_ranks": {
+          "passed": true,
+          "detail": [
+            "LC67_candidate_parallel_side_LC1663_coherent_opt70_interleaved",
+            "LC67_candidate_parallel_side_LC1663_coherent_opt70_interleaved",
+            "LC67_candidate_parallel_side_LC1663_coherent_opt70_interleaved",
+            "LC67_candidate_parallel_side_LC1663_coherent_opt70_interleaved"
+          ]
+        },
+        "optimized_receive": {
+          "passed": true,
+          "detail": null
+        },
+        "restoration_observed": {
+          "passed": true,
+          "detail": [
+            2035,
+            2035,
+            2035,
+            2035
+          ],
+          "required": false
+        },
+        "prefill_graph_observed": {
+          "passed": true,
+          "detail": {
+            "calls": 12,
+            "used": 0
+          }
+        },
+        "decode_graph_observed": {
+          "passed": true,
+          "detail": {
+            "calls": 128,
+            "used": 128
+          }
+        },
+        "historical_token_accounting": {
+          "passed": true,
+          "detail": null
+        }
+      },
+      "errors": [],
+      "accuracy_verified": false,
+      "smoke": false,
+      "notes": "Performance and execution-path checks only; numerical/semantic equivalence unresolved. Small shared-node runs are not benchmark records."
+    },
+    "execution": {
+      "success": true,
+      "accuracy_verified": false
+    },
+    "summary": {
+      "tag": "flat64-hbm-cpu-offload-c16",
+      "scene": "hbm",
+      "arm": "composed",
+      "prefix_tokens": 65536,
+      "new_prefill_tokens": 500,
+      "count": 64,
+      "concurrency": 16,
+      "session_count": 16,
+      "rounds": 4,
+      "pilot": false,
+      "wall_start_ns": 5703599466246485,
+      "wall_end_ns": 5703624486654665,
+      "wall_s": 24.815125144,
+      "experiment_wall_s": 25.02040818,
+      "control_barrier_s": 0.20528303600000086,
+      "requests_per_s": 2.57907222424282,
+      "output_tokens_per_s": 41.26515558788512,
+      "output_tokens": 1024,
+      "ttft_mean_s": 4.217465378,
+      "ttft_p50_s": 3.9361593695000003,
+      "ttft_p95_s": 9.672598904,
+      "jct_mean_s": 4.857977024484375,
+      "jct_p50_s": 4.520635503,
+      "jct_p95_s": 10.254692101,
+      "cached_tokens": 4194304,
+      "external_reported_tokens": 4128768,
+      "prompt_min": 66036,
+      "prompt_max": 66036,
+      "recipe_sha256": "648d1ea80d26adb4f88b097ed0952e4174d81cefad03bb0c772135c078976301",
+      "data_sha256": "0aab73a13b514e54a892d984cf35603fc662707d14cc608fd7c034e4707be316",
+      "forced_cpu_restore": false,
+      "hbm_policy": "natural LRU; no flush between warmup and measurement or measured waves",
+      "waves": [
+        {
+          "turn": 1,
+          "count": 16,
+          "wall_s": 10.340540399,
+          "ttft_mean_s": 7.7226439633125,
+          "ttft_p95_s": 9.705618594,
+          "cached_tokens": 1048576,
+          "tpot_mean_s": 0.0443303230875,
+          "tpot_p95_s": 0.08632918053333333,
+          "disk_io_before": {
+            "kind": "cgroup_v1",
+            "text": "259:2 Read 61440\n259:2 Write 0\n259:2 Sync 61440\n259:2 Async 0\n259:2 Discard 0\n259:2 Total 61440\n259:0 Read 174366720\n259:0 Write 13538304\n259:0 Sync 179909632\n259:0 Async 7995392\n259:0 Discard 0\n259:0 Total 187905024\nTotal 187966464\n",
+            "path": "/sys/fs/cgroup/blkio/system.slice/docker-3f2bcd8686de42aceb48ca590a1cfd5eb2d2c151821075dcd2570cbb0eaa6f74.scope/blkio.throttle.io_service_bytes",
+            "time_ns": 5703599515441176
+          },
+          "disk_io_after": {
+            "kind": "cgroup_v1",
+            "text": "259:2 Read 61440\n259:2 Write 0\n259:2 Sync 61440\n259:2 Async 0\n259:2 Discard 0\n259:2 Total 61440\n259:0 Read 174366720\n259:0 Write 13538304\n259:0 Sync 179909632\n259:0 Async 7995392\n259:0 Discard 0\n259:0 Total 187905024\nTotal 187966464\n",
+            "path": "/sys/fs/cgroup/blkio/system.slice/docker-3f2bcd8686de42aceb48ca590a1cfd5eb2d2c151821075dcd2570cbb0eaa6f74.scope/blkio.throttle.io_service_bytes",
+            "time_ns": 5703609878155525
+          }
+        },
+        {
+          "turn": 2,
+          "count": 16,
+          "wall_s": 5.235621732,
+          "ttft_mean_s": 3.4263975631875,
+          "ttft_p95_s": 4.549360857,
+          "cached_tokens": 1048576,
+          "tpot_mean_s": 0.042349824450000004,
+          "tpot_p95_s": 0.05158701906666666,
+          "disk_io_before": {
+            "kind": "cgroup_v1",
+            "text": "259:2 Read 61440\n259:2 Write 0\n259:2 Sync 61440\n259:2 Async 0\n259:2 Discard 0\n259:2 Total 61440\n259:0 Read 174366720\n259:0 Write 13538304\n259:0 Sync 179909632\n259:0 Async 7995392\n259:0 Discard 0\n259:0 Total 187905024\nTotal 187966464\n",
+            "path": "/sys/fs/cgroup/blkio/system.slice/docker-3f2bcd8686de42aceb48ca590a1cfd5eb2d2c151821075dcd2570cbb0eaa6f74.scope/blkio.throttle.io_service_bytes",
+            "time_ns": 5703609901540460
+          },
+          "disk_io_after": {
+            "kind": "cgroup_v1",
+            "text": "259:2 Read 61440\n259:2 Write 0\n259:2 Sync 61440\n259:2 Async 0\n259:2 Discard 0\n259:2 Total 61440\n259:0 Read 174366720\n259:0 Write 13538304\n259:0 Sync 179909632\n259:0 Async 7995392\n259:0 Discard 0\n259:0 Total 187905024\nTotal 187966464\n",
+            "path": "/sys/fs/cgroup/blkio/system.slice/docker-3f2bcd8686de42aceb48ca590a1cfd5eb2d2c151821075dcd2570cbb0eaa6f74.scope/blkio.throttle.io_service_bytes",
+            "time_ns": 5703615159155998
+          }
+        },
+        {
+          "turn": 3,
+          "count": 16,
+          "wall_s": 4.608445108,
+          "ttft_mean_s": 2.851564045875,
+          "ttft_p95_s": 3.965370126,
+          "cached_tokens": 1048576,
+          "tpot_mean_s": 0.04214725440416667,
+          "tpot_p95_s": 0.051184609799999996,
+          "disk_io_before": {
+            "kind": "cgroup_v1",
+            "text": "259:2 Read 61440\n259:2 Write 0\n259:2 Sync 61440\n259:2 Async 0\n259:2 Discard 0\n259:2 Total 61440\n259:0 Read 174366720\n259:0 Write 13538304\n259:0 Sync 179909632\n259:0 Async 7995392\n259:0 Discard 0\n259:0 Total 187905024\nTotal 187966464\n",
+            "path": "/sys/fs/cgroup/blkio/system.slice/docker-3f2bcd8686de42aceb48ca590a1cfd5eb2d2c151821075dcd2570cbb0eaa6f74.scope/blkio.throttle.io_service_bytes",
+            "time_ns": 5703615183745149
+          },
+          "disk_io_after": {
+            "kind": "cgroup_v1",
+            "text": "259:2 Read 61440\n259:2 Write 0\n259:2 Sync 61440\n259:2 Async 0\n259:2 Discard 0\n259:2 Total 61440\n259:0 Read 174366720\n259:0 Write 13538304\n259:0 Sync 179909632\n259:0 Async 7995392\n259:0 Discard 0\n259:0 Total 187905024\nTotal 187966464\n",
+            "path": "/sys/fs/cgroup/blkio/system.slice/docker-3f2bcd8686de42aceb48ca590a1cfd5eb2d2c151821075dcd2570cbb0eaa6f74.scope/blkio.throttle.io_service_bytes",
+            "time_ns": 5703619811187674
+          }
+        },
+        {
+          "turn": 4,
+          "count": 16,
+          "wall_s": 4.630517905,
+          "ttft_mean_s": 2.869255939625,
+          "ttft_p95_s": 4.049929868,
+          "cached_tokens": 1048576,
+          "tpot_mean_s": 0.04195002632916667,
+          "tpot_p95_s": 0.051062118266666665,
+          "disk_io_before": {
+            "kind": "cgroup_v1",
+            "text": "259:2 Read 61440\n259:2 Write 0\n259:2 Sync 61440\n259:2 Async 0\n259:2 Discard 0\n259:2 Total 61440\n259:0 Read 174366720\n259:0 Write 13538304\n259:0 Sync 179909632\n259:0 Async 7995392\n259:0 Discard 0\n259:0 Total 187905024\nTotal 187966464\n",
+            "path": "/sys/fs/cgroup/blkio/system.slice/docker-3f2bcd8686de42aceb48ca590a1cfd5eb2d2c151821075dcd2570cbb0eaa6f74.scope/blkio.throttle.io_service_bytes",
+            "time_ns": 5703619834676080
+          },
+          "disk_io_after": {
+            "kind": "cgroup_v1",
+            "text": "259:2 Read 61440\n259:2 Write 0\n259:2 Sync 61440\n259:2 Async 0\n259:2 Discard 0\n259:2 Total 61440\n259:0 Read 174366720\n259:0 Write 13538304\n259:0 Sync 179909632\n259:0 Async 7995392\n259:0 Discard 0\n259:0 Total 187905024\nTotal 187966464\n",
+            "path": "/sys/fs/cgroup/blkio/system.slice/docker-3f2bcd8686de42aceb48ca590a1cfd5eb2d2c151821075dcd2570cbb0eaa6f74.scope/blkio.throttle.io_service_bytes",
+            "time_ns": 5703624485888275
+          }
+        }
+      ],
+      "input_tokens": 4226304,
+      "new_input_tokens": 32000,
+      "tpot_mean_s": 0.042694357067708334,
+      "tpot_p50_s": 0.043143318,
+      "tpot_p95_s": 0.051062118266666665,
+      "first_frame_tokens": [
+        1
+      ],
+      "token_frame_counts": [
+        16
+      ],
+      "input_tokens_per_s": 170311.61340009884,
+      "new_input_tokens_per_s": 1289.5361121214098,
+      "continuous_input_tokens_per_s": 168914.27068637055,
+      "continuous_new_input_tokens_per_s": 1278.9559534675825,
+      "continuous_output_tokens_per_s": 40.92659051096264
+    },
+    "restored_payload_compression": {
+      "raw_equivalent_bytes": 222894637056,
+      "compressed_payload_bytes": 54588527764,
+      "ratio": 4.083177293581352,
+      "objects_by_kind": {
+        "kv": 258048,
+        "state": 252
+      },
+      "scope": "Same actual restored objects; logical uncompressed bytes from runtime descriptor, not a RAW timing run."
+    }
+  },
+  "flat64-pd-c8": {
+    "plan": {
+      "scene": "pd",
+      "tag": "flat64-pd-c8-r3",
+      "workdir": "/public/home/zedong_liu/scnet-workbench/kvserve-flat-64k-20261126/flat64-pd-c8-r3",
+      "role": "kvserve-unified-20261126",
+      "image": "sha256:461f8146292d3ca327f0b44350cbe2f29650783d2fa4b1d9179b21fc8a190ec5",
+      "model": "/public/share/rogon_admin/models/Qwen3.8-Flash-Next-w4a8-slimquant-ngram-int8-mtp",
+      "arm": "lc",
+      "length": 65536,
+      "new_input": 500,
+      "pd_prefix": true,
+      "output": 16,
+      "concurrency": 8,
+      "rounds": 4,
+      "job_id": "983290",
+      "nodes": [
+        "f14r2n18",
+        "f14r2n19"
+      ],
+      "physical_cards": [
+        "4,5",
+        "4,5"
+      ],
+      "graph_requested": {
+        "prefill": false,
+        "decode": true
+      },
+      "graph_override": false,
+      "smoke": false,
+      "force_cpu_restore": false,
+      "requests_per_round": 8,
+      "actual_graph_verified": false,
+      "accuracy_verified": false,
+      "env": {
+        "KVOPT_VARIANT": "graph",
+        "KVSERVE_PREFILL_GRAPH": "0",
+        "KVSERVE_JOB_ID": "983290",
+        "KVSERVE_ROLE": "kvserve-unified-20261126",
+        "KVSERVE_PORT": "19278",
+        "KVSERVE_BENEFIT_NODE": "f14r2n18",
+        "KVSERVE_PHYSICAL_CARDS": "4,5",
+        "KVSERVE_NODE_RANK": "0",
+        "KVSERVE_PREFIX_TOKENS": "65536",
+        "KVSERVE_CONTEXT_LENGTH": "66560",
+        "KVSERVE_PREFILL_BUCKETS": "4096 8192 16384 32768",
+        "KVSERVE_COMPARE_CODEC": "lc67",
+        "KVSERVE_QSA_SAFE_SCATTER": "1",
+        "KVSERVE_DEFERRED_INDICES": "0",
+        "KVSERVE_HBM_RUNTIME_CONFIG": "0",
+        "KVSERVE_PROFILE_LAYER_WAIT": "1",
+        "KVSERVE_LC67_HW_QUEUES": "2",
+        "KVSERVE_SCHEDULE_POLICY": "fcfs",
+        "KVSERVE_NATIVE_READERS": "4",
+        "KVSERVE_NATIVE_KV_DEPTH": "4",
+        "KVSERVE_SSD_DEPTH": "2",
+        "KVSERVE_SSD_KV_WIDTH": "32",
+        "KVSERVE_SSD_READERS": "2",
+        "KVSERVE_NUMA_TRANSPORT": "local",
+        "KVSERVE_MC_MASTER_HOST": "10.6.14.38",
+        "KVSERVE_MODEL_PATH": "/public/share/rogon_admin/models/Qwen3.8-Flash-Next-w4a8-slimquant-ngram-int8-mtp",
+        "KVSERVE_CACHE_TIER": "ssd",
+        "QWEN_TEST_DECODE_NORMAL": "1",
+        "QWEN_AUDIT_DECODE_ROUTE": "1",
+        "QWEN_4K_FLUSH_BEFORE_FORWARD": "1",
+        "QWEN_4K_COALESCE_BS": "8",
+        "QWEN_4K_PREFILL_BUDGET": "32768",
+        "QWEN_TEST_DECODE_TOP4": "0",
+        "QWEN_SCHEDULE_QSA_FAST": "0",
+        "QWEN_AUDIT_QSA_ROPE": "0",
+        "QWEN_AUDIT_PREFILL_NORMAL": "0",
+        "QWEN_TUNE_SPARSE_GQA": "1",
+        "QWEN_TUNE_QSA": "qsa4k",
+        "QWEN_TUNE_AR": "aiter-large",
+        "QWEN_MOE_FUSED_INT8": "1",
+        "QWEN_MOE_ROUTE_SORT": "1",
+        "QWEN_PREFILL_MOE_TOP4": "1",
+        "QWEN_4K_MAX_RUNNING": "8",
+        "QWEN_4K_COALESCE": "1",
+        "QWEN_4K_MOE_TRIAL": "4k-shape",
+        "QWEN_4K_COALESCE_DELAY": "75",
+        "QWEN_4K_COALESCE_SETTLE": "25",
+        "QWEN_4K_COALESCE_BURST": "100",
+        "QWEN_SPLIT_DECODE_GRAPH": "1",
+        "QWEN_BENCH_CHUNK": "8192",
+        "QWEN_BENCH_MAX_PREFILL": "32768",
+        "QWEN_BENCH_PREFILL_MEM_FRACTION": "0.85",
+        "QWEN_BENCH_FRAME_MIB": "98",
+        "QWEN_BENCH_PIPELINE": "on",
+        "KVSERVE_PD_PREFILL_IP": "12.6.14.38",
+        "KVSERVE_PD_DECODE_IP": "12.6.14.39",
+        "KVSERVE_PD_PREFILL_URL": "http://12.6.14.38:19278",
+        "KVSERVE_PD_DECODE_URL": "http://12.6.14.39:19279",
+        "KVSERVE_PD_BOOTSTRAP_PORT": "19280",
+        "KVSERVE_PD_DECODE_CARDS": "4,5",
+        "KVSERVE_PD_REQUESTS": "8",
+        "KVSERVE_PD_CONCURRENCY": "8",
+        "KVSERVE_PD_OUTPUT": "16",
+        "KVSERVE_PD_ROUNDS": "4",
+        "QWEN_TUNE_LENGTHS": "65536",
+        "QWEN_BENCH_PROFILE": "mixhq-qsa-frame48",
+        "KVSERVE_RUN_TAG": "flat64-pd-c8-r3",
+        "KVSERVE_PD_PREFIX_HIT": "1",
+        "QWEN_TUNE_DEFER_KV": "1",
+        "KVSERVE_PD_CONTEXT_LENGTH": "66560",
+        "KVSERVE_SMOKE": "0",
+        "KVSERVE_LC67_NUMA_TRANSPORT": "local"
+      },
+      "source_manifest_sha256": "0f32fb7e4ab85cfc88ad03a883e8d0446b478b1577454fd97dece2024c6cc06b",
+      "commands": {
+        "server": [
+          "bash",
+          "/public/home/zedong_liu/scnet-workbench/kvserve-flat-64k-20261126/flat64-pd-c8-r3/worker.sh",
+          "/public/home/zedong_liu/scnet-workbench/kvserve-flat-64k-20261126/flat64-pd-c8-r3",
+          "mixhq-qsa-frame48"
+        ]
+      }
+    },
+    "result": {
+      "scene": "pd",
+      "requests": 32,
+      "outputs": 512,
+      "complete_measured_window_s": 29.906314913,
+      "full_window_output_token_s": 17.120130029040734,
+      "request_wave_wall_s": 29.90750689804554,
+      "client_ttft_mean_s": 6.3513355414375,
+      "client_tpot_mean_s": 0.044229945166666666,
+      "graph_network_evidence": {
+        "evidence-kvserve-unified-flat64-pd-c8-r3-decode": {
+          "prefill_capture_count": 0,
+          "decode_capture_count": 8,
+          "prefill_actual_graph_seen": false,
+          "decode_actual_graph_seen": true,
+          "ib_requested": true,
+          "ib_log_mentions": 19,
+          "network_backend_proven_by_counters": false
+        },
+        "evidence-kvserve-unified-flat64-pd-c8-r3-prefill": {
+          "prefill_capture_count": 0,
+          "decode_capture_count": 8,
+          "prefill_actual_graph_seen": false,
+          "decode_actual_graph_seen": false,
+          "ib_requested": true,
+          "ib_log_mentions": 881,
+          "network_backend_proven_by_counters": false
+        }
+      },
+      "accuracy_verified": false,
+      "notes": "Full window includes inter-wave control gaps after warmups; IB log mentions alone do not prove physical link bandwidth. P/D transmit windows require matching sender traces, not invented disk GET metrics.",
+      "historical_cached_tokens": 2097152,
+      "historical_recomputed_tokens": 0,
+      "new_input_tokens": 16000,
+      "cache_accounting_source": "Prefill response cached_tokens; recomputation inferred from cache misses, not a GPU forward timer.",
+      "full_window_input_token_s": 70659.05666235837,
+      "transmitted_payload_bytes": 5994393624,
+      "transmitted_bytes_by_component": {
+        "kvserve_frame": 5429607448,
+        "gdn_int4": 552093696,
+        "qwen_ple": 11797504,
+        "qwen_qsa_ring": 792576,
+        "other": 102400
+      },
+      "rdma_api_activity_union_s": 0.37221133,
+      "smoke": false,
+      "formal_performance_qualified": null,
+      "qualification_errors": []
+    },
+    "qualification": {
+      "passed": true,
+      "checks": {
+        "request_count": {
+          "passed": true,
+          "detail": 32
+        },
+        "unique_rooms": {
+          "passed": true,
+          "detail": null
+        },
+        "token_counts": {
+          "passed": true,
+          "detail": null
+        },
+        "non_speculative": {
+          "passed": true,
+          "detail": null
+        },
+        "prefill_history_hit": {
+          "passed": true,
+          "detail": [
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536
+          ]
+        },
+        "rdma_each_request": {
+          "passed": true,
+          "detail": null
+        },
+        "rdma_both_ranks": {
+          "passed": true,
+          "detail": null
+        },
+        "rdma_status": {
+          "passed": true,
+          "detail": null
+        },
+        "lc_and_state_wire": {
+          "passed": true,
+          "detail": {
+            "kvserve_frame": 5429607448,
+            "gdn_int4": 552093696,
+            "qwen_ple": 11797504,
+            "qwen_qsa_ring": 792576,
+            "other": 102400
+          }
+        },
+        "lc_each_request_each_rank": {
+          "passed": true,
+          "detail": null
+        },
+        "prefill_graph_observed": {
+          "passed": true,
+          "detail": false
+        },
+        "decode_graph_observed": {
+          "passed": true,
+          "detail": true
+        },
+        "prefill_optimized_body": {
+          "passed": true,
+          "detail": null
+        }
+      },
+      "errors": [],
+      "accuracy_verified": false,
+      "smoke": false,
+      "notes": "Performance and execution-path checks only; numerical/semantic equivalence unresolved. Small shared-node runs are not benchmark records."
+    },
+    "execution": {
+      "success": true,
+      "accuracy_verified": false
+    },
+    "waves": [
+      {
+        "event": "summary",
+        "index": 1,
+        "warmup": false,
+        "concurrency": 8,
+        "input_length": 66036,
+        "rooms": [
+          735512568424040830,
+          735512568424042878,
+          735512568424044926,
+          735512568424046974,
+          735512568424049022,
+          735512568424051070,
+          735512568424053118,
+          735512568424055166
+        ],
+        "requests": 8,
+        "output_tokens": 128,
+        "jct_s": 18.517723694443703,
+        "output_tok_s": 6.912296679229898,
+        "prefill_cached_tokens": 524288,
+        "ttft_p50_ms": 17198.54148,
+        "tpot_p50_ms": 72.77279276666667
+      },
+      {
+        "event": "summary",
+        "index": 2,
+        "warmup": false,
+        "concurrency": 8,
+        "input_length": 66036,
+        "rooms": [
+          735512568428235134,
+          735512568428237182,
+          735512568428239230,
+          735512568428241278,
+          735512568428243326,
+          735512568428245374,
+          735512568428247422,
+          735512568428249470
+        ],
+        "requests": 8,
+        "output_tokens": 128,
+        "jct_s": 2.1112891603261232,
+        "output_tok_s": 60.62646576569753,
+        "prefill_cached_tokens": 524288,
+        "ttft_p50_ms": 1189.4890275,
+        "tpot_p50_ms": 37.1610273
+      },
+      {
+        "event": "summary",
+        "index": 3,
+        "warmup": false,
+        "concurrency": 8,
+        "input_length": 66036,
+        "rooms": [
+          735512568432429438,
+          735512568432431486,
+          735512568432433534,
+          735512568432435582,
+          735512568432437630,
+          735512568432439678,
+          735512568432441726,
+          735512568432443774
+        ],
+        "requests": 8,
+        "output_tokens": 128,
+        "jct_s": 4.806247718632221,
+        "output_tok_s": 26.632002238208955,
+        "prefill_cached_tokens": 524288,
+        "ttft_p50_ms": 4043.0876710000002,
+        "tpot_p50_ms": 37.9978016
+      },
+      {
+        "event": "summary",
+        "index": 4,
+        "warmup": false,
+        "concurrency": 8,
+        "input_length": 66036,
+        "rooms": [
+          735512568436623742,
+          735512568436625790,
+          735512568436627838,
+          735512568436629886,
+          735512568436631934,
+          735512568436633982,
+          735512568436636030,
+          735512568436638078
+        ],
+        "requests": 8,
+        "output_tokens": 128,
+        "jct_s": 4.472246324643493,
+        "output_tok_s": 28.620963763708517,
+        "prefill_cached_tokens": 524288,
+        "ttft_p50_ms": 3704.4443375,
+        "tpot_p50_ms": 37.32102903333333
+      }
+    ],
+    "input_manifest": {
+      "event": "prompt_fingerprint",
+      "input_length": 65536,
+      "new_input": 500,
+      "requests": 8,
+      "recipe": [
+        {
+          "turn": 0,
+          "session": 0,
+          "input_tokens": 65536,
+          "input_ids_le32_sha256": "a0545dafbaea7571ce5e62328cf4b657602ebe94eba05829f85a233814efe346"
+        },
+        {
+          "turn": 0,
+          "session": 1,
+          "input_tokens": 65536,
+          "input_ids_le32_sha256": "41aab91122ab5e33b57ea8c512127886f34ffa97e75dddc471630bba18e9958d"
+        },
+        {
+          "turn": 0,
+          "session": 2,
+          "input_tokens": 65536,
+          "input_ids_le32_sha256": "7b4fad045bff1e14e47b852d3e3242b66a892254875ab6bcdccfd9f2b6a58100"
+        },
+        {
+          "turn": 0,
+          "session": 3,
+          "input_tokens": 65536,
+          "input_ids_le32_sha256": "3065e6e1d50a3c7392d791e08fac6da253f69b2eba124a711af39ed4d1f32672"
+        },
+        {
+          "turn": 0,
+          "session": 4,
+          "input_tokens": 65536,
+          "input_ids_le32_sha256": "7c41c8ab0234d8d9b235fe7a93af1719ccdede8e3223bbdeff522d16b3ab13dd"
+        },
+        {
+          "turn": 0,
+          "session": 5,
+          "input_tokens": 65536,
+          "input_ids_le32_sha256": "13530303756867bdd3007e797f396cde822955b5989254c27189b6b0ae94cd1e"
+        },
+        {
+          "turn": 0,
+          "session": 6,
+          "input_tokens": 65536,
+          "input_ids_le32_sha256": "44c3cf5e0b0504127015b59d375390a374fadf9fd5052072df0a21f3bc34f00f"
+        },
+        {
+          "turn": 0,
+          "session": 7,
+          "input_tokens": 65536,
+          "input_ids_le32_sha256": "dc11b10567679239696cc4e69fee57c13ddb1303a348c2492e840c92d851164d"
+        },
+        {
+          "turn": 1,
+          "session": 0,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "0c7d5d759ea68fcf29aeee0fa8166e4585d4da58110e4c9cdf4e57731940d490"
+        },
+        {
+          "turn": 1,
+          "session": 1,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "1e079229afef0a008aeff79eff7e8ebb6c3ddcc7de213bed0b34191b7f695483"
+        },
+        {
+          "turn": 1,
+          "session": 2,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "7a3fe2446b95111b9e871a8ac17c45dabdd185baafbddd2c1bfbf99ec5db51c7"
+        },
+        {
+          "turn": 1,
+          "session": 3,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "06118378080672be734664890a2d43a1313a670985a5aa9b455f136cdbe7fa21"
+        },
+        {
+          "turn": 1,
+          "session": 4,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "b82ab6d0a62b0a4b33448c0e4331c7b0f1888419565fdf451877b497d3c1df41"
+        },
+        {
+          "turn": 1,
+          "session": 5,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "21ac186a48f1a53edd70245af5a9eddd862753f350d88ab62090db3445e1ac46"
+        },
+        {
+          "turn": 1,
+          "session": 6,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "2716ed44f4b912b9909fdec62d71beef047d98581e237f1513815df1f114266e"
+        },
+        {
+          "turn": 1,
+          "session": 7,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "36a0460e1983687167511670e349e54ebded5f9c02131c70d8b7fe8038cccb7c"
+        },
+        {
+          "turn": 2,
+          "session": 0,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "4eadbe2624333ff0d93e6538dbf499cbb65bbd5c834c3af8ac231ccbc5a015c3"
+        },
+        {
+          "turn": 2,
+          "session": 1,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "1634bb3aa86c6d6855a0590e903319843ca6a35ca8c5181cf32377ba35d151aa"
+        },
+        {
+          "turn": 2,
+          "session": 2,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "db563c409ab69520808595b2e008da0b6602c89de6ded0cc2cf24f7cfe20e93a"
+        },
+        {
+          "turn": 2,
+          "session": 3,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "f0c048e9ffb7feeea69e231faa5ab395496b0c1b795ae8a0bdf87c9fb0c9de24"
+        },
+        {
+          "turn": 2,
+          "session": 4,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "c30c170a4ada171f956e7ce553eccb036787be851cd880e2b0a18edab7950023"
+        },
+        {
+          "turn": 2,
+          "session": 5,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "3beed8288dc39007b9c266598cbe151775d8371377879990142aa478d32f3213"
+        },
+        {
+          "turn": 2,
+          "session": 6,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "213734ba375a7acb01c2fa92404e97d21ebd3b2277f1b1b14f74bcb73d208f0b"
+        },
+        {
+          "turn": 2,
+          "session": 7,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "66daa86113bf3cd1dd3b62ca9903a25433ba3950629b204d0691a7ff0aa14c39"
+        },
+        {
+          "turn": 3,
+          "session": 0,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "e2957a9add8e0e96ca014534753db40f2f25e2c53f7599e33412c07c0c5d5002"
+        },
+        {
+          "turn": 3,
+          "session": 1,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "93c4a5de1b6227bca7a9187330e9959220a01abb2c094fbb73d85025d1535e7c"
+        },
+        {
+          "turn": 3,
+          "session": 2,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "862386713b4619af327fd465334c46ec95a11bd947d3197902b8cb8a02b598ce"
+        },
+        {
+          "turn": 3,
+          "session": 3,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "7ea168b659ffcfd3ba636955817a2368d976ba3205ef413c58b930d0e036a75a"
+        },
+        {
+          "turn": 3,
+          "session": 4,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "33ad7d050ee2c5f4abd2493c36ecef9f7ab6db3e4f27fe9cfd6ca308a6504c37"
+        },
+        {
+          "turn": 3,
+          "session": 5,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "eedc153a41f54f92baca3174c16120f11d07945e076fbd153eaec19159278e5d"
+        },
+        {
+          "turn": 3,
+          "session": 6,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "41dcfe9c1e52c9bf8148eeda5e3b70408669502603830b4e12084e7fd337b21c"
+        },
+        {
+          "turn": 3,
+          "session": 7,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "7a34137c148d8331c3abb8b8a2e3de2be397115a38fc4591e4696867fbd0bb07"
+        },
+        {
+          "turn": 4,
+          "session": 0,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "962ae8879bc9402171700d1789c93b13fd04fae60cb69f8971ae3b40fab752c7"
+        },
+        {
+          "turn": 4,
+          "session": 1,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "4c0b07df6f8dd55658a1c364bea8667aad0325db5f8654c06b42eda98669d578"
+        },
+        {
+          "turn": 4,
+          "session": 2,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "52716ff7468427915efe7a62b4086de64d0db42e9e534842a4e18b4875891229"
+        },
+        {
+          "turn": 4,
+          "session": 3,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "9a0cc70707e885e0790954e0fadc9f8b4086003e334281d2fab0d5fff859abcb"
+        },
+        {
+          "turn": 4,
+          "session": 4,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "f4cb6a8ddf9aee19500fbb994fd3acf2a8672274dbc6e0bc340b1dd44de6c8c5"
+        },
+        {
+          "turn": 4,
+          "session": 5,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "92821e42ad0d995ebc9e6ecf919e16f03c7aff18b48fe3a2c5ddf2dfe155cd8d"
+        },
+        {
+          "turn": 4,
+          "session": 6,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "ca44ca8f65d001e0d6d86aa5d09d4f2604e719c664a82b2684eda6b6b734bbe8"
+        },
+        {
+          "turn": 4,
+          "session": 7,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "c49c271ff2466992023fd34e6a44e6b8613b470aeb9a19895e20ae5075b405e4"
+        }
+      ],
+      "digest": "dd60ebc632b3725064551a97f6f52c5d5b729cee4af0aeb49fce4e619968d24d",
+      "data_sha256": "0aab73a13b514e54a892d984cf35603fc662707d14cc608fd7c034e4707be316"
+    }
+  },
+  "flat64-pd-c16": {
+    "plan": {
+      "scene": "pd",
+      "tag": "flat64-pd-c16-r3",
+      "workdir": "/public/home/zedong_liu/scnet-workbench/kvserve-flat-64k-20261126/flat64-pd-c16-r3",
+      "role": "kvserve-unified-20261126",
+      "image": "sha256:461f8146292d3ca327f0b44350cbe2f29650783d2fa4b1d9179b21fc8a190ec5",
+      "model": "/public/share/rogon_admin/models/Qwen3.8-Flash-Next-w4a8-slimquant-ngram-int8-mtp",
+      "arm": "lc",
+      "length": 65536,
+      "new_input": 500,
+      "pd_prefix": true,
+      "output": 16,
+      "concurrency": 16,
+      "rounds": 4,
+      "job_id": "983290",
+      "nodes": [
+        "f14r2n18",
+        "f14r2n19"
+      ],
+      "physical_cards": [
+        "4,5",
+        "4,5"
+      ],
+      "graph_requested": {
+        "prefill": false,
+        "decode": true
+      },
+      "graph_override": false,
+      "smoke": false,
+      "force_cpu_restore": false,
+      "requests_per_round": 16,
+      "actual_graph_verified": false,
+      "accuracy_verified": false,
+      "env": {
+        "KVOPT_VARIANT": "graph",
+        "KVSERVE_PREFILL_GRAPH": "0",
+        "KVSERVE_JOB_ID": "983290",
+        "KVSERVE_ROLE": "kvserve-unified-20261126",
+        "KVSERVE_PORT": "19278",
+        "KVSERVE_BENEFIT_NODE": "f14r2n18",
+        "KVSERVE_PHYSICAL_CARDS": "4,5",
+        "KVSERVE_NODE_RANK": "0",
+        "KVSERVE_PREFIX_TOKENS": "65536",
+        "KVSERVE_CONTEXT_LENGTH": "66560",
+        "KVSERVE_PREFILL_BUCKETS": "4096 8192 16384 32768",
+        "KVSERVE_COMPARE_CODEC": "lc67",
+        "KVSERVE_QSA_SAFE_SCATTER": "1",
+        "KVSERVE_DEFERRED_INDICES": "0",
+        "KVSERVE_HBM_RUNTIME_CONFIG": "0",
+        "KVSERVE_PROFILE_LAYER_WAIT": "1",
+        "KVSERVE_LC67_HW_QUEUES": "2",
+        "KVSERVE_SCHEDULE_POLICY": "fcfs",
+        "KVSERVE_NATIVE_READERS": "4",
+        "KVSERVE_NATIVE_KV_DEPTH": "4",
+        "KVSERVE_SSD_DEPTH": "2",
+        "KVSERVE_SSD_KV_WIDTH": "32",
+        "KVSERVE_SSD_READERS": "2",
+        "KVSERVE_NUMA_TRANSPORT": "local",
+        "KVSERVE_MC_MASTER_HOST": "10.6.14.38",
+        "KVSERVE_MODEL_PATH": "/public/share/rogon_admin/models/Qwen3.8-Flash-Next-w4a8-slimquant-ngram-int8-mtp",
+        "KVSERVE_CACHE_TIER": "ssd",
+        "QWEN_TEST_DECODE_NORMAL": "1",
+        "QWEN_AUDIT_DECODE_ROUTE": "1",
+        "QWEN_4K_FLUSH_BEFORE_FORWARD": "1",
+        "QWEN_4K_COALESCE_BS": "8",
+        "QWEN_4K_PREFILL_BUDGET": "32768",
+        "QWEN_TEST_DECODE_TOP4": "0",
+        "QWEN_SCHEDULE_QSA_FAST": "0",
+        "QWEN_AUDIT_QSA_ROPE": "0",
+        "QWEN_AUDIT_PREFILL_NORMAL": "0",
+        "QWEN_TUNE_SPARSE_GQA": "1",
+        "QWEN_TUNE_QSA": "qsa4k",
+        "QWEN_TUNE_AR": "aiter-large",
+        "QWEN_MOE_FUSED_INT8": "1",
+        "QWEN_MOE_ROUTE_SORT": "1",
+        "QWEN_PREFILL_MOE_TOP4": "1",
+        "QWEN_4K_MAX_RUNNING": "16",
+        "QWEN_4K_COALESCE": "1",
+        "QWEN_4K_MOE_TRIAL": "4k-shape",
+        "QWEN_4K_COALESCE_DELAY": "75",
+        "QWEN_4K_COALESCE_SETTLE": "25",
+        "QWEN_4K_COALESCE_BURST": "100",
+        "QWEN_SPLIT_DECODE_GRAPH": "1",
+        "QWEN_BENCH_CHUNK": "8192",
+        "QWEN_BENCH_MAX_PREFILL": "32768",
+        "QWEN_BENCH_PREFILL_MEM_FRACTION": "0.85",
+        "QWEN_BENCH_FRAME_MIB": "98",
+        "QWEN_BENCH_PIPELINE": "on",
+        "KVSERVE_PD_PREFILL_IP": "12.6.14.38",
+        "KVSERVE_PD_DECODE_IP": "12.6.14.39",
+        "KVSERVE_PD_PREFILL_URL": "http://12.6.14.38:19278",
+        "KVSERVE_PD_DECODE_URL": "http://12.6.14.39:19279",
+        "KVSERVE_PD_BOOTSTRAP_PORT": "19280",
+        "KVSERVE_PD_DECODE_CARDS": "4,5",
+        "KVSERVE_PD_REQUESTS": "16",
+        "KVSERVE_PD_CONCURRENCY": "16",
+        "KVSERVE_PD_OUTPUT": "16",
+        "KVSERVE_PD_ROUNDS": "4",
+        "QWEN_TUNE_LENGTHS": "65536",
+        "QWEN_BENCH_PROFILE": "mixhq-qsa-frame48",
+        "KVSERVE_RUN_TAG": "flat64-pd-c16-r3",
+        "KVSERVE_PD_PREFIX_HIT": "1",
+        "QWEN_TUNE_DEFER_KV": "1",
+        "KVSERVE_PD_CONTEXT_LENGTH": "66560",
+        "KVSERVE_SMOKE": "0",
+        "KVSERVE_LC67_NUMA_TRANSPORT": "local"
+      },
+      "source_manifest_sha256": "0f32fb7e4ab85cfc88ad03a883e8d0446b478b1577454fd97dece2024c6cc06b",
+      "commands": {
+        "server": [
+          "bash",
+          "/public/home/zedong_liu/scnet-workbench/kvserve-flat-64k-20261126/flat64-pd-c16-r3/worker.sh",
+          "/public/home/zedong_liu/scnet-workbench/kvserve-flat-64k-20261126/flat64-pd-c16-r3",
+          "mixhq-qsa-frame48"
+        ]
+      }
+    },
+    "result": {
+      "scene": "pd",
+      "requests": 64,
+      "outputs": 1024,
+      "complete_measured_window_s": 31.89288664,
+      "full_window_output_token_s": 32.107473103914685,
+      "request_wave_wall_s": 31.894277656450868,
+      "client_ttft_mean_s": 6.52960062325,
+      "client_tpot_mean_s": 0.042892238671875,
+      "graph_network_evidence": {
+        "evidence-kvserve-unified-flat64-pd-c16-r3-decode": {
+          "prefill_capture_count": 0,
+          "decode_capture_count": 12,
+          "prefill_actual_graph_seen": false,
+          "decode_actual_graph_seen": true,
+          "ib_requested": true,
+          "ib_log_mentions": 19,
+          "network_backend_proven_by_counters": false
+        },
+        "evidence-kvserve-unified-flat64-pd-c16-r3-prefill": {
+          "prefill_capture_count": 0,
+          "decode_capture_count": 12,
+          "prefill_actual_graph_seen": false,
+          "decode_actual_graph_seen": false,
+          "ib_requested": true,
+          "ib_log_mentions": 1745,
+          "network_backend_proven_by_counters": false
+        }
+      },
+      "accuracy_verified": false,
+      "notes": "Full window includes inter-wave control gaps after warmups; IB log mentions alone do not prove physical link bandwidth. P/D transmit windows require matching sender traces, not invented disk GET metrics.",
+      "historical_cached_tokens": 4194304,
+      "historical_recomputed_tokens": 0,
+      "new_input_tokens": 32000,
+      "cache_accounting_source": "Prefill response cached_tokens; recomputation inferred from cache misses, not a GPU forward timer.",
+      "full_window_input_token_s": 132515.56836813188,
+      "transmitted_payload_bytes": 11988320013,
+      "transmitted_bytes_by_component": {
+        "kvserve_frame": 10858747661,
+        "gdn_int4": 1104187392,
+        "qwen_ple": 23595008,
+        "qwen_qsa_ring": 1585152,
+        "other": 204800
+      },
+      "rdma_api_activity_union_s": 0.716805183,
+      "smoke": false,
+      "formal_performance_qualified": null,
+      "qualification_errors": []
+    },
+    "qualification": {
+      "passed": true,
+      "checks": {
+        "request_count": {
+          "passed": true,
+          "detail": 64
+        },
+        "unique_rooms": {
+          "passed": true,
+          "detail": null
+        },
+        "token_counts": {
+          "passed": true,
+          "detail": null
+        },
+        "non_speculative": {
+          "passed": true,
+          "detail": null
+        },
+        "prefill_history_hit": {
+          "passed": true,
+          "detail": [
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536
+          ]
+        },
+        "rdma_each_request": {
+          "passed": true,
+          "detail": null
+        },
+        "rdma_both_ranks": {
+          "passed": true,
+          "detail": null
+        },
+        "rdma_status": {
+          "passed": true,
+          "detail": null
+        },
+        "lc_and_state_wire": {
+          "passed": true,
+          "detail": {
+            "kvserve_frame": 10858747661,
+            "gdn_int4": 1104187392,
+            "qwen_ple": 23595008,
+            "qwen_qsa_ring": 1585152,
+            "other": 204800
+          }
+        },
+        "lc_each_request_each_rank": {
+          "passed": true,
+          "detail": null
+        },
+        "prefill_graph_observed": {
+          "passed": true,
+          "detail": false
+        },
+        "decode_graph_observed": {
+          "passed": true,
+          "detail": true
+        },
+        "prefill_optimized_body": {
+          "passed": true,
+          "detail": null
+        }
+      },
+      "errors": [],
+      "accuracy_verified": false,
+      "smoke": false,
+      "notes": "Performance and execution-path checks only; numerical/semantic equivalence unresolved. Small shared-node runs are not benchmark records."
+    },
+    "execution": {
+      "success": true,
+      "accuracy_verified": false
+    },
+    "waves": [
+      {
+        "event": "summary",
+        "index": 1,
+        "warmup": false,
+        "concurrency": 16,
+        "input_length": 66036,
+        "rooms": [
+          735512759269067134,
+          735512759269069182,
+          735512759269071230,
+          735512759269073278,
+          735512759269075326,
+          735512759269077374,
+          735512759269079422,
+          735512759269081470,
+          735512759269083518,
+          735512759269085566,
+          735512759269087614,
+          735512759269089662,
+          735512759269091710,
+          735512759269093758,
+          735512759269095806,
+          735512759269097854
+        ],
+        "requests": 16,
+        "output_tokens": 256,
+        "jct_s": 20.862740858457983,
+        "output_tok_s": 12.270679185290978,
+        "prefill_cached_tokens": 1048576,
+        "ttft_p50_ms": 19831.9040865,
+        "tpot_p50_ms": 40.242748266666666
+      },
+      {
+        "event": "summary",
+        "index": 2,
+        "warmup": false,
+        "concurrency": 16,
+        "input_length": 66036,
+        "rooms": [
+          735512759273261438,
+          735512759273263486,
+          735512759273265534,
+          735512759273267582,
+          735512759273269630,
+          735512759273271678,
+          735512759273273726,
+          735512759273275774,
+          735512759273277822,
+          735512759273279870,
+          735512759273281918,
+          735512759273283966,
+          735512759273286014,
+          735512759273288062,
+          735512759273290110,
+          735512759273292158
+        ],
+        "requests": 16,
+        "output_tokens": 256,
+        "jct_s": 3.866725414991379,
+        "output_tok_s": 66.2058906503892,
+        "prefill_cached_tokens": 1048576,
+        "ttft_p50_ms": 2939.735944,
+        "tpot_p50_ms": 42.68054923333334
+      },
+      {
+        "event": "summary",
+        "index": 3,
+        "warmup": false,
+        "concurrency": 16,
+        "input_length": 66036,
+        "rooms": [
+          735512759277455742,
+          735512759277457790,
+          735512759277459838,
+          735512759277461886,
+          735512759277463934,
+          735512759277465982,
+          735512759277468030,
+          735512759277470078,
+          735512759277472126,
+          735512759277474174,
+          735512759277476222,
+          735512759277478270,
+          735512759277480318,
+          735512759277482366,
+          735512759277484414,
+          735512759277486462
+        ],
+        "requests": 16,
+        "output_tokens": 256,
+        "jct_s": 3.5818604407832026,
+        "output_tok_s": 71.47123798715718,
+        "prefill_cached_tokens": 1048576,
+        "ttft_p50_ms": 2599.4295165000003,
+        "tpot_p50_ms": 42.94527673333333
+      },
+      {
+        "event": "summary",
+        "index": 4,
+        "warmup": false,
+        "concurrency": 16,
+        "input_length": 66036,
+        "rooms": [
+          735512759281650046,
+          735512759281652094,
+          735512759281654142,
+          735512759281656190,
+          735512759281658238,
+          735512759281660286,
+          735512759281662334,
+          735512759281664382,
+          735512759281666430,
+          735512759281668478,
+          735512759281670526,
+          735512759281672574,
+          735512759281674622,
+          735512759281676670,
+          735512759281678718,
+          735512759281680766
+        ],
+        "requests": 16,
+        "output_tokens": 256,
+        "jct_s": 3.5829509422183037,
+        "output_tok_s": 71.4494851111479,
+        "prefill_cached_tokens": 1048576,
+        "ttft_p50_ms": 2627.1818825,
+        "tpot_p50_ms": 42.3630242
+      }
+    ],
+    "input_manifest": {
+      "event": "prompt_fingerprint",
+      "input_length": 65536,
+      "new_input": 500,
+      "requests": 16,
+      "recipe": [
+        {
+          "turn": 0,
+          "session": 0,
+          "input_tokens": 65536,
+          "input_ids_le32_sha256": "a0545dafbaea7571ce5e62328cf4b657602ebe94eba05829f85a233814efe346"
+        },
+        {
+          "turn": 0,
+          "session": 1,
+          "input_tokens": 65536,
+          "input_ids_le32_sha256": "41aab91122ab5e33b57ea8c512127886f34ffa97e75dddc471630bba18e9958d"
+        },
+        {
+          "turn": 0,
+          "session": 2,
+          "input_tokens": 65536,
+          "input_ids_le32_sha256": "7b4fad045bff1e14e47b852d3e3242b66a892254875ab6bcdccfd9f2b6a58100"
+        },
+        {
+          "turn": 0,
+          "session": 3,
+          "input_tokens": 65536,
+          "input_ids_le32_sha256": "3065e6e1d50a3c7392d791e08fac6da253f69b2eba124a711af39ed4d1f32672"
+        },
+        {
+          "turn": 0,
+          "session": 4,
+          "input_tokens": 65536,
+          "input_ids_le32_sha256": "7c41c8ab0234d8d9b235fe7a93af1719ccdede8e3223bbdeff522d16b3ab13dd"
+        },
+        {
+          "turn": 0,
+          "session": 5,
+          "input_tokens": 65536,
+          "input_ids_le32_sha256": "13530303756867bdd3007e797f396cde822955b5989254c27189b6b0ae94cd1e"
+        },
+        {
+          "turn": 0,
+          "session": 6,
+          "input_tokens": 65536,
+          "input_ids_le32_sha256": "44c3cf5e0b0504127015b59d375390a374fadf9fd5052072df0a21f3bc34f00f"
+        },
+        {
+          "turn": 0,
+          "session": 7,
+          "input_tokens": 65536,
+          "input_ids_le32_sha256": "dc11b10567679239696cc4e69fee57c13ddb1303a348c2492e840c92d851164d"
+        },
+        {
+          "turn": 0,
+          "session": 8,
+          "input_tokens": 65536,
+          "input_ids_le32_sha256": "8b5456a351e685720a7467172e1e27e66b0a64974e5e544650f4cd7522f29203"
+        },
+        {
+          "turn": 0,
+          "session": 9,
+          "input_tokens": 65536,
+          "input_ids_le32_sha256": "203c5371dd8699c1e5baad8ed9bf619c43b415802d09a56e851ac6b1389724f8"
+        },
+        {
+          "turn": 0,
+          "session": 10,
+          "input_tokens": 65536,
+          "input_ids_le32_sha256": "a03b532ff16b476a82b7f403fdab47887bd7b065b59ce85f1d455cc84f774622"
+        },
+        {
+          "turn": 0,
+          "session": 11,
+          "input_tokens": 65536,
+          "input_ids_le32_sha256": "e6ef7364a6813e93e0808c2ee16e3cd20903df09e89fdfba959dd6d5376c1af7"
+        },
+        {
+          "turn": 0,
+          "session": 12,
+          "input_tokens": 65536,
+          "input_ids_le32_sha256": "5c363e363f98dc3579a2030abebce67e9fd8d9474d7a875e9f215114d995d1cd"
+        },
+        {
+          "turn": 0,
+          "session": 13,
+          "input_tokens": 65536,
+          "input_ids_le32_sha256": "e33eba830bf236a177bb8e12da575f581cef4637d8fc05928ba479f197250367"
+        },
+        {
+          "turn": 0,
+          "session": 14,
+          "input_tokens": 65536,
+          "input_ids_le32_sha256": "5b737c1fa62a87def23018f69e7f4968edee8dac488bc799b0744e505ad49eef"
+        },
+        {
+          "turn": 0,
+          "session": 15,
+          "input_tokens": 65536,
+          "input_ids_le32_sha256": "f71398602a5027a252aa60fb3b87968242a366e0b6e837d1acede1cce759da3e"
+        },
+        {
+          "turn": 1,
+          "session": 0,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "0c7d5d759ea68fcf29aeee0fa8166e4585d4da58110e4c9cdf4e57731940d490"
+        },
+        {
+          "turn": 1,
+          "session": 1,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "1e079229afef0a008aeff79eff7e8ebb6c3ddcc7de213bed0b34191b7f695483"
+        },
+        {
+          "turn": 1,
+          "session": 2,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "7a3fe2446b95111b9e871a8ac17c45dabdd185baafbddd2c1bfbf99ec5db51c7"
+        },
+        {
+          "turn": 1,
+          "session": 3,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "06118378080672be734664890a2d43a1313a670985a5aa9b455f136cdbe7fa21"
+        },
+        {
+          "turn": 1,
+          "session": 4,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "b82ab6d0a62b0a4b33448c0e4331c7b0f1888419565fdf451877b497d3c1df41"
+        },
+        {
+          "turn": 1,
+          "session": 5,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "21ac186a48f1a53edd70245af5a9eddd862753f350d88ab62090db3445e1ac46"
+        },
+        {
+          "turn": 1,
+          "session": 6,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "2716ed44f4b912b9909fdec62d71beef047d98581e237f1513815df1f114266e"
+        },
+        {
+          "turn": 1,
+          "session": 7,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "36a0460e1983687167511670e349e54ebded5f9c02131c70d8b7fe8038cccb7c"
+        },
+        {
+          "turn": 1,
+          "session": 8,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "6a13068c61a3e3ea23ae87cd5e9bf1068d7f713a27b4b3549e1a95a806f74e4b"
+        },
+        {
+          "turn": 1,
+          "session": 9,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "ceeb721e7f0a9d1f910c60e16f2ea1ce589c49780b7f7c1317b7dd7f673948b1"
+        },
+        {
+          "turn": 1,
+          "session": 10,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "238e569efddf6d305f086cd129ab39603506eb4ce9b31df05384c73e49e8ab5e"
+        },
+        {
+          "turn": 1,
+          "session": 11,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "25a325b596f07419daf6e527e63754305fdaf61630f32e9a4d0f7f14a3e00675"
+        },
+        {
+          "turn": 1,
+          "session": 12,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "f6a1c2c64d26122e48a9b7f65df26a847c6196ba2336b5007dea87c31ea60d06"
+        },
+        {
+          "turn": 1,
+          "session": 13,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "62d2b47867aa2e190c72637621f46864f4fefdb1ef06220d03186e73665e1046"
+        },
+        {
+          "turn": 1,
+          "session": 14,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "2e361528b68913c027646b479393c46cf7f4b86ad56eca7aac2d98ac2e472d9d"
+        },
+        {
+          "turn": 1,
+          "session": 15,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "9f2861670777078f0711f27d115c0b2a9b58ae74c2d076212c98603140071bc2"
+        },
+        {
+          "turn": 2,
+          "session": 0,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "4eadbe2624333ff0d93e6538dbf499cbb65bbd5c834c3af8ac231ccbc5a015c3"
+        },
+        {
+          "turn": 2,
+          "session": 1,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "1634bb3aa86c6d6855a0590e903319843ca6a35ca8c5181cf32377ba35d151aa"
+        },
+        {
+          "turn": 2,
+          "session": 2,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "db563c409ab69520808595b2e008da0b6602c89de6ded0cc2cf24f7cfe20e93a"
+        },
+        {
+          "turn": 2,
+          "session": 3,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "f0c048e9ffb7feeea69e231faa5ab395496b0c1b795ae8a0bdf87c9fb0c9de24"
+        },
+        {
+          "turn": 2,
+          "session": 4,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "c30c170a4ada171f956e7ce553eccb036787be851cd880e2b0a18edab7950023"
+        },
+        {
+          "turn": 2,
+          "session": 5,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "3beed8288dc39007b9c266598cbe151775d8371377879990142aa478d32f3213"
+        },
+        {
+          "turn": 2,
+          "session": 6,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "213734ba375a7acb01c2fa92404e97d21ebd3b2277f1b1b14f74bcb73d208f0b"
+        },
+        {
+          "turn": 2,
+          "session": 7,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "66daa86113bf3cd1dd3b62ca9903a25433ba3950629b204d0691a7ff0aa14c39"
+        },
+        {
+          "turn": 2,
+          "session": 8,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "f4a9304ae5944d2056dc1722fa92ceb223cbe760f76094c6f62284d5c56ae9c4"
+        },
+        {
+          "turn": 2,
+          "session": 9,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "3aeb8fb90c15f8b9329ed461658fd082003638c46621dd8cbbd5cf53a134efc1"
+        },
+        {
+          "turn": 2,
+          "session": 10,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "8f3fb5dbd129e4b95170421cff4fd6f21edf223589888138dfb72fa085c189c6"
+        },
+        {
+          "turn": 2,
+          "session": 11,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "b27050d30e16037c4e94dd60c47ce9910ffb9ffee75df68caec61fb901b840f2"
+        },
+        {
+          "turn": 2,
+          "session": 12,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "c422f9f017aeee39e5ab19adc2f2a3572081c92c9b6bd1b0e41338e7ad3e0f06"
+        },
+        {
+          "turn": 2,
+          "session": 13,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "1ac927880998fc15033d5c9f1466e68344b052c30e93723cc9684ed7b5cafb97"
+        },
+        {
+          "turn": 2,
+          "session": 14,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "964196f7db5f8e451030cd7b95513dad2dd4ddf54aa87f577ea56e6a710f910f"
+        },
+        {
+          "turn": 2,
+          "session": 15,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "655d4747c7e48d57719599673d023e91e1f07b65f14acb03eeb1e39dc1768c02"
+        },
+        {
+          "turn": 3,
+          "session": 0,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "e2957a9add8e0e96ca014534753db40f2f25e2c53f7599e33412c07c0c5d5002"
+        },
+        {
+          "turn": 3,
+          "session": 1,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "93c4a5de1b6227bca7a9187330e9959220a01abb2c094fbb73d85025d1535e7c"
+        },
+        {
+          "turn": 3,
+          "session": 2,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "862386713b4619af327fd465334c46ec95a11bd947d3197902b8cb8a02b598ce"
+        },
+        {
+          "turn": 3,
+          "session": 3,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "7ea168b659ffcfd3ba636955817a2368d976ba3205ef413c58b930d0e036a75a"
+        },
+        {
+          "turn": 3,
+          "session": 4,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "33ad7d050ee2c5f4abd2493c36ecef9f7ab6db3e4f27fe9cfd6ca308a6504c37"
+        },
+        {
+          "turn": 3,
+          "session": 5,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "eedc153a41f54f92baca3174c16120f11d07945e076fbd153eaec19159278e5d"
+        },
+        {
+          "turn": 3,
+          "session": 6,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "41dcfe9c1e52c9bf8148eeda5e3b70408669502603830b4e12084e7fd337b21c"
+        },
+        {
+          "turn": 3,
+          "session": 7,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "7a34137c148d8331c3abb8b8a2e3de2be397115a38fc4591e4696867fbd0bb07"
+        },
+        {
+          "turn": 3,
+          "session": 8,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "6acb7b2c22ed22bc2501cd3a4bbd92b881a3ec714b7d7080b261a12e68cc637e"
+        },
+        {
+          "turn": 3,
+          "session": 9,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "de99f2c7c1d065335633bc16579dff3984ee9332ba1f57f6fe06b4ba3017920c"
+        },
+        {
+          "turn": 3,
+          "session": 10,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "7d6baafec0671c8e1643cddade9f76981454181f03b147716a24e9b36eabe8d7"
+        },
+        {
+          "turn": 3,
+          "session": 11,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "777bbdd2720ebab72fdff9122407d240605b420be5b4ac8c58041e2837cb0179"
+        },
+        {
+          "turn": 3,
+          "session": 12,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "a443a4d81c2ab0296dcee21c25034d1a309b6337222b9518f1f71fd69c39908c"
+        },
+        {
+          "turn": 3,
+          "session": 13,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "4049ae0ed69e1e5fd6d82dc75af51a64b23dfb0d75be6ff76e183abb07455435"
+        },
+        {
+          "turn": 3,
+          "session": 14,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "a1a224112bf92d81c6fa0bc01c9118309e4f184e8c2c1bb107874440a17405dc"
+        },
+        {
+          "turn": 3,
+          "session": 15,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "ea744fd66a3cf1aa3f6a7573e193ffecbe9a038fbecaac9033654f76552e15fc"
+        },
+        {
+          "turn": 4,
+          "session": 0,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "962ae8879bc9402171700d1789c93b13fd04fae60cb69f8971ae3b40fab752c7"
+        },
+        {
+          "turn": 4,
+          "session": 1,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "4c0b07df6f8dd55658a1c364bea8667aad0325db5f8654c06b42eda98669d578"
+        },
+        {
+          "turn": 4,
+          "session": 2,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "52716ff7468427915efe7a62b4086de64d0db42e9e534842a4e18b4875891229"
+        },
+        {
+          "turn": 4,
+          "session": 3,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "9a0cc70707e885e0790954e0fadc9f8b4086003e334281d2fab0d5fff859abcb"
+        },
+        {
+          "turn": 4,
+          "session": 4,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "f4cb6a8ddf9aee19500fbb994fd3acf2a8672274dbc6e0bc340b1dd44de6c8c5"
+        },
+        {
+          "turn": 4,
+          "session": 5,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "92821e42ad0d995ebc9e6ecf919e16f03c7aff18b48fe3a2c5ddf2dfe155cd8d"
+        },
+        {
+          "turn": 4,
+          "session": 6,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "ca44ca8f65d001e0d6d86aa5d09d4f2604e719c664a82b2684eda6b6b734bbe8"
+        },
+        {
+          "turn": 4,
+          "session": 7,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "c49c271ff2466992023fd34e6a44e6b8613b470aeb9a19895e20ae5075b405e4"
+        },
+        {
+          "turn": 4,
+          "session": 8,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "a83ebe2b03649a9ce01c914314fee9058685adc481c3bf8a22c561b3a787a565"
+        },
+        {
+          "turn": 4,
+          "session": 9,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "d6fa50e1154f911d94fdeddebd273c56827d9b286fc596aa674c7cb68e8bc404"
+        },
+        {
+          "turn": 4,
+          "session": 10,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "2d2cda2f402e935b006b84c90d076e5f567bfdd2f23f987f9be65a55a1b85f3b"
+        },
+        {
+          "turn": 4,
+          "session": 11,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "8f68972ffc3c343b43ab6449fe70ceb365331b2c14ebf3a3f888f827b12d32a3"
+        },
+        {
+          "turn": 4,
+          "session": 12,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "5509b463752f09871fcb268ed5cb096646be3198a8f5e6dc85f5de2f6708eba5"
+        },
+        {
+          "turn": 4,
+          "session": 13,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "b7ae972cb1ab57b43c44af428ace80c4f3fcedb39b9cd339b9a59e7a2014cc83"
+        },
+        {
+          "turn": 4,
+          "session": 14,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "b9545b78063fb0abdfe9f910c6aebc34357621186a8172212209ad7e0503aeeb"
+        },
+        {
+          "turn": 4,
+          "session": 15,
+          "input_tokens": 66036,
+          "input_ids_le32_sha256": "6ef0094a13f653e411fc07c1da10b2a6614b78cf21282bc13051e3c1aed8e2fb"
+        }
+      ],
+      "digest": "648d1ea80d26adb4f88b097ed0952e4174d81cefad03bb0c772135c078976301",
+      "data_sha256": "0aab73a13b514e54a892d984cf35603fc662707d14cc608fd7c034e4707be316"
+    }
+  }
+}

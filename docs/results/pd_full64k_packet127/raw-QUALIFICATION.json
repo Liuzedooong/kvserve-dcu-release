@@ -1,0 +1,63 @@
+{
+  "passed": true,
+  "checks": {
+    "request_count": {
+      "passed": true,
+      "detail": 24
+    },
+    "unique_rooms": {
+      "passed": true,
+      "detail": null
+    },
+    "token_counts": {
+      "passed": true,
+      "detail": null
+    },
+    "non_speculative": {
+      "passed": true,
+      "detail": null
+    },
+    "rdma_each_request": {
+      "passed": true,
+      "detail": null
+    },
+    "rdma_both_ranks": {
+      "passed": true,
+      "detail": null
+    },
+    "rdma_status": {
+      "passed": true,
+      "detail": null
+    },
+    "native_fp8_wire": {
+      "passed": true,
+      "detail": {
+        "full_attention": 19327352832,
+        "other": 2771069952,
+        "qwen_ple": 8848128,
+        "qwen_qsa_ring": 594432,
+        "qwen_qsa_pages": 2415919104
+      }
+    },
+    "native_attention_each_request_each_rank": {
+      "passed": true,
+      "detail": null
+    },
+    "prefill_graph_observed": {
+      "passed": true,
+      "detail": false
+    },
+    "decode_graph_observed": {
+      "passed": true,
+      "detail": true
+    },
+    "prefill_optimized_body": {
+      "passed": true,
+      "detail": null
+    }
+  },
+  "errors": [],
+  "accuracy_verified": false,
+  "smoke": false,
+  "notes": "Performance and execution-path checks only; numerical/semantic equivalence unresolved. Small shared-node runs are not benchmark records."
+}

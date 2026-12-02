@@ -1,0 +1,46 @@
+{
+  "lc": {
+    "requests": 24,
+    "prefill_forward_host_interval_records": 24,
+    "prefill_forward_host_mean_ms": 6485.0975,
+    "rank0_kv_chunks": 192,
+    "rank0_kv_ms_per_request": {
+      "pack_ms": 14.459666666666664,
+      "rdma_ms": 6.8769583333333335,
+      "ack_ms": 17.15295833333333,
+      "wall_ms": 39.669958333333334
+    },
+    "rank0_gdn_ms_per_request": {
+      "pack_ms": 0.18325,
+      "rdma_ms": 0.7664166666666666
+    },
+    "rank0_rdma_api_ms_per_request_by_kind": {
+      "kvserve_frame": 6.334599166666666,
+      "gdn_int4": 0.5645865416666667,
+      "qwen_ple": 0.055964875,
+      "qwen_qsa_ring": 0.09319625,
+      "other": 0.10733825000000001
+    },
+    "rank0_restore_ms_per_request": 10.625083333333334,
+    "rank0_restore_calls": 192,
+    "notes": "Host/API intervals, not pure GPU kernel time. Rank0 only avoids adding parallel TP ranks. Restore is within sender ACK wait; stages overlap with model work and must not be summed into TTFT."
+  },
+  "raw": {
+    "requests": 24,
+    "prefill_forward_host_interval_records": 24,
+    "prefill_forward_host_mean_ms": 6453.661666666667,
+    "rank0_kv_chunks": 0,
+    "rank0_kv_ms_per_request": null,
+    "rank0_gdn_ms_per_request": null,
+    "rank0_rdma_api_ms_per_request_by_kind": {
+      "full_attention": 21.034353083333325,
+      "other": 2.90376775,
+      "qwen_ple": 0.04393616666666667,
+      "qwen_qsa_ring": 0.07158916666666666,
+      "qwen_qsa_pages": 2.3344919166666664
+    },
+    "rank0_restore_ms_per_request": null,
+    "rank0_restore_calls": 0,
+    "notes": "Host/API intervals, not pure GPU kernel time. Rank0 only avoids adding parallel TP ranks. Restore is within sender ACK wait; stages overlap with model work and must not be summed into TTFT."
+  }
+}

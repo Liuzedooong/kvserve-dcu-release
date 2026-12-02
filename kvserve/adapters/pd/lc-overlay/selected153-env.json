@@ -1,0 +1,17 @@
+{
+  "CODEC_MODULE": "fp8_headmix_codec_v127",
+  "RESTORE_VARIANT": "value",
+  "RESTORE_OCC": "2",
+  "VALUE_EXTREMA": "0",
+  "CODEC_OPT": "rows,vstore,direct,resident,keytile,vtile,mapped,vlc,qsawave,serial,hostfast,lut,descriptors,registers,mailbox,nocodes,layout,restore_async,packetfast,kvencode,restoreport",
+  "KV_ENCODE": "0_3",
+  "RESTORE_PORT_LIB": "libmain140-compact3.so",
+  "GDN_VARIANT": "130",
+  "COMPONENT_MODES": "kv,all",
+  "TRANSFER_PACKET_LIB": "libtransfer133-qpack.so",
+  "COMPONENT_ITER": 200,
+  "COMPONENT_WARM": 20,
+  "COMPONENT_ROUNDS": 3,
+  "MIXED_PORT_LIB": "libmain153-vcompare.so",
+  "KEY_PORT_LIB": "libmain153-keycompare.so"
+}

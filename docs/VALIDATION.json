@@ -1,0 +1,149 @@
+{
+  "local_syntax_checks_passed": true,
+  "all_filemap_sources_unchanged": true,
+  "raw_bridge_hashes_unchanged": true,
+  "raw_model_parameters_unchanged": true,
+  "three_plans_passed": true,
+  "paired_saved_evidence_replay_passed": true,
+  "ingress_logic_checks_passed": 9,
+  "cluster_cpu_audit": "PASSED",
+  "new_directory_end_to_end_gpu_benchmark": "NOT_RUN; only packaging requested. Historical result replay is not a new hardware benchmark.",
+  "accuracy_verified": false,
+  "f14r2n18": {
+    "passed": true,
+    "gpu_benchmark_started": false,
+    "model_container_started": false,
+    "node": "f14r2n18",
+    "checks": {
+      "all_package_hashes": true,
+      "ingress_logic_checks": 9,
+      "three_script_plans": true,
+      "audit-pd-c20-raw": true,
+      "audit-pd-c20-lc": true,
+      "audit-ssd_l3-c8-raw": true,
+      "audit-ssd_l3-c8-lc": true,
+      "audit-ssd_l3-c16-raw": true,
+      "audit-ssd_l3-c16-lc": true,
+      "audit-hbm_cpu_offload-c8-raw": true,
+      "audit-hbm_cpu_offload-c8-lc": true,
+      "audit-hbm_cpu_offload-c16-raw": true,
+      "audit-hbm_cpu_offload-c16-lc": true
+    },
+    "materialized_cases": 10,
+    "audit_output": "/dev/shm/kvcompare-package-audit-20261129-221630",
+    "note": "Plan, source/binary/hash, RAW Docker command and shell checks only; not new end-to-end performance evidence."
+  },
+  "f14r2n19": {
+    "passed": true,
+    "materialized_pd_cases": 2,
+    "worker_shell_checks_passed": true,
+    "audit_output": "/dev/shm/kvcompare-decode-package-audit-20261129-221727",
+    "model_started": false
+  },
+  "structure_update_20261130": {
+    "public_groups": [
+      "raw",
+      "kvserve"
+    ],
+    "local_three_plans_passed": true,
+    "completed_formal_request_replay": 544,
+    "numeric_results_unchanged": true,
+    "renamed_wrapper_gpu_rerun": false,
+    "cluster_cpu_audit": "PASSED",
+    "image_archive_verification": "PASSED: sha256sum -c SHA256SUMS on f14r2n19",
+    "cluster_materialization_receipt": {
+      "passed": true,
+      "gpu_benchmark_started": false,
+      "model_container_started": false,
+      "node": "f14r2n18",
+      "checks": {
+        "all_package_hashes": true,
+        "ingress_logic_checks": 9,
+        "three_script_plans": true,
+        "audit-pd-c20-raw": true,
+        "audit-pd-c20-kvserve": true,
+        "audit-ssd_l3-c8-raw": true,
+        "audit-ssd_l3-c8-kvserve": true,
+        "audit-ssd_l3-c16-raw": true,
+        "audit-ssd_l3-c16-kvserve": true,
+        "audit-hbm_cpu_offload-c8-raw": true,
+        "audit-hbm_cpu_offload-c8-kvserve": true,
+        "audit-hbm_cpu_offload-c16-raw": true,
+        "audit-hbm_cpu_offload-c16-kvserve": true
+      },
+      "materialized_cases": 10,
+      "audit_output": "/dev/shm/kvcompare-package-audit-20261130-012148",
+      "note": "Plan, source/binary/hash, RAW Docker command and shell checks only; not new end-to-end performance evidence."
+    },
+    "image_archive_sha256": "051d1ba39087421fdfd33cd22b62e45772fb5b2d95c3b3083ca69ca2a8aedff7",
+    "decode_node_public_groups_preparation_passed": true,
+    "decode_node_audit_output": "/dev/shm/kvserve-group-decode-audit-20261130-012251",
+    "retained_operator_binaries_changed": false,
+    "core_rebuild_sources_added": true,
+    "rebuild_compilation_and_gpu_validation": "NOT_RUN",
+    "historical_runtime_arm_mapping": {
+      "kvserve": "lc",
+      "raw": "raw"
+    }
+  },
+  "delivery_review_20261130": {
+    "raw_performance_launcher_and_bridge_unchanged": true,
+    "fixes": [
+      "RAW store requested rounds forwarded consistently to client/plan/checks",
+      "Top-level failures persist RUN_EXIT.json and stop the matrix",
+      "Conflicting group/arm labels rejected",
+      "Existing P/D work requires matching graph/topology/job/source version",
+      "Unlisted delivery source or orphan bytecode rejected"
+    ],
+    "cpu_regression_tests_passed": 9,
+    "default_four_wave_raw_client_command_unchanged": true,
+    "core_hip_libraries_compiled": 4,
+    "core_build_image": "sha256:461f8146292d3ca327f0b44350cbe2f29650783d2fa4b1d9179b21fc8a190ec5",
+    "compile_exposed_gpu_devices": false,
+    "compiled_outputs": "temporary container filesystem; discarded with container",
+    "published_binaries_replaced": false,
+    "new_gpu_performance_run": false,
+    "cluster_postfix_materialization": "PASSED",
+    "cluster_postfix_receipt": {
+      "passed": true,
+      "gpu_benchmark_started": false,
+      "model_container_started": false,
+      "node": "f14r2n18",
+      "checks": {
+        "all_package_hashes": true,
+        "ingress_logic_checks": 9,
+        "three_script_plans": true,
+        "audit-pd-c20-raw": true,
+        "audit-pd-c20-kvserve": true,
+        "audit-ssd_l3-c8-raw": true,
+        "audit-ssd_l3-c8-kvserve": true,
+        "audit-ssd_l3-c16-raw": true,
+        "audit-ssd_l3-c16-kvserve": true,
+        "audit-hbm_cpu_offload-c8-raw": true,
+        "audit-hbm_cpu_offload-c8-kvserve": true,
+        "audit-hbm_cpu_offload-c16-raw": true,
+        "audit-hbm_cpu_offload-c16-kvserve": true
+      },
+      "materialized_cases": 10,
+      "audit_output": "/dev/shm/kvcompare-package-audit-20261130-025435",
+      "note": "Plan, source/binary/hash, RAW Docker command and shell checks only; not new end-to-end performance evidence."
+    },
+    "cluster_cpu_regression_tests_passed": 9
+  },
+  "merged_release": {
+    "standalone_entry": "benchmarks/run.py",
+    "matched_switch": "--compare",
+    "historical_gpu_evidence": "docs/results/MEASURED_SOURCE_MANIFEST_20261129.json",
+    "operator_microbenchmark": "kvserve/operators/selected153/FORMAL_RESULT.json",
+    "audited_runtime_manifest_sha256": "f9fe7b1ac359310169a7d964368b52b6e0b61bf846a80290aa295c27a6554b0b",
+    "cpu_unit_checks_passed": 11,
+    "standalone_cpu_launch_plans_passed": 12,
+    "matched_cpu_materialization_cases_passed": 10,
+    "prior_gpu_results_reused": true,
+    "post_cpu_audit_changes": "README, validation metadata and two restored historical evidence files.",
+    "benchmark_arms": [
+      "raw",
+      "kvserve"
+    ]
+  }
+}

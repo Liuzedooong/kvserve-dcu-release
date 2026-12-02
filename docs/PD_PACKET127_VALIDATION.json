@@ -1,0 +1,76 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "test": "packet_framing",
+      "head": 0,
+      "pages": 4,
+      "wire_bytes": 339430,
+      "different_bytes": 0,
+      "source_unchanged": true,
+      "guard_unchanged": true
+    },
+    {
+      "test": "packet_framing",
+      "head": 0,
+      "pages": 32,
+      "wire_bytes": 2719707,
+      "different_bytes": 0,
+      "source_unchanged": true,
+      "guard_unchanged": true
+    },
+    {
+      "test": "packet_framing",
+      "head": 0,
+      "pages": 64,
+      "wire_bytes": 5439414,
+      "different_bytes": 0,
+      "source_unchanged": true,
+      "guard_unchanged": true
+    },
+    {
+      "test": "packet_framing",
+      "head": 1,
+      "pages": 4,
+      "wire_bytes": 366073,
+      "different_bytes": 0,
+      "source_unchanged": true,
+      "guard_unchanged": true
+    },
+    {
+      "test": "packet_framing",
+      "head": 1,
+      "pages": 32,
+      "wire_bytes": 2928498,
+      "different_bytes": 0,
+      "source_unchanged": true,
+      "guard_unchanged": true
+    },
+    {
+      "test": "packet_framing",
+      "head": 1,
+      "pages": 64,
+      "wire_bytes": 5856996,
+      "different_bytes": 0,
+      "source_unchanged": true,
+      "guard_unchanged": true
+    },
+    {
+      "test": "gdn_protocol",
+      "heads": 12,
+      "groups": 1536,
+      "packet_different_bytes": 0,
+      "output_equal": true,
+      "stale_room_rejected": true
+    },
+    {
+      "test": "gdn_protocol",
+      "heads": 24,
+      "groups": 3072,
+      "packet_different_bytes": 0,
+      "output_equal": true,
+      "stale_room_rejected": true
+    }
+  ],
+  "scope": "codec tensor/packet equivalence, not model answer accuracy"
+}
