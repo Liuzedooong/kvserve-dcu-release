@@ -25,6 +25,7 @@ bash benchmarks/pd/run.sh --tp 8 --job-id "$JOB_ID" \
 
 ## 运行时与验收
 
+- KVServe 组的 P 和 D 从同一镜像挂载同一份 Python 文件，启动时通过 `KVSERVE_PD_ROLE` 选择 Prefill 或 Decode 的执行路径。`PD_CODE_RECEIPT.json` 记录公共挂载及两端实现的哈希，`PD_CODE_CHECK.json` 记录实际容器的镜像、挂载和回执是否一致。
 - TP8 仍然是每 rank 一个 256 维 FP8 KV head。rank 0–3 对应逻辑 head 0，rank 4–7 对应 head 1。每层每页 QSA 的 2,048 个 BF16 元素使用现有 packet127 INT4 路径。
 - TP8 GDN recurrent state 每 rank 的每槽形状为 `[6,128,128]`，共 36 层、每层每槽 768 个量化组。压缩了卷积状态时，Decode 必须完成 recurrent 与卷积的 native 恢复，才允许继续。只恢复 recurrent 的旧批量分支继续用于无压缩卷积状态的情况。
 - 实测验收检查每波在八个 rank 的 Prefill 同批、实际 FP8／QSA／GDN 传输和恢复、完整 GDN 卷积恢复、bulk／前缀复用和输出计数。`PLAN.json`、`QUALIFICATION.json`、`E2E_CHECK.json` 与两端日志保存在工作目录。两组通过后生成 `COMPARISON.csv` 和 `RESULTS.json`。

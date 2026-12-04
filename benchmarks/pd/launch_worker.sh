@@ -59,7 +59,8 @@ if [[ "${KVSERVE_PLAN_ONLY:-0}" != 1 ]];then
  docker image inspect "$image" --format '{{.Id}}'
 fi
 name="kvserve-unified-${KVSERVE_RUN_TAG:?}-$role"
-package=/usr/local/lib/python3.10/dist-packages/sglang/srt
+dist_packages=/usr/local/lib/python3.10/dist-packages
+package=$dist_packages/sglang/srt
 extra=()
 # Avoid a pinned PLE allocation stall during rank-zero startup.
 ple=(-e SGLANG_PLE_PIN_MEMORY=off)
@@ -223,7 +224,7 @@ graph_args=()
 if [[ "${KVOPT_VARIANT:-graph}" == graph ]];then
  graph_max=${QWEN_4K_MAX_RUNNING:-20}; graph_bs=()
  for b in 1 2 4 8 12 16 20 32 48 64;do (( b > graph_max )) || graph_bs+=("$b");done
- [[ "${graph_bs[-1]}" == "$graph_max" ]] || graph_bs+=("$graph_max")
+ [[ "${graph_bs[${#graph_bs[@]}-1]}" == "$graph_max" ]] || graph_bs+=("$graph_max")
  graph_args+=(--cuda-graph-backend-decode breakable --cuda-graph-max-bs-decode "$graph_max" --cuda-graph-bs-decode "${graph_bs[@]}")
 else graph_args+=(--disable-decode-cuda-graph);fi
 if [[ "${KVSERVE_PREFILL_GRAPH:-0}" == 1 ]];then
@@ -312,7 +313,26 @@ for arg in "${extra[@]}"; do
       fi ;;
   esac
 done
+non_code_args=()
+for ((i=0; i<${#extra[@]}; i+=2)); do
+  option=${extra[i]}
+  value=${extra[i+1]}
+  if [[ $option == -v && $value == *":$dist_packages/"* ]]; then
+    if [[ ${KVSERVE_PD_COLLECT_CODE_BINDS:-0} == 1 ]]; then
+      printf '%s\n' "$value"
+    fi
+  else
+    non_code_args+=("$option" "$value")
+  fi
+done
+if [[ ${KVSERVE_PD_COLLECT_CODE_BINDS:-0} == 1 ]]; then exit 0; fi
+extra=("${non_code_args[@]}" -e "KVSERVE_PD_ROLE=$role")
+while IFS= read -r bind; do
+  test -e "$PWD/${bind%%:*}"
+  extra+=(-v "$PWD/$bind")
+done < "$PWD/pd-code/mounts.txt"
 if [[ "${KVSERVE_PLAN_ONLY:-0}" != 1 ]];then
+ printf 'PD_CODE_RECEIPT_SHA256=%s\n' "$(sha256sum PD_CODE_RECEIPT.json | cut -d ' ' -f 1)"
  [[ -z "$(docker ps -a --filter name="^/$name$" --format '{{.Names}}')" ]] || exit 2
 trap 'docker stop -t 8 "$name" >/dev/null 2>&1 || true' EXIT
 trap 'exit 143' TERM

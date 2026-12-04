@@ -142,6 +142,7 @@ def run_pd(c, prepare_only=False):
         r.execute_pd(a, w, plan)
         assert rt.read(w/'QUALIFICATION.json')['passed']
         if c['arm'] == 'kvserve':
+            rt.pd_code.verify_containers(w, c['tag'], plan)
             verify_pd_kvserve(w, c)
         rt.write(w/'RUN_EXIT.json', dict(success=True, accuracy_verified=False))
     finally:

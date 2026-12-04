@@ -28,7 +28,7 @@
     "benchmarks/common/analyze.py": "22732140b0a69d8575c2c97ab352bf13993c1c2731f63ec83708b46d2b7d2c5b",
     "benchmarks/common/bench-full.py": "c5f7418939958937c976f9f4a3855bc060e0d89022675083699011308f6a1157",
     "benchmarks/common/bench_long.py": "c9e0a61197457751929ed58e2a4b03ecec39cbfcdcb792b8470f0652feb44cda",
-    "benchmarks/common/case.py": "8deb989c47d4ed17f2d7d590370d0fdd741d3e9c3ac718c419100c3a159158b4",
+    "benchmarks/common/case.py": "d1848ac52ac3b304f76b682269a2ae129b23a0c5808393a46f52a5bfb1077e57",
     "benchmarks/common/collect_pd.py": "0725881689e8ae70240717a9baa59036fd5eda977695c4022632a56aebb1d425",
     "benchmarks/common/compare_results.py": "9069e52a9c9e5cfd89fade03ef34ed7268df8ab066bc062ab3fa3bc17642eb1b",
     "benchmarks/common/io_snapshot.py": "e813cc19999cb2bc709bee97d50920c6654452a6f6795731dc9033aeb86b8d53",
@@ -44,7 +44,7 @@
     "benchmarks/common/retained/ple_wait_only.py": "914d7beeafeeb020cb851d914babb7e3edadf307df5305880f7780594e6af3fd",
     "benchmarks/common/retained/raw_clean_analyze.py": "3eaa99964c2660e15faee65ab7a753108fb1c804095c7f5203b7c524b82bb666",
     "benchmarks/common/retained/raw_store_case.py": "4d6e29acb5cb657eb607a63c5393cbf09090ca62a2b2889d95fe4d8bf75711cc",
-    "benchmarks/common/runtime.py": "5b13b6b59cd6e4a5dfb4f4ba5933b9454994842056b063658d2808be2c107b28",
+    "benchmarks/common/runtime.py": "3ecc3211e2647ece9fdc2c7213dac99723367934c18b670b1b5d0f70e285abe1",
     "benchmarks/common/start_master.sh": "ddcfea49382656b4a1c09223877d229a82b53dc05d09e26c73abac0f1930d808",
     "benchmarks/common/store_build_receipt.py": "513551b3460cf0e75cb69f42f2ad8b2759c940cfbd5ae806b57d7709b2cddd24",
     "benchmarks/compare.py": "a808556b7724f01d09323819f5e4d262e510c7cf8540fa67afe5ce0c2a5cb729",
@@ -58,7 +58,7 @@
     "benchmarks/pd/coalesced_client.py": "48a524965ae3dc9dbfb6e3e65691aa192a0e998ca68e225c77aa0cff2aa2685b",
     "benchmarks/pd/hotpot-client.py": "a73a483aa9f42df2962e8fed66d03c0346c598f6bae07a1be7ae7a154dcf2417",
     "benchmarks/pd/hotpotqa.jsonl": "911949224b469c4df0cea75dfe0cf158021d25689bbf4048664d3085697a1435",
-    "benchmarks/pd/launch_worker.sh": "7edb4ea403147595c7a437fe78b39b6fa73be602380c2fd9f363c132f704a8db",
+    "benchmarks/pd/launch_worker.sh": "7f2cdd81e61266402f083fd9e5ada9e3ddd09e5b9f523f78498085e8d5f46669",
     "benchmarks/pd/prefix_client.py": "9d0ca9298345d9ce4d5748d103746382fedda1974fe20932c2364628c18aba2e",
     "benchmarks/pd/run.sh": "c126b8734115277b0d43f89cdc0a93d37c899e1d9e511dd5b13f6221f2a05aa9",
     "benchmarks/pd/verify_fp8_codec.py": "5bf4e074e51062ef802681c41ff891928e2e1c799b0d16367cd1109af5d009d7",
@@ -5374,12 +5374,16 @@
     "sglang/raw_compat/srt/disaggregation/prefill.py": "99e8ec25936e799345f50e10375db7a5a272925598bd23d61ddcb500d996873f",
     "sglang/raw_compat/srt/disaggregation/utils.py": "247ad93138b7dd7bc9ae72282cf2161c38958f4824f9ccae8ae28e8a30b73d03",
     "sglang/raw_compat/srt/mem_cache/kv_cache_configurator.py": "905c9d4d7ac1d293ce626c6a2d4b6b4e76777e1cbe2c18ed9c6acdbd9fd013ed",
-    "docs/PD_TP8.md": "a4fe440aab269a4ad71f0a948b33ea5b0d86e326986ed572fe9c1f77b107cc37",
+    "docs/PD_TP8.md": "793f64c39381174a7272258f86c90768920207ccf76c63b1f41b16ee57843b14",
     "docs/results/TP8_PD_20261201.json": "054797e2a7fc153924892fcd5eb526fe26242bc1a0f232dba2dfe406eb7c0b7c",
     "docs/STORE_TP8.md": "df247a994d91df70b8af4926311ba08e83b37eaf809de6aab58cd3358af66c5f",
     "docs/results/TP8_STORE_20261201.json": "f2eb79cd3e6be02c5e2bc06e7fcb7433d3d1e15f06cc4ce4c1a6b94e3178b12c",
     "OPTIMIZATION_GUIDE.md": "651740a9c335468ff9a0225f4e04c46818c1b32ed40093274399c2f4cd1cb524",
-    "GLM_5_3_FLASH_PORTING.md": "5ed701457241b4e95b90b1ddb73169b6f1afd483559908f5573e3bfa28eab1c4"
+    "GLM_5_3_FLASH_PORTING.md": "5ed701457241b4e95b90b1ddb73169b6f1afd483559908f5573e3bfa28eab1c4",
+    "benchmarks/common/pd_code.py": "f9c9d8439b63cd4038cbd8f51e24a7a83a6f246450b06bea986a504459d881a6",
+    "benchmarks/common/pd_code_dispatch.py": "a5fe3fc51e39934a66a37b4d2dcd0aae1f43f9f65e091be2a6450953b0c77def",
+    "sglang/overlays/pd/image-base/aiter/fused_moe_c.py": "27f30444af14920dbd4bb42efc428d4445bb5d303d29b036dd4930c978c64458",
+    "sglang/overlays/pd/image-base/lightop/quant/int8.py": "1d3912fde8f3589363fc31553d3269cdfc492c0aeae4876f62b19ece0766a432"
   },
   "pd_prefix_extension": {
     "history_tokens": 65536,
@@ -5443,7 +5447,7 @@
     },
     "result": "docs/results/pd_full64k_packet127/COMPARISON.json"
   },
-  "version": "20261202-tp8-pd-store-handoff",
+  "version": "20261204-pd-unified-code",
   "test_groups": [
     "raw",
     "kvserve"
@@ -5465,7 +5469,7 @@
     "raw",
     "kvserve"
   ],
-  "previous_manifest_sha256": "365f8264d098cb8fdb325b215afdac96245e0950e62bd37ee993550bcec03d56",
+  "previous_manifest_sha256": "00d86f31c6c27eecab5bd73d0b4175149035f3be3e88aab874c492d2f3baa835",
   "pd_tp8": {
     "tp_per_node": 8,
     "input_tokens": 32768,

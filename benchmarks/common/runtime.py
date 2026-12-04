@@ -2,6 +2,8 @@
 import hashlib,importlib.util,json,os,re,shutil,subprocess,time
 from pathlib import Path
 
+import pd_code
+
 ROOT=Path(__file__).resolve().parents[2]
 if os.name=='nt' and not str(ROOT).startswith('\\\\?\\'):ROOT=Path('\\\\?\\'+str(ROOT))
 ROLE='kvserve-unified-20261126'
@@ -80,6 +82,9 @@ def prepare(a):
         write(work/'BUILD_RECEIPT.json',dict(sources=m.sources(),binaries=m.binaries(),materialized_from_release=True))
     plan=make_plan(a,work)
     plan['test_group'] = a.arm
+    if a.scene == 'pd' and a.arm == 'kvserve':
+        plan['pd_code'] = pd_code.materialize(ROOT, work, plan, environment(plan),
+                                              {'prefill': a.prefill_numa, 'decode': a.decode_numa})
     write(work/'PLAN.json',plan)
     return work,plan
 
