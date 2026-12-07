@@ -1,0 +1,13 @@
+{
+  "image": "sha256:d277a8f9f10bd193905ca68671ecdeda754bae3bd4bb39e53d1bf1b74401728f",
+  "version": "HYGON vLLM 0.28.1rc1 / DTK26041 / Python 3.10",
+  "source_hashes": {
+    "vllm/__init__.py": "fd3708e5a13abe98c566afd79a6b1987cef70c0548bb19c1218ff6a7f9d43346",
+    "vllm/entrypoints/llm.py": "52de4ac99489e004ef6c61d0bedc84aa96020dd58b8bd1ae500814b548b2b83e",
+    "vllm/v1/core/sched/output.py": "41cf5780a013a0c731a0409836ad635d1c84a6aad706ad4e68e189d4a6eaf525",
+    "vllm/v1/kv_cache_interface.py": "2aeab89d2aefbe93924167c3ff877f2a50fc64611c4d7a590e8fa825bc43f154",
+    "vllm_hcu/__init__.py": "73eaf5ba45a8981cf3130a47ad96fa57e3b84c30ff0350f875d91b18e1d43c36",
+    "vllm_hcu/v1/worker.py": "711b040f041b6bdaf379e88a14dde50812850b66dbe8a682a522ec6ce6e33140",
+    "vllm_hcu/v1/hcu_model_runner_v2.py": "33fc2cf05a144e15b52679eb6867c512277dfe4dec8ea268e02afcae1a265a53"
+  }
+}

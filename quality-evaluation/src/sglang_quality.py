@@ -1,23 +1,15 @@
 """Evaluate on the release engine by replacing a request's full prefill state once."""
 
 import json
-from pathlib import Path
 
 import torch
 
+from eval_common import OUTPUT, PACKAGE, write_json
 from quality_codec import FixedCodec
 from quality_inputs import token_fingerprint
 
 
-OUTPUT = Path("/work")
-PACKAGE = Path("/evaluation")
 COMPRESSED_RID = "quality-compressed-"
-
-
-def write_json(path, value):
-    temporary = path.with_suffix(".tmp")
-    temporary.write_text(json.dumps(value, ensure_ascii=False, allow_nan=False, indent=2) + "\n")
-    temporary.replace(path)
 
 
 def main_kv_rows(buffer, slots, role, page_size):

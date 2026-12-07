@@ -10,7 +10,7 @@
 | [KVServe 优化经验](OPTIMIZATION_GUIDE.md) | 主 KV、QSA、GDN 算子，P/D 批量传输与前缀复用，SSD 和 HBM＋CPU，以及 TP8 形状适配 |
 | [TP8 八卡适配经验](OPTIMIZATION_GUIDE.md#五tp8-八卡适配经验) | 主 KV／QSA 与 GDN 形状、P/D 完整恢复和四 HCA、SSD owner 与扩容负载 |
 | [36→65→67 GB/s 历史调优记录](docs/results/opt75.md) | D128 到 D256 的实测、优化步骤及配对口径 |
-| [KVServe Quality Evaluation](quality-evaluation/README.md) | 在交付版 SGLang 上运行 GPQA、AIME 和 OpenMRCR 的固定压缩配置 |
+| [KVServe Quality Evaluation](quality-evaluation/README.md) | 在 SGLang 或 vLLM 上运行 GPQA、AIME 和 OpenMRCR，两版共用固定压缩配置和算子 |
 
 仓库包含交付源码、预编译算子、固定测试输入和结果。固定镜像与模型权重由运行环境提供。首次部署从镜像说明和以下启动命令开始。
 
