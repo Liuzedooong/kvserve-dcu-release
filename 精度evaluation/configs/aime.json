@@ -1,0 +1,19 @@
+{
+  "dataset": "aime",
+  "questions": 30,
+  "scorer": "integer",
+  "prepared_sha256": "d7a67f4b559cd65a88762c11442862bdff387d1212f3e4ca1f44c4bf282f1d2b",
+  "context_tokens": 65536,
+  "max_output_tokens": 32768,
+  "native_batch": 8,
+  "replay_batch": 4,
+  "preset": {
+    "name": "uniform-kv-4bit",
+    "transform": "none",
+    "k_bits": 4,
+    "v_bits": 4,
+    "k_axis": "channel",
+    "v_axis": "token",
+    "gdn": "int4_affine_g64"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "image": "sha256:461f8146292d3ca327f0b44350cbe2f29650783d2fa4b1d9179b21fc8a190ec5",
+  "version": "HYGON SGLang 0.5.18 / DTK26041 / Python 3.10 / sf_b075",
+  "source_hashes": {
+    "entrypoints/engine.py": "868e6626a4bdda737ec8ef349bc87e085d1d4c8ab319300ff7780e064e999659",
+    "managers/scheduler.py": "385de9408d0e49a17ff37195c687b030273e382a977d220e7f761dce56cfa0b6",
+    "managers/schedule_batch.py": "198c0688fa4c6aa0999081808240aa68268b4b71ddfc7fffd6df822f7630ab11",
+    "mem_cache/memory_pool.py": "5859816c95a5dc4c4688487a9c304eb6e28fb3336aac746e0df916cc33e19308",
+    "mem_cache/qsa_kv_pool.py": "fa9245bc6d4ea6a33e53dbf652232e5988ea7198d841c998cdd5357c57beda45",
+    "server_args.py": "cedbe2d1fee544bb38f9e2b6224c152e85935eeda27bce47cf7033a60023678a"
+  }
+}
