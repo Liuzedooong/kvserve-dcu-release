@@ -79,6 +79,12 @@ def patch(source):
                 err_req_set = set(err_reqs)
             else:
 """+''.join('    '+line if line.strip() else line for line in old.splitlines(keepends=True))+text[end:]
+    replace("            for d_req_id, send_meta in ready_reqs:\n                send_meta.sending -= 1",
+            """            if not self.kvserve and src_ptrs and ret_value == 0:
+                kvserve_logger.info("KVServe P/D raw bytes=%d transfers=%s", sum(lengths),
+                    ",".join(str(send_meta.transfer_id) for _, send_meta in ok_ready_reqs))
+            for d_req_id, send_meta in ready_reqs:
+                send_meta.sending -= 1""")
     replace("                ok_reqs=[d_req_id for d_req_id, _ in ok_ready_reqs] or None,",
             """                kvserve_profile=local_profile,
                 ok_reqs=[d_req_id for d_req_id, _ in ok_ready_reqs] or None,""")

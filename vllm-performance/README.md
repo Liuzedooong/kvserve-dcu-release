@@ -1,76 +1,93 @@
 # KVServe vLLM Performance
 
-This is the integrated Mooncake Store benchmark on HYGON vLLM 0.28.1, sourced
-from the validated Store revision `a5a42c367937cffc3838aa4a8e22e6dafc1abc69`.
-It serves Qwen3-8B BF16 at TP1 on one gfx936 DCU. Both scenarios replay the same
-session trace against all selected arms and report request throughput, TTFT,
-cache restores and historical tokens recomputed.
+The HYGON vLLM 0.28.1 delivery benchmarks the same three deployment scenarios
+as the SGLang delivery. Each aligned preset compares BF16 Raw with the shared
+HIP Hadamard + MixHQ 4-bit + BitPack4 pipeline. The vLLM integration uses
+Qwen3-8B BF16, TP1 and gfx936.
 
-| Scenario | Workload and validation |
-|---|---|
-| `ssd` | Same-node NVMe KV offload. The vLLM Mooncake Store connector drives a local `O_DIRECT` backend. Each comparison requires physical NVMe read evidence. |
-| `hbm` | A fixed 24 GiB physical KV budget. Raw uses the vLLM BF16 prefix cache. Compressed arms share the budget between active BF16 pages, compressed residents, codec workspace and metadata. Compressed residents use LRU. |
+| Scenario | vLLM implementation | Evidence checked |
+|---|---|---|
+| `pd` | One DCU on each of two nodes with the Mooncake P/D connector over TCP | Raw wire writes and matched compressed sends and restores |
+| `ssd_l3` | One DCU with the Mooncake Store connector and a node-local NVMe `O_DIRECT` backend | Physical NVMe reads and the GPU codec used |
+| `hbm_cpu_offload` | One DCU with a 24 GiB active KV budget and an actual Mooncake CPU RAM tier | CPU replica route, timed restores and equal memory budgets for both arms |
 
 ## Run
 
-Open a shell on your allocated SCNet compute node. Select an idle physical HCU.
-The pinned vLLM image must be installed locally
-(`kvserve-dcu:0.28.1-gfx936-sdp-native-20261103-v23`). The default weights are at
-`/public/share/rogon_admin/models/Qwen3-8B`. The versioned INT4 Store archive
-under `/public/share/rogon_admin/vllm-performance-dependencies` also contains
-the fixed replay trace. SSD needs Docker volumes on local NVMe
-(`/data/docker`). The default ports are 18460 and 28551–28553. Run one suite per
-node at a time. SCNet Docker requires the writable benchmark work directory
-under your own home directory.
+Run preparation on a compute node with the pinned Store/Prefill image,
+`kvserve-dcu:0.28.1-gfx936-sdp-native-20261103-v23`. Both P/D nodes must be
+reachable via SSH and see the checkout and work directory at the same absolute
+paths. The Decode node needs the pinned
+`zedong/scnet-pd-stack:vllm028-kvserve-native-store-hook-20261104` image.
+Each Store run also needs a writable Docker work directory under your own
+SCNet home and an idle HCU. SSD requires Docker volumes on local NVMe
+(`/data/docker`). The HBM + CPU preset allocates a 40 GiB host segment at C8
+or 80 GiB at C16. Allow host memory for the segment and the model service.
 
 ```bash
 cd /public/share/rogon_admin/vllm-performance
-export KVSERVE_GPU=0  # change to your allocated idle physical HCU index
+export KVSERVE_GPU=0  # set the allocated idle HCU for the Store scenarios
 WORK="$HOME/kvserve-vllm-$(date +%Y%m%d-%H%M%S)"
 bash run.sh prepare "$WORK"
-bash run.sh benchmark "$WORK" ssd ssd-c8-01 8
-bash run.sh compare "$WORK" ssd ssd-c8-01
+
+# P/D separation. Use the two allocated hostnames and their HCU indices.
+bash run.sh benchmark "$WORK" pd pd-01 \
+  --prefill-host PREFILL_NODE --decode-host DECODE_NODE --prefill-gpu 0 --decode-gpu 0
+
+# SSD L3 restore and HBM + CPU capacity expansion.
+bash run.sh benchmark "$WORK" ssd_l3 ssd-01 8
+bash run.sh compare "$WORK" ssd_l3 ssd-01
+bash run.sh benchmark "$WORK" hbm_cpu_offload cpu-01 8
+bash run.sh compare "$WORK" hbm_cpu_offload cpu-01
 ```
 
-For the HBM scenario, replace `ssd ssd-c8-01` with `hbm hbm-c8-01` in both
-commands. The default `ssd` and `hbm` suites run Raw, fused INT4 and
-Hadamard + MixHQ 4-bit + BitPack4. Use `ssd-basic` or `hbm-basic` in the
-benchmark command to reproduce the historical Raw vs INT4 comparison.
-Use a fresh tag for each run. Select `16` to run C16, or add `--dry-run` to print
-the launch command. The suite stops its own Docker containers and removes its
-own SSD volumes. It leaves the Slurm allocation alone.
+Use `--dry-run` to see the schedule without starting services. Use a fresh tag
+for each benchmark. The Store service and master use ports 18460 and
+28551–28553. P/D uses 18660, 18661 and 19660. The runners clean up their
+own Docker containers and SSD volumes and leave the Slurm allocation alone.
 
-The report is written to `$WORK/store/workload/<tag>-<scenario>-compared.json`.
-Per-request records and service logs are under `$WORK/store`. Set `KVSERVE_MODEL_DIR`,
-`KVSERVE_STORE_HANDOFF_DIR` or `KVSERVE_OPERATORS_ROOT` to use equivalent
-checkpoints, dependencies or a different shared operator source checkout.
+P/D reports in `$WORK/pd-<tag>/RESULTS.json`. Store reports in
+`$WORK/store/workload/<tag>-<scenario>-compared.json`. Both report
+output token throughput and TTFT over the measured waves. Per-request records
+and service logs are kept in the same work directory. P/D uses C1 by default
+(C2 optional) with the Qwen3-8B connector's 64-page staging limit. Store
+reuses the historical session trace from the pinned archive and supports C8
+and C16. These are vLLM workloads for the three corresponding scenarios.
 
-## Operator coverage
+## Weights, operators and provenance
 
-The MixHQ performance arm compiles the shared HIP Hadamard, MixHQ and BitPack4
-sources under `kvserve/operators/team/operators`, or the same operator directory
-from the SCNet SGLang delivery when using the standalone shared folder. The vLLM
-Store adapter loads those binaries for KV encoding and recovery. Preparation
-records source and binary SHA-256 hashes in the work directory. The fused INT4
-arm retains its original kernel and native submission path for reproducibility.
+The model and archived Store/trace inputs are on SCNet at
+`/public/share/rogon_admin/models/Qwen3-8B` and
+`/public/share/rogon_admin/vllm-performance-dependencies`. Override these
+with `KVSERVE_MODEL_DIR` and `KVSERVE_STORE_HANDOFF_DIR`.
 
-This Store integration uses BF16 D128 pages and fixed-size payloads. The
-SGLang Qwen3.8 profile uses D256 FP8 pages, separate QSA/GDN state, and a
-different MixHQ + LC packet layout. Running that full profile in vLLM requires
-a hybrid-cache connector and matching packet and restore bindings.
+The Store and P/D adapters load the same binaries built from
+`kvserve/operators/team/operators`. A standalone shared checkout uses that
+operator directory from the SCNet SGLang delivery. Preparation records source
+and binary SHA-256 hashes. Set `KVSERVE_OPERATORS_ROOT` to use an equivalent
+operator checkout.
 
-## Historical performance
+The original integration revision is `a5a42c367937cffc3838aa4a8e22e6dafc1abc69`.
+vLLM uses fixed BF16 D128 pages. The SGLang Qwen3.8 configuration uses D256
+FP8, separate QSA/GDN state, MixHQ + LC packets and a native Mooncake SSD
+direct-to-device path. The vLLM code uses TCP for P/D and an
+`O_DIRECT` SSD backend with an explicit staging and restoration path.
 
-Previously measured at C8 with 32 timed requests per arm. The MixHQ arm
-completed separate SSD and HBM integration smokes. Its paired speedup can be
-measured with the default suites above.
+The legacy `ssd-basic` and `hbm-basic` presets reproduce the earlier Raw
+versus fused INT4 tests. `hbm-basic` uses an HBM-only pool. The historical
+numbers below belong to those INT4 tests.
 
-| Scenario | Raw to fused INT4 throughput (req/s) | Raw to fused INT4 median TTFT |
+| Historical C8 comparison | Raw to fused INT4 throughput (req/s) | Raw to fused INT4 median TTFT |
 |---|---:|---:|
 | NVMe SSD | 0.407 to 1.025 (2.52×) | 10.20 s to 2.78 s (3.67×) |
-| Fixed 24 GiB HBM | 0.667 to 2.156 (3.23×) | 5.73 s to 1.91 s (3.00×) |
+| Fixed 24 GiB HBM only | 0.667 to 2.156 (3.23×) | 5.73 s to 1.91 s (3.00×) |
 
-[Observed SSD comparison](evidence/ssd-nvme-odirect-paired-20261118.json) ·
-[Observed HBM comparison](evidence/hbm-24gib-lru-paired-20261118.json) ·
-[SSD MixHQ integration smoke](evidence/ssd-hadamard-mixhq-bitpack-smoke-20261118.json) ·
-[HBM MixHQ integration smoke](evidence/hbm-hadamard-mixhq-bitpack-smoke-20261118.json)
+[SSD pairing](evidence/ssd-nvme-odirect-paired-20261118.json) ·
+[HBM-only pairing](evidence/hbm-24gib-lru-paired-20261118.json) ·
+[Historical MixHQ SSD smoke](evidence/ssd-hadamard-mixhq-bitpack-smoke-20261118.json) ·
+[Historical MixHQ HBM-only smoke](evidence/hbm-hadamard-mixhq-bitpack-smoke-20261118.json)
+
+The original operator kit also records the earlier
+[dual-node P/D MixHQ smoke](https://github.com/Liuzedooong/kvserve-dcu-release/blob/main/kvserve/operators/team/evidence/pd-hadamard-mixhq-bitpack-20261118.json)
+and [CPU-backed Store INT4 pairing](https://github.com/Liuzedooong/kvserve-dcu-release/blob/main/kvserve/operators/team/evidence/store-benchmarks/clean-1117-final-8.json).
+They establish the historical integration paths. The new three-scenario presets
+have separate launch and transport-evidence checks.

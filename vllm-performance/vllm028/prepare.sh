@@ -72,6 +72,14 @@ docker run --rm --pull=never --network none --memory 512m --cpus 1 \
   'python3 setup.py build_ext --build-temp /tmp/native-temp --build-lib /tmp/native-lib >&2; cd /tmp/native-lib; tar -cf - ./scnet_native_submit*.so' \
   | tar -xf - -C "$native"
 python3 "$root/vllm028/patch_store.py" "$stage/store/mooncake_adapter/store_adapter.py"
+mkdir -p "$stage/store/pd"
+cp "$root/vllm028/pd.py" "$stage/store/pd/kvserve_vllm_pd.py"
+cp -R "$root/vllm028/hcu_compat" "$stage/store/pd/"
+docker run --rm --pull=never --network none --memory 128m --cpus 1 \
+  --entrypoint cat "$KVSERVE_VLLM_IMAGE" \
+  /usr/local/lib/python3.10/dist-packages/vllm_hcu/distributed/kv_transfer/kv_connector/v1/mooncake/mooncake_connector.py \
+  > "$stage/mooncake_base.py"
+python3 "$root/vllm028/patch_connector.py" "$stage/mooncake_base.py" "$stage/store/pd/kvserve_mooncake_connector.py"
 cp "$stage/operator-sources.sha256" "$stage/operator-binaries.sha256" "$workdir/"
 printf '%s\n' "$operators" > "$workdir/operator-source-root.txt"
 mv "$stage/store" "$workdir/store"
