@@ -1,0 +1,61 @@
+[Rebuild including optional codecs]
+liblc78.so identical
+libmxzd4c1.so identical
+libpd360.so identical
+libpdchunk.so identical
+libsqueeze.so identical
+
+[Prebuilt | 4K recorded fixture]
+DATA recorded Step5 4096
+frame 0 OK, main 3734816, index 726592, T11 56848
+frame 1 OK, main 3947136, index 726592, T11 56848
+frame 2 OK, main 3646256, index 726592, T11 56848
+frame 3 OK, main 3737824, index 726592, T11 56848
+frame 4 OK, main 3988960, index 792640, T11 62268
+frame 5 OK, main 3927648, index 792640, T11 62268
+frame 6 OK, main 3952032, index 792640, T11 62268
+frame 7 OK, main 3889296, index 792640, T11 62268
+logical bytes 218468352 37377360 ratio 5.844938 non-replicated encoded bytes 32462316
+PASS DCU 4K MZC1 + SAX9 + T11 and negative tests
+
+[Rebuilt | 4K synthetic]
+DATA synthetic 4096
+frame 0 OK, main 3687152, index 726592, T11 59072
+frame 1 OK, main 3879632, index 726592, T11 59072
+frame 2 OK, main 3605200, index 726592, T11 59072
+frame 3 OK, main 3692832, index 726592, T11 59072
+frame 4 OK, main 3963120, index 792640, T11 62296
+frame 5 OK, main 3903872, index 792640, T11 62296
+frame 6 OK, main 3927760, index 792640, T11 62296
+frame 7 OK, main 3870464, index 792640, T11 62296
+logical bytes 218468352 37092432 ratio 5.889836 non-replicated encoded bytes 32170632
+PASS DCU 4K MZC1 + SAX9 + T11 and negative tests
+
+[Rebuilt | 128K synthetic shards]
+full 128K 128k/full/pp0/h1/w9/one reference OK
+history 128k/history/pp0/h1/w0/one 2044-page match
+w27 short codes restored byte-for-byte 1881200 20394000
+h88 short codes restored byte-for-byte 1881200 20214128
+suffix 128k/suffix/pp0/h1/w8/one 4-page match
+suffix 128k/suffix/pp0/h1/w9/one 4-page match
+full 128K 128k/full/pp1/h2/w9/one reference OK
+history 128k/history/pp1/h2/w0/one 2044-page match
+w27 short codes restored byte-for-byte 2026352 22271420
+h88 short codes restored byte-for-byte 2026352 22075196
+suffix 128k/suffix/pp1/h2/w8/one 4-page match
+suffix 128k/suffix/pp1/h2/w9/one 4-page match
+PASS 128K full, history, suffix 8/9, optional W27 and h88
+
+[C++ probe and rebuilt | 4K recorded fixture | one short check]
+PASS C++ ABI sizeof(Step5Batch)=448 #devices=1
+frame 0 OK, main 3734816, index 726592, T11 56848
+frame 1 OK, main 3947136, index 726592, T11 56848
+frame 2 OK, main 3646256, index 726592, T11 56848
+frame 3 OK, main 3737824, index 726592, T11 56848
+frame 4 OK, main 3988960, index 792640, T11 62268
+frame 5 OK, main 3927648, index 792640, T11 62268
+frame 6 OK, main 3952032, index 792640, T11 62268
+frame 7 OK, main 3889296, index 792640, T11 62268
+logical bytes 218468352 37377360 ratio 5.844938 non-replicated encoded bytes 32462316
+{"scope": "one DCU / fixed logical page order / no graph / HIP events", "data": "Step5 capture", "iterations": 32, "warmup": 8, "logical_bytes": 218468352, "encoded_bytes": 37377360, "ratio": 5.844938005252377, "operations": ["encode", "restore", "round_trip"], "median_us": [306.2395006418228, 283.03998708724976, 589.3599987030029], "logical_GBps": [713.3905049548791, 771.8639131108181, 370.6874448228257]}
+
