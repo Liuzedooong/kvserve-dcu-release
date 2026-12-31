@@ -12,6 +12,7 @@
 | [36→65→67 GB/s 历史调优记录](docs/results/opt75.md) | D128 到 D256 的实测、优化步骤及配对口径 |
 | [KVServe Quality Evaluation](quality-evaluation/README.md) | 在交付版 SGLang 上运行 GPQA、AIME 和 OpenMRCR 的固定压缩配置 |
 | [vLLM Performance](vllm-performance/README.md) | vLLM 0.28.1 的 P/D 分离、SSD L3 恢复与 HBM＋CPU 扩容，以及共用 HIP 算子 |
+| [KVServe-Agent 搜索指南](kvserve-agent/README.md) | 搜索 Step5 的 4.5× 到 5.845× KV 压缩配方，默认 HotpotQA，可切换 HumanEval 或 OpenMRCR |
 | [Step5 单卡压缩算子](kvserve/operators/step5/README.md) | gfx936 上的 4K 整包与 128K 分片编解码，含 HIP 源码、预编译库、Python 接口和自测 |
 
 仓库包含交付源码、预编译算子、固定测试输入和结果。固定镜像与模型权重由运行环境提供。首次部署从镜像说明和以下启动命令开始。

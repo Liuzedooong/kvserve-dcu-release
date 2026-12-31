@@ -1,0 +1,9 @@
+{
+  "cr_min":4.5, "cr_max":5.845,
+  "max_relative_drop":0.03,
+  "seeds":12, "neighbors":6, "finalists":3,
+  "max_self_kl":0.0001, "min_probe_kl":0.001,
+  "raw_min_score":0.30, "max_bad_fraction":0.10,
+  "max_new_tokens":{"openmrcr":768,"hotpotqa":256,"humaneval":768},
+  "timeout_s":1200, "startup_s":2400
+}

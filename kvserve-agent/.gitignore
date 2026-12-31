@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.log
+.env
+*.local
+runs/
+data/
+*.pt
+*.jsonl
+*.safetensors
